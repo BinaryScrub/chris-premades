@@ -7,17 +7,16 @@
         "_id": "saveThundeSmiteI",
         "sort": 0,
         "activation": {
-          "type": "action",
-          "value": null,
+          "type": "bonus",
+          "value": 1,
           "override": false
         },
         "consumption": {
-          "spellSlot": true,
-          "targets": [],
           "scaling": {
-            "allowed": false,
-            "max": ""
-          }
+            "allowed": false
+          },
+          "spellSlot": true,
+          "targets": []
         },
         "description": {
           "chatFlavor": ""
@@ -29,7 +28,9 @@
         },
         "effects": [],
         "range": {
-          "override": false
+          "units": "touch",
+          "special": "",
+          "override": true
         },
         "target": {
           "template": {
@@ -40,8 +41,7 @@
           "affects": {
             "choice": false,
             "count": "",
-            "type": "",
-            "special": ""
+            "type": ""
           },
           "override": false,
           "prompt": true
@@ -51,9 +51,105 @@
           "recovery": [],
           "max": ""
         },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "never",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "thunderous-smite-rider",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "name": "Thunderous Smite",
+        "identifier": "thunderous-smite-rider",
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "attackRider"
+                },
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "pushOnFail"
+                },
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "proneOnFail"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "attackRider": {
+                  "bonus": "2d6",
+                  "bonusDamageType": "thunder",
+                  "attackType": "meleeWeaponAttack",
+                  "ownTurn": true,
+                  "useActivityCosts": true,
+                  "animation": {
+                    "source": "chris-premades",
+                    "identifier": "smite"
+                  }
+                },
+                "pushOnFail": {
+                  "distance": "10"
+                }
+              }
+            },
+            "animationGenericConfig": {
+              "chris-premades": {
+                "attackRider": {
+                  "chris-premades": {
+                    "smite": {
+                      "color": "blueyellow"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "damage": {
           "parts": [],
-          "onSave": "half",
+          "onSave": "none",
           "critical": {
             "allow": false
           }
@@ -66,31 +162,7 @@
             "formula": "",
             "calculation": "spellcasting"
           }
-        },
-        "useConditionText": "",
-        "effectConditionText": "",
-        "macroData": {
-          "name": "",
-          "command": ""
-        },
-        "ignoreTraits": {
-          "idi": false,
-          "idr": false,
-          "idv": false,
-          "ida": false
-        },
-        "midiProperties": {
-          "ignoreTraits": [],
-          "triggeredActivityId": "none",
-          "triggeredActivityConditionText": "",
-          "triggeredActivityTargets": "targets",
-          "triggeredActivityRollAs": "self",
-          "forceDialog": false,
-          "confirmTargets": "default",
-          "automationOnly": false,
-          "identifier": ""
-        },
-        "name": ""
+        }
       }
     },
     "uses": {
@@ -104,10 +176,10 @@
     },
     "identifier": "thunderous-smite",
     "source": {
-      "book": "",
+      "book": "PHB 2024",
       "page": "",
       "license": "",
-      "custom": "PHB 2024",
+      "custom": "",
       "rules": "2024",
       "revision": 1
     },
@@ -126,10 +198,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": true
     },
     "properties": [
       "vocal"
@@ -155,14 +223,14 @@
         "units": "ft"
       }
     },
-    "sourceClass": ""
+    "method": "spell",
+    "prepared": 1
   },
   "effects": [],
   "name": "Thunderous Smite",
   "flags": {
     "midi-qol": {
-      "removeAttackDamageButtons": "default",
-      "forceCEOff": true
+      "removeAttackDamageButtons": "default"
     },
     "midiProperties": {
       "confirmTargets": "default",
@@ -173,37 +241,22 @@
       "riders": {
         "activity": [],
         "effect": []
-      },
-      "last": {
-        "saveThundeSmiteI": {
-          "damageType": {
-            "0": "thunder"
-          }
-        }
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "thunderousSmite",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern",
-        "version": "1.1.14"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "thunderousSmite",
-            "proneOnFail"
-          ],
-          "actor": [
-            "thunderousSmite"
-          ]
-        }
+        "version": "2.1.3"
       }
     }
   },
   "img": "icons/magic/fire/dagger-rune-enchant-flame-purple.webp",
-  "folder": null,
+  "folder": "CVVxOC68UMmmK5zv",
   "_id": "vpUJ0FpXiaJfKzX1",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!vpUJ0FpXiaJfKzX1"
 }

@@ -6,7 +6,7 @@
       "chat": ""
     },
     "source": {
-      "custom": "PHB 2024",
+      "custom": "",
       "revision": 1,
       "rules": "2024",
       "book": "",
@@ -20,20 +20,25 @@
     },
     "duration": {
       "value": "10",
-      "units": "minute"
+      "units": "minute",
+      "expiry": null
     },
     "target": {
       "affects": {
         "type": "self",
-        "count": "30",
+        "count": "",
         "choice": false,
         "special": ""
       },
       "template": {
         "units": "ft",
         "contiguous": false,
-        "type": "radius",
-        "size": "30"
+        "type": "",
+        "size": "",
+        "stationary": false,
+        "count": "",
+        "width": "",
+        "height": ""
       }
     },
     "range": {
@@ -53,10 +58,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
     },
     "properties": [
       "vocal",
@@ -80,14 +81,20 @@
           "spellSlot": true
         },
         "description": {
-          "chatFlavor": "[healing] Each nonhostile creature in the aura (including you) when at 0 hit points"
+          "chatFlavor": "[healing] Each nonhostile creature in the aura (including you) when at 0 hit points",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": false
+          "override": false,
+          "expiry": null
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "auraOfLifeHost01"
+          }
+        ],
         "range": {
           "override": false,
           "units": "self"
@@ -96,15 +103,12 @@
           "prompt": true,
           "template": {
             "contiguous": false,
-            "units": "ft",
-            "type": ""
+            "units": "ft"
           },
           "affects": {
-            "choice": false,
-            "count": "",
-            "type": "self"
+            "choice": false
           },
-          "override": true
+          "override": false
         },
         "uses": {
           "spent": 0,
@@ -137,12 +141,10 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
           "confirmTargets": "default",
           "automationOnly": false,
           "identifier": "",
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
+          "forceDamageDialog": "false",
           "autoTargetType": "any",
           "autoTargetAction": "default",
           "otherActivityCompatible": true,
@@ -156,23 +158,232 @@
           "magicEffect": false,
           "magicDamage": false,
           "noConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
         },
         "name": "",
         "img": "",
-        "appliedEffects": [],
         "useConditionReason": "",
         "isOverTimeFlag": false,
         "overTimeProperties": {
           "saveRemoves": true,
           "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
+          "postRemoveConditionText": "",
+          "rollAs": "target"
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true
+      },
+      "auraOfLifeHeal01": {
+        "_id": "auraOfLifeHeal01",
+        "type": "heal",
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": "[healing] Each nonhostile creature in the aura (including you) when at 0 hit points",
+          "value": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true,
+          "value": "",
+          "special": ""
+        },
+        "effects": [],
+        "range": {
+          "override": true,
+          "units": "any",
+          "special": ""
+        },
+        "target": {
+          "override": true,
+          "prompt": false,
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": "",
+            "size": "",
+            "count": "",
+            "stationary": false
+          },
+          "affects": {
+            "choice": false,
+            "count": "1",
+            "type": "creature",
+            "special": ""
+          }
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "roll": {
+          "formula": "",
+          "name": "",
+          "prompt": false,
+          "visible": false
+        },
+        "sort": 0,
+        "useConditionText": "target.attributes.hp.value === 0",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "confirmTargets": "never",
+          "automationOnly": false,
+          "identifier": "aura-of-life-revive",
+          "forceDamageDialog": "false",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
+        },
+        "name": "Aura of Life: Revive",
+        "img": "",
+        "useConditionReason": "",
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": "",
+          "rollAs": "target"
+        },
+        "otherActivityId": "none",
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true,
+        "identifier": "aura-of-life-revive",
+        "healing": {
+          "number": null,
+          "denomination": null,
+          "bonus": "1",
+          "types": [
+            "healing"
+          ],
+          "custom": {
+            "enabled": false,
+            "formula": ""
+          },
+          "scaling": {
+            "mode": "",
+            "number": 1,
+            "formula": ""
+          }
+        }
       }
     },
     "identifier": "aura-of-life",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
@@ -212,33 +423,133 @@
       "idv": false,
       "ida": false
     },
-    "core": {},
     "dnd5e": {
       "riders": {
         "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "name": "Aura of Life",
-        "version": "1.1.12",
-        "identifier": "auraOfLife",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "auraOfLife"
-          ]
-        }
+        "version": "2.1.9"
       }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "auraOfLifeHost01",
+      "name": "Aura of Life",
+      "img": "icons/magic/life/heart-area-circle-red-green.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "flags": {
+        "cat": {
+          "identifier": "auraOfLife",
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "green",
+                "aura": true
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "green",
+                "aura": true
+              }
+            }
+          },
+          "macros": {
+            "aura": [
+              {
+                "source": "cat",
+                "rules": "all",
+                "identifier": "aura"
+              }
+            ]
+          },
+          "genericConfig": {
+            "cat": {
+              "aura": {
+                "radius": "30",
+                "dispositions": [
+                  "ally"
+                ],
+                "includeSelf": true,
+                "effect": "auraOfLifeAura01",
+                "turnStartActivity": "auraOfLifeHeal01",
+                "oncePerTurn": true
+              }
+            }
+          }
+        }
+      },
+      "statuses": [],
+      "description": "",
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!ETr6cIyGNjqXDhC7.auraOfLifeHost01"
+    },
+    {
+      "_id": "auraOfLifeAura01",
+      "name": "Aura of Life: Aura",
+      "img": "icons/magic/life/heart-area-circle-red-green.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.dr.value",
+            "type": "add",
+            "value": "necrotic",
+            "priority": 20
+          },
+          {
+            "key": "system.attributes.hp.tempmax",
+            "type": "upgrade",
+            "value": "0",
+            "priority": 50,
+            "phase": "final"
+          }
+        ],
+        "magical": true
+      },
+      "flags": {
+        "cat": {
+          "identifier": "auraOfLifeAura"
+        }
+      },
+      "statuses": [],
+      "description": "",
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!ETr6cIyGNjqXDhC7.auraOfLifeAura01"
+    }
+  ],
   "img": "icons/magic/life/heart-area-circle-red-green.webp",
-  "folder": null,
+  "folder": "DcgJ2vpIHp0WNqL4",
   "_id": "ETr6cIyGNjqXDhC7",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!ETr6cIyGNjqXDhC7"
 }

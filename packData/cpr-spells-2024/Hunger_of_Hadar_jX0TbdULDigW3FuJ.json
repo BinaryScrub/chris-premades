@@ -6,7 +6,7 @@
       "chat": ""
     },
     "source": {
-      "custom": "PHB 2024",
+      "custom": "",
       "revision": 1,
       "rules": "2024",
       "book": "",
@@ -19,7 +19,8 @@
     },
     "duration": {
       "value": "1",
-      "units": "minute"
+      "units": "minute",
+      "expiry": null
     },
     "target": {
       "affects": {
@@ -32,7 +33,8 @@
         "type": "sphere",
         "size": "20",
         "contiguous": false,
-        "count": ""
+        "count": "",
+        "stationary": false
       }
     },
     "range": {
@@ -53,10 +55,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
     },
     "properties": [
       "vocal",
@@ -82,12 +80,14 @@
           "spellSlot": true
         },
         "description": {
-          "chatFlavor": "[2d6 - cold] Any creature that starts its turn in the area of effect, [2d6 - acid] Any creature that ends its turn in the area of effect"
+          "chatFlavor": "[2d6 - cold] Any creature that starts its turn in the area of effect, [2d6 - acid] Any creature that ends its turn in the area of effect",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": false
+          "override": false,
+          "expiry": null
         },
         "effects": [],
         "range": {
@@ -98,7 +98,8 @@
           "prompt": true,
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "stationary": false
           },
           "affects": {
             "choice": false
@@ -137,18 +138,16 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
           "confirmTargets": "default",
           "autoTargetType": "any",
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "hunger-of-hadar",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
+          "forceDamageDialog": "false",
           "otherActivityAsParentType": true,
           "toggleEffect": false,
           "ignoreFullCover": false,
@@ -156,15 +155,102 @@
           "magicEffect": false,
           "magicDamage": false,
           "noConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
         },
         "isOverTimeFlag": false,
         "overTimeProperties": {
           "saveRemoves": true,
           "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
+          "postRemoveConditionText": "",
+          "rollAs": "target"
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "img": null,
+        "behaviors": [
+          {
+            "name": "",
+            "_id": "hungerHadarTerr1",
+            "type": "difficultTerrain",
+            "config": {
+              "types": []
+            },
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
+        "flags": {
+          "cat": {
+            "placed": {
+              "region": {
+                "visibility": {
+                  "obscured": false,
+                  "magicalDarkness": true
+                },
+                "coreVisibility": 0,
+                "effects": [
+                  "hungerBlinded001"
+                ],
+                "activities": [
+                  {
+                    "id": "1RnpgyKvLWraMv2k",
+                    "triggers": [
+                      "enter",
+                      "turnStart"
+                    ],
+                    "disposition": "all",
+                    "oncePerTurn": true
+                  },
+                  {
+                    "id": "w7SvOc1YLH8F3fja",
+                    "triggers": [
+                      "turnEnd"
+                    ],
+                    "disposition": "all",
+                    "oncePerTurn": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true,
+        "identifier": "hunger-of-hadar"
       },
       "1RnpgyKvLWraMv2k": {
         "type": "damage",
@@ -173,23 +259,27 @@
         "activation": {
           "type": "special",
           "value": null,
-          "override": true,
-          "condition": ""
+          "condition": "",
+          "override": true
         },
         "consumption": {
+          "targets": [],
           "scaling": {
-            "allowed": false
+            "allowed": false,
+            "max": ""
           },
-          "spellSlot": false,
-          "targets": []
+          "spellSlot": false
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": true
+          "override": true,
+          "value": "",
+          "special": ""
         },
         "effects": [],
         "range": {
@@ -201,7 +291,8 @@
           "template": {
             "contiguous": false,
             "units": "ft",
-            "type": ""
+            "type": "",
+            "stationary": false
           },
           "affects": {
             "choice": false,
@@ -237,7 +328,8 @@
                 "mode": "whole",
                 "number": 1,
                 "formula": ""
-              }
+              },
+              "modifiers": []
             }
           ]
         },
@@ -262,18 +354,16 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
-          "confirmTargets": "default",
+          "confirmTargets": "never",
           "autoTargetType": "any",
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "hunger-of-hadar-cold",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
+          "forceDamageDialog": "false",
           "otherActivityAsParentType": true,
           "toggleEffect": false,
           "ignoreFullCover": false,
@@ -281,16 +371,58 @@
           "magicEffect": false,
           "magicDamage": false,
           "noConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
         },
         "isOverTimeFlag": false,
         "overTimeProperties": {
           "saveRemoves": true,
           "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
+          "postRemoveConditionText": "",
+          "rollAs": "target"
         },
         "img": "",
-        "appliedEffects": []
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "otherActivityId": null,
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "identifier": "hunger-of-hadar-cold"
       },
       "w7SvOc1YLH8F3fja": {
         "type": "save",
@@ -299,23 +431,27 @@
         "activation": {
           "type": "special",
           "value": null,
-          "override": true,
-          "condition": ""
+          "condition": "",
+          "override": true
         },
         "consumption": {
+          "targets": [],
           "scaling": {
-            "allowed": false
+            "allowed": false,
+            "max": ""
           },
-          "spellSlot": false,
-          "targets": []
+          "spellSlot": false
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": true
+          "override": true,
+          "value": "",
+          "special": ""
         },
         "effects": [],
         "range": {
@@ -327,7 +463,8 @@
           "template": {
             "contiguous": false,
             "units": "ft",
-            "type": ""
+            "type": "",
+            "stationary": false
           },
           "affects": {
             "choice": false,
@@ -359,7 +496,8 @@
               "scaling": {
                 "mode": "whole",
                 "number": 1
-              }
+              },
+              "modifiers": []
             }
           ],
           "critical": {
@@ -374,7 +512,8 @@
           "dc": {
             "calculation": "spellcasting",
             "formula": ""
-          }
+          },
+          "visible": true
         },
         "useConditionText": "",
         "effectConditionText": "",
@@ -397,18 +536,16 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
-          "confirmTargets": "default",
+          "confirmTargets": "never",
           "autoTargetType": "any",
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "hunger-of-hadar-tentacles",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
+          "forceDamageDialog": "false",
           "otherActivityAsParentType": true,
           "toggleEffect": false,
           "ignoreFullCover": false,
@@ -416,23 +553,63 @@
           "magicEffect": false,
           "magicDamage": false,
           "noConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
         },
         "isOverTimeFlag": false,
         "overTimeProperties": {
           "saveRemoves": true,
           "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
+          "postRemoveConditionText": "",
+          "rollAs": "target"
         },
         "img": "",
-        "appliedEffects": [],
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "identifier": "hunger-of-hadar-tentacles"
       }
     },
     "identifier": "hunger-of-hadar",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
@@ -459,7 +636,6 @@
       "idv": false,
       "ida": false
     },
-    "core": {},
     "midi-qol": {
       "effectActivation": false,
       "AoETargetType": "any",
@@ -474,57 +650,85 @@
     },
     "dnd5e": {
       "riders": {
-        "activity": [
-          "1RnpgyKvLWraMv2k",
-          "w7SvOc1YLH8F3fja"
-        ],
+        "activity": [],
         "effect": []
+      }
+    },
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.9"
       },
-      "last": {
-        "w7SvOc1YLH8F3fja": {
-          "damageType": {
-            "0": "acid"
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "hunger-of-hadar"
+          },
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
           }
-        },
-        "1RnpgyKvLWraMv2k": {
-          "damageType": {
-            "0": "cold"
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "areaAnimation": {
+              "source": "chris-premades",
+              "identifier": "castArea"
+            }
+          }
+        }
+      },
+      "animationGenericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "chris-premades": {
+              "castArea": {
+                "color": "dark_purple",
+                "persist": true
+              }
+            }
           }
         }
       }
-    },
-    "chris-premades": {
-      "info": {
-        "version": "1.2.29",
-        "identifier": "hungerOfHadar",
-        "source": "chris-premades",
-        "rules": "modern"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "hungerOfHadar"
-          ]
-        }
-      },
-      "activityIdentifiers": {
-        "hungerOfHadar": "dnd5eactivity000",
-        "hungerOfHadarCold": "1RnpgyKvLWraMv2k",
-        "hungerOfHadarTentacles": "w7SvOc1YLH8F3fja"
-      },
-      "hiddenActivities": [
-        "hungerOfHadarCold",
-        "hungerOfHadarTentacles"
-      ],
-      "spellActivities": [
-        "hungerOfHadarCold",
-        "hungerOfHadarTentacles"
-      ]
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "hungerBlinded001",
+      "name": "Hunger of Hadar: Blinded",
+      "img": "icons/magic/water/barrier-ice-shield.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "flags": {},
+      "statuses": [
+        "blinded"
+      ],
+      "description": "",
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!jX0TbdULDigW3FuJ.hungerBlinded001"
+    }
+  ],
   "img": "icons/magic/water/barrier-ice-shield.webp",
-  "folder": null,
+  "folder": "dIULQZnOw9ECXyoi",
   "_id": "jX0TbdULDigW3FuJ",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!jX0TbdULDigW3FuJ"
 }

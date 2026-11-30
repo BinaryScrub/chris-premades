@@ -9,7 +9,7 @@
       "book": "",
       "page": "",
       "license": "",
-      "custom": "PHB 2024",
+      "custom": "",
       "revision": 1,
       "rules": "2024"
     },
@@ -20,11 +20,12 @@
     },
     "duration": {
       "value": "10",
-      "units": "minute"
+      "units": "minute",
+      "expiry": null
     },
     "target": {
       "affects": {
-        "type": "self",
+        "type": "",
         "count": "",
         "choice": false,
         "special": ""
@@ -32,7 +33,10 @@
       "template": {
         "units": "ft",
         "contiguous": false,
-        "type": ""
+        "type": "radius",
+        "size": "15",
+        "count": "",
+        "stationary": false
       }
     },
     "range": {
@@ -59,10 +63,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "activities": {
       "dnd5eactivity000": {
         "_id": "dnd5eactivity000",
@@ -81,14 +81,20 @@
           "spellSlot": true
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": false
+          "override": false,
+          "expiry": null
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "spiritGuardAura1"
+          }
+        ],
         "range": {
           "override": false,
           "units": "self"
@@ -97,12 +103,17 @@
           "prompt": true,
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "type": "radius",
+            "size": "15"
           },
           "affects": {
-            "choice": false
+            "choice": false,
+            "count": "",
+            "type": "",
+            "special": ""
           },
-          "override": false
+          "override": true
         },
         "uses": {
           "spent": 0,
@@ -136,7 +147,6 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
           "confirmTargets": "default",
           "autoTargetType": "any",
           "autoTargetAction": "default",
@@ -146,8 +156,7 @@
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
+          "forceDamageDialog": "false",
           "otherActivityAsParentType": true,
           "toggleEffect": false,
           "ignoreFullCover": false,
@@ -155,18 +164,79 @@
           "magicEffect": false,
           "magicDamage": false,
           "noConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
         },
         "isOverTimeFlag": false,
         "overTimeProperties": {
           "saveRemoves": true,
           "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
+          "postRemoveConditionText": "",
+          "rollAs": "target"
         },
         "name": "",
         "img": "",
-        "appliedEffects": [],
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "placed": {
+              "region": {
+                "activities": [
+                  {
+                    "id": "lPHL3nOMjsIHZuBI",
+                    "triggers": [
+                      "created",
+                      "enter",
+                      "entered",
+                      "turnEnd"
+                    ],
+                    "disposition": "all",
+                    "oncePerTurn": true
+                  }
+                ],
+                "filter": "chris-premades|all|notDesignatedBySource",
+                "effects": [
+                  "spiritGuardSlowE"
+                ]
+              }
+            }
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true
       },
       "lPHL3nOMjsIHZuBI": {
         "type": "save",
@@ -175,23 +245,27 @@
         "activation": {
           "type": "special",
           "value": null,
-          "override": true,
-          "condition": ""
+          "condition": "",
+          "override": true
         },
         "consumption": {
+          "targets": [],
           "scaling": {
-            "allowed": false
+            "allowed": false,
+            "max": ""
           },
-          "spellSlot": false,
-          "targets": []
+          "spellSlot": false
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": true
+          "override": true,
+          "value": "",
+          "special": ""
         },
         "effects": [],
         "range": {
@@ -203,7 +277,8 @@
           "template": {
             "contiguous": false,
             "units": "ft",
-            "type": ""
+            "type": "",
+            "stationary": false
           },
           "affects": {
             "choice": false,
@@ -234,7 +309,8 @@
                 "mode": "whole",
                 "number": 1,
                 "formula": ""
-              }
+              },
+              "modifiers": []
             }
           ],
           "critical": {
@@ -249,7 +325,8 @@
           "dc": {
             "calculation": "spellcasting",
             "formula": ""
-          }
+          },
+          "visible": true
         },
         "useConditionText": "",
         "effectConditionText": "",
@@ -272,18 +349,16 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
-          "confirmTargets": "default",
+          "confirmTargets": "never",
           "autoTargetType": "any",
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "spirit-guardians-damage",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
+          "forceDamageDialog": "false",
           "otherActivityAsParentType": true,
           "toggleEffect": false,
           "ignoreFullCover": false,
@@ -291,23 +366,63 @@
           "magicEffect": false,
           "magicDamage": false,
           "noConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
         },
         "isOverTimeFlag": false,
         "overTimeProperties": {
           "saveRemoves": true,
           "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
+          "postRemoveConditionText": "",
+          "rollAs": "target"
         },
         "img": "",
-        "appliedEffects": [],
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "identifier": "spirit-guardians-damage"
       }
     },
     "identifier": "spirit-guardians",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
@@ -342,49 +457,125 @@
     },
     "dnd5e": {
       "riders": {
-        "activity": [
-          "lPHL3nOMjsIHZuBI"
-        ],
+        "activity": [],
         "effect": []
+      }
+    },
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.9"
       },
-      "last": {
-        "lPHL3nOMjsIHZuBI": {
-          "damageType": {
-            "0": "radiant"
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "auraDesignation"
+          },
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "selectDamageType"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "selectDamageType": {
+            "damageType": [
+              "radiant",
+              "necrotic"
+            ],
+            "atCast": true
           }
         }
       }
-    },
-    "chris-premades": {
-      "info": {
-        "identifier": "spiritGuardians",
-        "source": "chris-premades",
-        "version": "1.2.28",
-        "hasAnimation": true,
-        "rules": "modern"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "spiritGuardians"
-          ]
-        }
-      },
-      "hiddenActivities": [
-        "spiritGuardiansDamage"
-      ],
-      "activityIdentifiers": {
-        "spiritGuardians": "dnd5eactivity000",
-        "spiritGuardiansDamage": "lPHL3nOMjsIHZuBI"
-      },
-      "spellActivities": [
-        "spiritGuardiansDamage"
-      ]
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "spiritGuardSlowE",
+      "name": "Spirit Guardians: Slowed",
+      "img": "icons/magic/defensive/shield-barrier-blades-teal.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.movement.multiplier",
+            "type": "multiply",
+            "value": "0.5",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "flags": {},
+      "statuses": [],
+      "description": "",
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!1Z3tR4yDPjQDHxbM.spiritGuardSlowE"
+    },
+    {
+      "_id": "spiritGuardAura1",
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "name": "Spirit Guardians",
+      "img": "icons/magic/defensive/shield-barrier-blades-teal.webp",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {},
+      "description": "",
+      "origin": null,
+      "transfer": false,
+      "statuses": [],
+      "tint": "#ffffff",
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "spirit-guardians",
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "spiritGuardians",
+              "config": {
+                "color": "auto"
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "spiritGuardians"
+            }
+          }
+        },
+        "dae": {
+          "selfTarget": true,
+          "selfTargetAlways": true
+        }
+      },
+      "_key": "!items.effects!1Z3tR4yDPjQDHxbM.spiritGuardAura1"
+    }
+  ],
   "img": "icons/magic/defensive/shield-barrier-blades-teal.webp",
-  "folder": null,
+  "folder": "dIULQZnOw9ECXyoi",
   "_id": "1Z3tR4yDPjQDHxbM",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!1Z3tR4yDPjQDHxbM"
 }

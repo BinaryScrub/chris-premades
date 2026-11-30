@@ -1,0 +1,84 @@
+{
+  "folder": "bbR7kJffMX4MkL49",
+  "name": "Potent Spellcasting",
+  "type": "feat",
+  "_id": "TGlrHJHNckNX8VS8",
+  "img": "icons/magic/nature/leaf-rune-glow-green.webp",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": [],
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "potent-spellcasting",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "",
+      "page": "",
+      "custom": "PHB 2024",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 7
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.11",
+        "sourceType": "class:druid"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "identifier": "damageBonusToOneRoll",
+            "rules": "all"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "damageBonusToOneRoll": {
+            "bonus": "@abilities.wis.mod",
+            "itemType": [
+              "spell"
+            ],
+            "rollItem": false,
+            "spellLevel": [
+              "0"
+            ],
+            "useActivityCosts": false,
+            "allowCritical": true,
+            "sourceClasses": "druid"
+          }
+        }
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!TGlrHJHNckNX8VS8"
+}

@@ -20,21 +20,25 @@
           }
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": false
+          "override": false,
+          "expiry": null
         },
         "effects": [],
         "range": {
-          "override": false
+          "override": false,
+          "units": "self"
         },
         "target": {
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "stationary": false
           },
           "affects": {
             "choice": false
@@ -63,7 +67,8 @@
                 "mode": "whole",
                 "number": 1,
                 "formula": ""
-              }
+              },
+              "modifiers": []
             }
           ],
           "onSave": "half",
@@ -78,7 +83,8 @@
           "dc": {
             "formula": "",
             "calculation": "spellcasting"
-          }
+          },
+          "visible": true
         },
         "useConditionText": "",
         "effectConditionText": "",
@@ -90,7 +96,8 @@
           "idi": false,
           "idr": false,
           "idv": false,
-          "ida": false
+          "ida": false,
+          "idm": false
         },
         "midiProperties": {
           "ignoreTraits": [],
@@ -98,11 +105,73 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
           "confirmTargets": "default",
           "automationOnly": false,
-          "identifier": ""
-        }
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionReason": "",
+        "otherActivityId": null,
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true,
+        "friendlySave": "default"
       }
     },
     "uses": {
@@ -119,7 +188,7 @@
       "book": "",
       "page": "",
       "license": "",
-      "custom": "PHB 2024",
+      "custom": "",
       "rules": "2024",
       "revision": 1
     },
@@ -130,7 +199,8 @@
     },
     "duration": {
       "value": "0",
-      "units": "inst"
+      "units": "inst",
+      "expiry": null
     },
     "level": 4,
     "materials": {
@@ -138,10 +208,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
     },
     "properties": [
       "vocal",
@@ -166,10 +232,12 @@
         "size": "",
         "width": "",
         "height": "",
-        "units": "ft"
+        "units": "ft",
+        "stationary": false
       }
     },
-    "sourceClass": ""
+    "method": "spell",
+    "prepared": 0
   },
   "effects": [],
   "name": "Blight",
@@ -185,33 +253,57 @@
     "dnd5e": {
       "riders": {
         "activity": []
-      },
-      "last": {
-        "saveBlightIIIIII": {
-          "damageType": {
-            "0": "necrotic"
-          }
-        }
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "blight",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern",
-        "version": "1.1.17"
+        "version": "2.1.3"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "blight"
-          ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "blight"
+          },
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "animation": {
+              "source": "chris-premades",
+              "identifier": "castBurst"
+            }
+          }
+        }
+      },
+      "animationGenericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "chris-premades": {
+              "castBurst": {
+                "style": "drain"
+              }
+            }
+          }
         }
       }
     }
   },
   "img": "icons/magic/nature/tree-spirit-green.webp",
-  "folder": null,
+  "folder": "DcgJ2vpIHp0WNqL4",
   "_id": "A5q5m5KFFTD3OsPM",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!A5q5m5KFFTD3OsPM"
 }

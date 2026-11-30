@@ -1,0 +1,16 @@
+{
+  "name": "Battle Master Maneuvers",
+  "type": "Item",
+  "folder": "Oz52XoWXHOkDQLvw",
+  "sorting": "a",
+  "_id": "D6f7JKP7GIgPb8sj",
+  "description": "",
+  "color": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!folders!D6f7JKP7GIgPb8sj"
+}

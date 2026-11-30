@@ -1,5 +1,7 @@
 {
+  "name": "Fog Cloud",
   "type": "spell",
+  "img": "icons/magic/air/fog-gas-smoke-dense-gray.webp",
   "system": {
     "description": {
       "value": "",
@@ -29,8 +31,10 @@
       },
       "template": {
         "units": "ft",
+        "type": "sphere",
+        "size": "20 * @item.level",
         "contiguous": false,
-        "type": ""
+        "count": ""
       }
     },
     "range": {
@@ -51,10 +55,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
     },
     "properties": [
       "vocal",
@@ -161,17 +161,37 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "flags": {
+          "cat": {
+            "placed": {
+              "region": {
+                "visibility": {
+                  "obscured": true,
+                  "magicalDarkness": false
+                },
+                "coreVisibility": 0,
+                "macros": {
+                  "region": [
+                    {
+                      "source": "chris-premades",
+                      "rules": "all",
+                      "identifier": "fog-cloud"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
       }
     },
     "identifier": "fog-cloud",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
-  "name": "Fog Cloud",
+  "effects": [],
   "flags": {
-    "core": {},
     "midi-qol": {
       "effectActivation": false,
       "onUseMacroName": "",
@@ -212,29 +232,19 @@
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "version": "1.2.22",
-        "hasAnimation": true,
-        "identifier": "fogCloud",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "fogCloud"
-          ]
-        }
-      },
-      "config": {
-        "playAnimation": true
+        "version": "2.1.5"
       }
     }
   },
-  "effects": [],
-  "img": "icons/magic/air/fog-gas-smoke-dense-gray.webp",
-  "folder": null,
+  "folder": "CVVxOC68UMmmK5zv",
   "_id": "6WhWgBSO5NxxJaJB",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!6WhWgBSO5NxxJaJB"
 }

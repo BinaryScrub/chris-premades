@@ -168,8 +168,7 @@
         "height": "",
         "units": "ft"
       }
-    },
-    "sourceClass": ""
+    }
   },
   "effects": [],
   "name": "Acid Splash",
@@ -187,17 +186,50 @@
         "activity": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "acidSplash",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "version": "1.1.7",
-        "rules": "modern"
+        "version": "2.1.5"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
+      },
+      "animationGenericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "chris-premades": {
+              "castBurst": {
+                "style": "splash"
+              }
+            }
+          }
+        }
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "animation": {
+              "source": "chris-premades",
+              "identifier": "castBurst"
+            }
+          }
+        }
       }
     }
   },
   "img": "icons/creatures/slimes/slime-movement-dripping-pseudopods-green.webp",
-  "folder": null,
+  "folder": "REb9WDPmbn6kA7fP",
   "_id": "kABj3kEI5zeoBFZK",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!kABj3kEI5zeoBFZK"
 }

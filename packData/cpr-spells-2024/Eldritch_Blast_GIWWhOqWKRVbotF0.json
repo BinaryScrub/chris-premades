@@ -58,10 +58,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": true
-    },
     "activities": {
       "dnd5eactivity000": {
         "_id": "dnd5eactivity000",
@@ -141,8 +137,8 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
-          "displayActivityName": false,
+          "identifier": "eldritch-blast",
+          "displayActivityName": true,
           "rollMode": "default",
           "chooseEffects": false,
           "forceAttackDialog": false,
@@ -162,7 +158,9 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "identifier": "eldritch-blast",
+        "name": "Cast"
       },
       "tkjHNE52HnpTEqnI": {
         "type": "attack",
@@ -256,7 +254,7 @@
         "attackMode": "",
         "ammunition": "",
         "otherActivityId": "none",
-        "name": "Eldritch Blast: Beam",
+        "name": "Beam",
         "useConditionReason": "",
         "macroData": {
           "name": "",
@@ -281,8 +279,8 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
-          "displayActivityName": false,
+          "identifier": "eldritch-blast-beam",
+          "displayActivityName": true,
           "rollMode": "default",
           "chooseEffects": false,
           "forceAttackDialog": false,
@@ -302,16 +300,20 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "otherActivityUuid": "",
         "img": "",
         "appliedEffects": [],
         "otherActivityAsParentType": true,
         "attackRollPerTarget": "default",
-        "fumbleThreshold": 1
+        "fumbleThreshold": 1,
+        "identifier": "eldritch-blast-beam",
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        }
       }
     },
     "identifier": "eldritch-blast",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 1
   },
@@ -347,53 +349,51 @@
     },
     "dnd5e": {
       "riders": {
-        "activity": [
-          "tkjHNE52HnpTEqnI"
-        ],
+        "activity": [],
         "effect": []
+      }
+    },
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.0.0"
       },
-      "last": {
-        "tkjHNE52HnpTEqnI": {
-          "damageType": {
-            "0": "force"
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "multiSingleTarget"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "multiSingleTarget": {
+            "activityId": "dnd5eactivity000",
+            "attackActivityId": "tkjHNE52HnpTEqnI",
+            "formula": "1 + floor((@details.level + 1) / 6)",
+            "skipDeadAndUnconscious": true,
+            "animation": {
+              "source": "chris-premades",
+              "identifier": "eldritchBlast"
+            },
+            "reactionItemIdentifiers": [],
+            "reactionEffectIdentifiers": [],
+            "utilityRollAsDamage": false
           }
         }
       }
-    },
-    "chris-premades": {
-      "macros": {
-        "midi": {
-          "item": [
-            "eldritchBlast"
-          ]
-        }
-      },
-      "info": {
-        "identifier": "eldritchBlast",
-        "source": "chris-premades",
-        "version": "1.2.28",
-        "hasAnimation": true,
-        "rules": "modern"
-      },
-      "activityIdentifiers": {
-        "eldritchBlastBeam": "tkjHNE52HnpTEqnI",
-        "eldritchBlast": "dnd5eactivity000"
-      },
-      "hiddenActivities": [
-        "eldritchBlastBeam"
-      ],
-      "eldritchBlast": {
-        "color": "purple",
-        "sound": false
-      },
-      "spellActivities": [
-        "eldritchBlastBeam"
-      ]
     }
   },
   "effects": [],
   "img": "icons/magic/fire/projectile-fireball-smoke-teal.webp",
-  "folder": null,
+  "folder": "REb9WDPmbn6kA7fP",
   "_id": "GIWWhOqWKRVbotF0",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!GIWWhOqWKRVbotF0"
 }

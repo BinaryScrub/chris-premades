@@ -1,0 +1,78 @@
+{
+  "type": "feat",
+  "name": "Awakened Mind",
+  "img": "icons/magic/perception/third-eye-blue-red.webp",
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "awakened-mind",
+    "source": {
+      "revision": 1,
+      "rules": "2024",
+      "book": "",
+      "page": "",
+      "custom": "",
+      "license": ""
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "race",
+      "subtype": ""
+    }
+  },
+  "effects": [],
+  "folder": "qszA3cg87mjNcVc1",
+  "flags": {
+    "cat": {
+      "genericConfig": {
+        "chris-premades": {
+          "conditionAutoSave": {
+            "conditions": [
+              "incapacitated",
+              "stunned",
+              "unconscious"
+            ],
+            "magical": true,
+            "display": true
+          }
+        }
+      },
+      "macros": {
+        "save": [
+          {
+            "source": "chris-premades",
+            "identifier": "conditionAutoSave",
+            "rules": "all"
+          }
+        ]
+      },
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.11",
+        "sourceType": "race:elf"
+      }
+    }
+  },
+  "_id": "OwPpQ85yamgHHeJM",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!OwPpQ85yamgHHeJM"
+}

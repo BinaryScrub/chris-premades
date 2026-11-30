@@ -4,15 +4,11 @@
   "img": "icons/magic/air/wind-vortex-swirl-purple.webp",
   "effects": [
     {
-      "changes": [],
       "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
       },
       "tint": "#ffffff",
       "transfer": false,
@@ -25,18 +21,13 @@
           "selfTargetAlways": false,
           "durationExpression": "",
           "macroRepeat": "none",
-          "specialDuration": [
-            "isDamaged"
-          ],
+          "specialDuration": [],
           "disableIncapacitated": false,
-          "dontApply": false,
-          "showIcon": false
+          "dontApply": false
         },
-        "core": {},
-        "chris-premades": {
-          "conditions": [
-            "charmed",
-            "incapacitated"
+        "cat": {
+          "specialDuration": [
+            "damaged"
           ]
         }
       },
@@ -44,11 +35,42 @@
       "origin": null,
       "name": "Hypnotic Pattern",
       "description": "",
-      "statuses": [],
+      "statuses": [
+        "charmed",
+        "incapacitated"
+      ],
       "img": "icons/magic/air/wind-vortex-swirl-purple.webp",
       "type": "base",
-      "system": {},
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.movement.multiplier",
+            "type": "override",
+            "value": "0",
+            "priority": 20
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": true,
+        "rider": {
+          "statuses": []
+        }
+      },
       "sort": 0,
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!yGiPfUoUHZCpzfnZ.TebHwvWJ1nmroHwK"
     }
   ],
@@ -91,25 +113,53 @@
       "idv": false,
       "ida": false
     },
-    "core": {},
     "dnd5e": {
       "riders": {
         "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "version": "1.2.22",
-        "identifier": "hypnoticPattern",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
+        "version": "2.1.9"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "hypnoticPattern"
-          ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "endIfUnaffected"
+          },
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "endIfUnaffected": {
+            "condition": "failedSave"
+          },
+          "spellAnimation": {
+            "areaAnimation": {
+              "source": "chris-premades",
+              "identifier": "castArea"
+            }
+          }
+        }
+      },
+      "animationGenericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "chris-premades": {
+              "castArea": {
+                "color": "pink"
+              }
+            }
+          }
         }
       }
     }
@@ -120,7 +170,7 @@
       "chat": ""
     },
     "source": {
-      "custom": "PHB 2024",
+      "custom": "",
       "revision": 1,
       "rules": "2024",
       "book": "",
@@ -133,7 +183,8 @@
     },
     "duration": {
       "value": "1",
-      "units": "minute"
+      "units": "minute",
+      "expiry": null
     },
     "target": {
       "affects": {
@@ -146,7 +197,8 @@
         "type": "cube",
         "size": "30",
         "contiguous": false,
-        "count": ""
+        "count": "",
+        "stationary": false
       }
     },
     "range": {
@@ -167,10 +219,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
     },
     "properties": [
       "somatic",
@@ -195,17 +243,21 @@
           "spellSlot": true
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": false
+          "override": false,
+          "expiry": null
         },
         "effects": [
           {
             "_id": "TebHwvWJ1nmroHwK",
-            "onSave": false
+            "onSave": false,
+            "uuid": null,
+            "level": {}
           }
         ],
         "range": {
@@ -216,7 +268,8 @@
           "prompt": true,
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "stationary": false
           },
           "affects": {
             "choice": false
@@ -242,7 +295,8 @@
           "dc": {
             "calculation": "spellcasting",
             "formula": ""
-          }
+          },
+          "visible": true
         },
         "sort": 0,
         "useConditionText": "",
@@ -265,7 +319,6 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
           "confirmTargets": "default",
           "autoTargetType": "any",
           "autoTargetAction": "default",
@@ -275,8 +328,7 @@
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
+          "forceDamageDialog": "false",
           "otherActivityAsParentType": true,
           "toggleEffect": false,
           "ignoreFullCover": false,
@@ -284,25 +336,67 @@
           "magicEffect": false,
           "magicDamage": false,
           "noConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
         },
         "isOverTimeFlag": false,
         "overTimeProperties": {
           "saveRemoves": true,
           "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
+          "postRemoveConditionText": "",
+          "rollAs": "target"
         },
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
       }
     },
     "identifier": "hypnotic-pattern",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
-  "folder": null,
+  "folder": "dIULQZnOw9ECXyoi",
   "_id": "yGiPfUoUHZCpzfnZ",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!yGiPfUoUHZCpzfnZ"
 }

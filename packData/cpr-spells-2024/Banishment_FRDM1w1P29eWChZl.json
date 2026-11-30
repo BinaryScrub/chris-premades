@@ -20,26 +20,41 @@
           }
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": false
+          "override": false,
+          "expiry": null
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "banishedEffect01",
+            "onSave": false
+          }
+        ],
         "range": {
-          "override": false
+          "override": true,
+          "units": "ft",
+          "value": "60",
+          "special": ""
         },
         "target": {
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "type": "",
+            "size": ""
           },
           "affects": {
-            "choice": false
+            "choice": false,
+            "count": "@item.level - 3",
+            "type": "creature",
+            "special": ""
           },
-          "override": false,
+          "override": true,
           "prompt": true
         },
         "uses": {
@@ -60,7 +75,8 @@
           "dc": {
             "formula": "",
             "calculation": "spellcasting"
-          }
+          },
+          "visible": true
         },
         "useConditionText": "",
         "effectConditionText": "",
@@ -72,7 +88,8 @@
           "idi": false,
           "idr": false,
           "idv": false,
-          "ida": false
+          "ida": false,
+          "idm": false
         },
         "midiProperties": {
           "ignoreTraits": [],
@@ -80,11 +97,73 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
           "confirmTargets": "default",
           "automationOnly": false,
-          "identifier": ""
-        }
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionReason": "",
+        "otherActivityId": null,
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true,
+        "friendlySave": "default"
       }
     },
     "uses": {
@@ -101,7 +180,7 @@
       "book": "",
       "page": "",
       "license": "",
-      "custom": "PHB 2024",
+      "custom": "",
       "rules": "2024",
       "revision": 1
     },
@@ -112,7 +191,8 @@
     },
     "duration": {
       "value": "1",
-      "units": "minute"
+      "units": "minute",
+      "expiry": null
     },
     "level": 4,
     "materials": {
@@ -120,10 +200,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
     },
     "properties": [
       "vocal",
@@ -150,12 +226,76 @@
         "size": "",
         "width": "",
         "height": "",
-        "units": "ft"
+        "units": "ft",
+        "stationary": false
       }
     },
-    "sourceClass": ""
+    "method": "spell",
+    "prepared": 0
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "banishedEffect01",
+      "name": "Banished",
+      "img": "icons/magic/unholy/orb-swirling-teal.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "system.rolls.ability.save.success",
+            "type": "override",
+            "value": "1",
+            "priority": 20
+          },
+          {
+            "key": "system.attributes.ac.bonus",
+            "type": "add",
+            "value": "99",
+            "priority": 20
+          },
+          {
+            "key": "flags.midi-qol.grants.noCritical.all",
+            "type": "custom",
+            "value": "1",
+            "priority": 20
+          },
+          {
+            "key": "flags.midi-qol.neverTarget",
+            "type": "custom",
+            "value": "1",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "flags": {
+        "cat": {
+          "identifier": "banished",
+          "macros": {
+            "effect": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "banish"
+              }
+            ]
+          }
+        }
+      },
+      "statuses": [
+        "incapacitated"
+      ],
+      "description": "",
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!FRDM1w1P29eWChZl.banishedEffect01"
+    }
+  ],
   "name": "Banishment",
   "flags": {
     "midi-qol": {
@@ -171,24 +311,41 @@
         "activity": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "banishment",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern",
-        "version": "1.1.15"
+        "version": "2.1.9"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "banishment"
-          ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "banishment"
+          },
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "endIfUnaffected"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "endIfUnaffected": {
+            "condition": "failedSave"
+          }
         }
       }
     }
   },
   "img": "icons/magic/unholy/orb-swirling-teal.webp",
-  "folder": null,
+  "folder": "DcgJ2vpIHp0WNqL4",
   "_id": "FRDM1w1P29eWChZl",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!FRDM1w1P29eWChZl"
 }

@@ -7,12 +7,13 @@
         "_id": "attackSteeWinStr",
         "sort": 0,
         "activation": {
-          "type": "special",
-          "override": true,
+          "type": "action",
+          "value": null,
+          "override": false,
           "condition": ""
         },
         "consumption": {
-          "spellSlot": false,
+          "spellSlot": true,
           "targets": [],
           "scaling": {
             "allowed": false,
@@ -20,31 +21,35 @@
           }
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": false
+          "override": false,
+          "expiry": null
         },
         "effects": [],
         "range": {
-          "units": "self",
-          "override": false
+          "override": false,
+          "units": "ft",
+          "special": ""
         },
         "target": {
           "template": {
             "contiguous": false,
             "units": "ft",
-            "type": ""
+            "type": "",
+            "stationary": false
           },
           "affects": {
             "choice": false,
+            "count": "5",
             "type": "creature",
-            "count": "1",
             "special": ""
           },
-          "override": true,
+          "override": false,
           "prompt": true
         },
         "uses": {
@@ -80,7 +85,8 @@
               "scaling": {
                 "mode": "",
                 "number": 1
-              }
+              },
+              "modifiers": []
             }
           ],
           "critical": {
@@ -128,124 +134,82 @@
           "autoCEEffects": "default",
           "autoConsume": false,
           "forceConsumeDialog": "default",
-          "forceRollDialog": "default"
+          "forceRollDialog": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "skipConcentrationCheck": false
         },
         "isOverTimeFlag": false,
         "overTimeProperties": {
           "saveRemoves": true,
           "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
+          "postRemoveConditionText": "",
+          "rollAs": "target"
         },
         "otherActivityId": "none",
         "otherActivityAsParentType": true,
         "attackMode": "",
         "ammunition": "",
         "otherActivityUuid": "",
-        "attackRollPerTarget": "default",
+        "attackRollPerTarget": "always",
         "fumbleThreshold": 1,
-        "name": ""
-      },
-      "prz151SPZlghncdD": {
-        "type": "utility",
-        "_id": "prz151SPZlghncdD",
-        "sort": 0,
-        "activation": {
-          "type": "action",
-          "override": false
+        "name": "",
+        "img": null,
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "teleport"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "teleport": {
+                  "targets": "nearTarget",
+                  "range": "5",
+                  "requireSight": true,
+                  "animation": {
+                    "source": "none",
+                    "identifier": "none"
+                  }
+                }
+              }
+            }
+          }
         },
-        "consumption": {
-          "scaling": {
-            "allowed": false
-          },
-          "spellSlot": true,
-          "targets": []
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
         },
-        "description": {
-          "chatFlavor": ""
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
         },
-        "duration": {
-          "units": "inst",
-          "concentration": false,
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "units": "self",
-          "override": false
-        },
-        "target": {
-          "template": {
-            "contiguous": false,
-            "units": "ft"
-          },
-          "affects": {
-            "choice": false
-          },
-          "override": false,
-          "prompt": true
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "roll": {
-          "prompt": false,
-          "visible": false,
-          "name": "",
-          "formula": ""
-        },
-        "useConditionText": "",
-        "useConditionReason": "",
-        "effectConditionText": "",
-        "macroData": {
-          "name": "",
-          "command": ""
-        },
-        "ignoreTraits": {
-          "idi": false,
-          "idr": false,
-          "idv": false,
-          "ida": false,
-          "idm": false
-        },
-        "midiProperties": {
-          "ignoreTraits": [],
-          "triggeredActivityId": "none",
-          "triggeredActivityConditionText": "",
-          "triggeredActivityTargets": "targets",
-          "triggeredActivityRollAs": "self",
-          "autoConsume": false,
-          "forceConsumeDialog": "default",
-          "forceRollDialog": "default",
-          "forceDamageDialog": "default",
-          "confirmTargets": "default",
-          "autoTargetType": "any",
-          "autoTargetAction": "default",
-          "automationOnly": false,
-          "otherActivityCompatible": false,
-          "otherActivityAsParentType": true,
-          "identifier": "",
-          "displayActivityName": false,
-          "rollMode": "default",
-          "chooseEffects": false,
-          "toggleEffect": false,
-          "ignoreFullCover": false,
-          "removeChatButtons": "default",
-          "magicEffect": false,
-          "magicDamage": false,
-          "noConcentrationCheck": false,
-          "autoCEEffects": "default"
-        },
-        "isOverTimeFlag": false,
-        "overTimeProperties": {
-          "saveRemoves": true,
-          "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
-        },
-        "otherActivityId": "none",
-        "otherActivityAsParentType": true,
-        "name": ""
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
       }
     },
     "uses": {
@@ -273,7 +237,8 @@
     },
     "duration": {
       "value": "0",
-      "units": "inst"
+      "units": "inst",
+      "expiry": null
     },
     "level": 5,
     "materials": {
@@ -305,12 +270,12 @@
         "size": "",
         "width": "",
         "height": "",
-        "units": "ft"
+        "units": "ft",
+        "stationary": false
       }
     },
     "method": "spell",
-    "prepared": 1,
-    "sourceClass": ""
+    "prepared": 1
   },
   "effects": [],
   "name": "Steel Wind Strike",
@@ -325,44 +290,33 @@
     },
     "dnd5e": {
       "riders": {
-        "activity": [
-          "attackSteeWinStr"
-        ],
+        "activity": [],
         "effect": []
-      },
-      "last": {
-        "attackSteeWinStr": {
-          "damageType": {
-            "0": "force"
-          }
-        }
       }
     },
-    "chris-premades": {
-      "hiddenActivities": [
-        "attack"
-      ],
-      "activityIdentifiers": {
-        "attack": "attackSteeWinStr",
-        "use": "prz151SPZlghncdD"
-      },
-      "info": {
-        "identifier": "steelWindStrike",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern",
-        "version": "1.4.41"
+        "version": "2.1.8"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "steelWindStrike"
-          ]
-        }
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "steel-wind-strike"
+          }
+        ]
       }
     }
   },
   "img": "icons/skills/melee/maneuver-daggers-paired-orange.webp",
-  "folder": null,
+  "folder": "NiZrtuHI7PwyPEJc",
   "_id": "TCek7fsmIWt7A3mD",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!TCek7fsmIWt7A3mD"
 }

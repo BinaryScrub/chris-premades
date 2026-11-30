@@ -8,7 +8,7 @@
       "chat": ""
     },
     "source": {
-      "custom": "PHB 2024",
+      "custom": "",
       "book": "",
       "page": "",
       "license": "",
@@ -22,7 +22,8 @@
     },
     "duration": {
       "value": "1",
-      "units": "hour"
+      "units": "hour",
+      "expiry": null
     },
     "target": {
       "affects": {
@@ -34,7 +35,8 @@
       "template": {
         "units": "ft",
         "contiguous": false,
-        "type": ""
+        "type": "",
+        "stationary": false
       }
     },
     "range": {
@@ -60,14 +62,10 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "activities": {
       "dnd5eactivity000": {
         "_id": "dnd5eactivity000",
-        "type": "utility",
+        "type": "enchant",
         "activation": {
           "type": "action",
           "value": null,
@@ -82,14 +80,197 @@
           "spellSlot": true
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": false
+          "override": false,
+          "expiry": null
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "elemWpnaci1b0000",
+            "level": {
+              "min": null,
+              "max": 4
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          },
+          {
+            "_id": "elemWpnaci2b0000",
+            "level": {
+              "min": 5,
+              "max": 6
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          },
+          {
+            "_id": "elemWpnaci3b0000",
+            "level": {
+              "min": 7,
+              "max": null
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          },
+          {
+            "_id": "elemWpncol1b0000",
+            "level": {
+              "min": null,
+              "max": 4
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          },
+          {
+            "_id": "elemWpncol2b0000",
+            "level": {
+              "min": 5,
+              "max": 6
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          },
+          {
+            "_id": "elemWpncol3b0000",
+            "level": {
+              "min": 7,
+              "max": null
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          },
+          {
+            "_id": "elemWpnfir1b0000",
+            "level": {
+              "min": null,
+              "max": 4
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          },
+          {
+            "_id": "elemWpnfir2b0000",
+            "level": {
+              "min": 5,
+              "max": 6
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          },
+          {
+            "_id": "elemWpnfir3b0000",
+            "level": {
+              "min": 7,
+              "max": null
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          },
+          {
+            "_id": "elemWpnlig1b0000",
+            "level": {
+              "min": null,
+              "max": 4
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          },
+          {
+            "_id": "elemWpnlig2b0000",
+            "level": {
+              "min": 5,
+              "max": 6
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          },
+          {
+            "_id": "elemWpnlig3b0000",
+            "level": {
+              "min": 7,
+              "max": null
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          },
+          {
+            "_id": "elemWpnthu1b0000",
+            "level": {
+              "min": null,
+              "max": 4
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          },
+          {
+            "_id": "elemWpnthu2b0000",
+            "level": {
+              "min": 5,
+              "max": 6
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          },
+          {
+            "_id": "elemWpnthu3b0000",
+            "level": {
+              "min": 7,
+              "max": null
+            },
+            "riders": {
+              "activity": [],
+              "effect": [],
+              "item": []
+            }
+          }
+        ],
         "range": {
           "override": false,
           "units": "self"
@@ -98,7 +279,8 @@
           "prompt": true,
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "stationary": false
           },
           "affects": {
             "choice": false
@@ -109,12 +291,6 @@
           "spent": 0,
           "max": "",
           "recovery": []
-        },
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
         },
         "sort": 0,
         "useConditionText": "",
@@ -137,7 +313,6 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
           "confirmTargets": "default",
           "autoTargetType": "any",
           "autoTargetAction": "default",
@@ -147,8 +322,7 @@
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
+          "forceDamageDialog": "false",
           "otherActivityAsParentType": true,
           "toggleEffect": false,
           "ignoreFullCover": false,
@@ -156,24 +330,1047 @@
           "magicEffect": false,
           "magicDamage": false,
           "noConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
         },
         "isOverTimeFlag": false,
         "overTimeProperties": {
           "saveRemoves": true,
           "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
+          "postRemoveConditionText": "",
+          "rollAs": "target"
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true,
+        "enchant": {
+          "self": false
+        },
+        "restrictions": {
+          "allowMagical": false,
+          "type": "weapon",
+          "categories": [],
+          "properties": []
+        }
       }
     },
     "identifier": "elemental-weapon",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
-  "effects": [],
-  "folder": null,
+  "effects": [
+    {
+      "_id": "elemWpnaci1b0000",
+      "name": "Elemental Weapon: Acid +1",
+      "img": "icons/magic/fire/dagger-rune-enchant-purple-orange.webp",
+      "type": "enchantment",
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "statuses": [],
+      "flags": {
+        "cat": {
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "green"
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "green"
+              }
+            }
+          }
+        }
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "type": "override",
+            "value": "{} (Acid)",
+            "priority": 20
+          },
+          {
+            "key": "system.properties",
+            "type": "add",
+            "value": "mgc",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "type": "add",
+            "value": "1",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].damage.parts",
+            "type": "add",
+            "value": "[{\"number\":1,\"denomination\":4,\"types\":[\"acid\"]}]",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!UVtWUtISe5p6TVZ9.elemWpnaci1b0000"
+    },
+    {
+      "_id": "elemWpnaci2b0000",
+      "name": "Elemental Weapon: Acid +2",
+      "img": "icons/magic/fire/dagger-rune-enchant-purple-orange.webp",
+      "type": "enchantment",
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "statuses": [],
+      "flags": {
+        "cat": {
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "green"
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "green"
+              }
+            }
+          }
+        }
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "type": "override",
+            "value": "{} (Acid)",
+            "priority": 20
+          },
+          {
+            "key": "system.properties",
+            "type": "add",
+            "value": "mgc",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "type": "add",
+            "value": "2",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].damage.parts",
+            "type": "add",
+            "value": "[{\"number\":2,\"denomination\":4,\"types\":[\"acid\"]}]",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!UVtWUtISe5p6TVZ9.elemWpnaci2b0000"
+    },
+    {
+      "_id": "elemWpnaci3b0000",
+      "name": "Elemental Weapon: Acid +3",
+      "img": "icons/magic/fire/dagger-rune-enchant-purple-orange.webp",
+      "type": "enchantment",
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "statuses": [],
+      "flags": {
+        "cat": {
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "green"
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "green"
+              }
+            }
+          }
+        }
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "type": "override",
+            "value": "{} (Acid)",
+            "priority": 20
+          },
+          {
+            "key": "system.properties",
+            "type": "add",
+            "value": "mgc",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "type": "add",
+            "value": "3",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].damage.parts",
+            "type": "add",
+            "value": "[{\"number\":3,\"denomination\":4,\"types\":[\"acid\"]}]",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!UVtWUtISe5p6TVZ9.elemWpnaci3b0000"
+    },
+    {
+      "_id": "elemWpncol1b0000",
+      "name": "Elemental Weapon: Cold +1",
+      "img": "icons/magic/fire/dagger-rune-enchant-purple-orange.webp",
+      "type": "enchantment",
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "statuses": [],
+      "flags": {
+        "cat": {
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "blue"
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "blue"
+              }
+            }
+          }
+        }
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "type": "override",
+            "value": "{} (Cold)",
+            "priority": 20
+          },
+          {
+            "key": "system.properties",
+            "type": "add",
+            "value": "mgc",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "type": "add",
+            "value": "1",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].damage.parts",
+            "type": "add",
+            "value": "[{\"number\":1,\"denomination\":4,\"types\":[\"cold\"]}]",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!UVtWUtISe5p6TVZ9.elemWpncol1b0000"
+    },
+    {
+      "_id": "elemWpncol2b0000",
+      "name": "Elemental Weapon: Cold +2",
+      "img": "icons/magic/fire/dagger-rune-enchant-purple-orange.webp",
+      "type": "enchantment",
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "statuses": [],
+      "flags": {
+        "cat": {
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "blue"
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "blue"
+              }
+            }
+          }
+        }
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "type": "override",
+            "value": "{} (Cold)",
+            "priority": 20
+          },
+          {
+            "key": "system.properties",
+            "type": "add",
+            "value": "mgc",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "type": "add",
+            "value": "2",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].damage.parts",
+            "type": "add",
+            "value": "[{\"number\":2,\"denomination\":4,\"types\":[\"cold\"]}]",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!UVtWUtISe5p6TVZ9.elemWpncol2b0000"
+    },
+    {
+      "_id": "elemWpncol3b0000",
+      "name": "Elemental Weapon: Cold +3",
+      "img": "icons/magic/fire/dagger-rune-enchant-purple-orange.webp",
+      "type": "enchantment",
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "statuses": [],
+      "flags": {
+        "cat": {
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "blue"
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "blue"
+              }
+            }
+          }
+        }
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "type": "override",
+            "value": "{} (Cold)",
+            "priority": 20
+          },
+          {
+            "key": "system.properties",
+            "type": "add",
+            "value": "mgc",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "type": "add",
+            "value": "3",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].damage.parts",
+            "type": "add",
+            "value": "[{\"number\":3,\"denomination\":4,\"types\":[\"cold\"]}]",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!UVtWUtISe5p6TVZ9.elemWpncol3b0000"
+    },
+    {
+      "_id": "elemWpnfir1b0000",
+      "name": "Elemental Weapon: Fire +1",
+      "img": "icons/magic/fire/dagger-rune-enchant-purple-orange.webp",
+      "type": "enchantment",
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "statuses": [],
+      "flags": {
+        "cat": {
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "red"
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "red"
+              }
+            }
+          }
+        }
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "type": "override",
+            "value": "{} (Fire)",
+            "priority": 20
+          },
+          {
+            "key": "system.properties",
+            "type": "add",
+            "value": "mgc",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "type": "add",
+            "value": "1",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].damage.parts",
+            "type": "add",
+            "value": "[{\"number\":1,\"denomination\":4,\"types\":[\"fire\"]}]",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!UVtWUtISe5p6TVZ9.elemWpnfir1b0000"
+    },
+    {
+      "_id": "elemWpnfir2b0000",
+      "name": "Elemental Weapon: Fire +2",
+      "img": "icons/magic/fire/dagger-rune-enchant-purple-orange.webp",
+      "type": "enchantment",
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "statuses": [],
+      "flags": {
+        "cat": {
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "red"
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "red"
+              }
+            }
+          }
+        }
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "type": "override",
+            "value": "{} (Fire)",
+            "priority": 20
+          },
+          {
+            "key": "system.properties",
+            "type": "add",
+            "value": "mgc",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "type": "add",
+            "value": "2",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].damage.parts",
+            "type": "add",
+            "value": "[{\"number\":2,\"denomination\":4,\"types\":[\"fire\"]}]",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!UVtWUtISe5p6TVZ9.elemWpnfir2b0000"
+    },
+    {
+      "_id": "elemWpnfir3b0000",
+      "name": "Elemental Weapon: Fire +3",
+      "img": "icons/magic/fire/dagger-rune-enchant-purple-orange.webp",
+      "type": "enchantment",
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "statuses": [],
+      "flags": {
+        "cat": {
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "red"
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "red"
+              }
+            }
+          }
+        }
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "type": "override",
+            "value": "{} (Fire)",
+            "priority": 20
+          },
+          {
+            "key": "system.properties",
+            "type": "add",
+            "value": "mgc",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "type": "add",
+            "value": "3",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].damage.parts",
+            "type": "add",
+            "value": "[{\"number\":3,\"denomination\":4,\"types\":[\"fire\"]}]",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!UVtWUtISe5p6TVZ9.elemWpnfir3b0000"
+    },
+    {
+      "_id": "elemWpnlig1b0000",
+      "name": "Elemental Weapon: Lightning +1",
+      "img": "icons/magic/fire/dagger-rune-enchant-purple-orange.webp",
+      "type": "enchantment",
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "statuses": [],
+      "flags": {
+        "cat": {
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "purple"
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "purple"
+              }
+            }
+          }
+        }
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "type": "override",
+            "value": "{} (Lightning)",
+            "priority": 20
+          },
+          {
+            "key": "system.properties",
+            "type": "add",
+            "value": "mgc",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "type": "add",
+            "value": "1",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].damage.parts",
+            "type": "add",
+            "value": "[{\"number\":1,\"denomination\":4,\"types\":[\"lightning\"]}]",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!UVtWUtISe5p6TVZ9.elemWpnlig1b0000"
+    },
+    {
+      "_id": "elemWpnlig2b0000",
+      "name": "Elemental Weapon: Lightning +2",
+      "img": "icons/magic/fire/dagger-rune-enchant-purple-orange.webp",
+      "type": "enchantment",
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "statuses": [],
+      "flags": {
+        "cat": {
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "purple"
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "purple"
+              }
+            }
+          }
+        }
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "type": "override",
+            "value": "{} (Lightning)",
+            "priority": 20
+          },
+          {
+            "key": "system.properties",
+            "type": "add",
+            "value": "mgc",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "type": "add",
+            "value": "2",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].damage.parts",
+            "type": "add",
+            "value": "[{\"number\":2,\"denomination\":4,\"types\":[\"lightning\"]}]",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!UVtWUtISe5p6TVZ9.elemWpnlig2b0000"
+    },
+    {
+      "_id": "elemWpnlig3b0000",
+      "name": "Elemental Weapon: Lightning +3",
+      "img": "icons/magic/fire/dagger-rune-enchant-purple-orange.webp",
+      "type": "enchantment",
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "statuses": [],
+      "flags": {
+        "cat": {
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "purple"
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "purple"
+              }
+            }
+          }
+        }
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "type": "override",
+            "value": "{} (Lightning)",
+            "priority": 20
+          },
+          {
+            "key": "system.properties",
+            "type": "add",
+            "value": "mgc",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "type": "add",
+            "value": "3",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].damage.parts",
+            "type": "add",
+            "value": "[{\"number\":3,\"denomination\":4,\"types\":[\"lightning\"]}]",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!UVtWUtISe5p6TVZ9.elemWpnlig3b0000"
+    },
+    {
+      "_id": "elemWpnthu1b0000",
+      "name": "Elemental Weapon: Thunder +1",
+      "img": "icons/magic/fire/dagger-rune-enchant-purple-orange.webp",
+      "type": "enchantment",
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "statuses": [],
+      "flags": {
+        "cat": {
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "blue"
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "blue"
+              }
+            }
+          }
+        }
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "type": "override",
+            "value": "{} (Thunder)",
+            "priority": 20
+          },
+          {
+            "key": "system.properties",
+            "type": "add",
+            "value": "mgc",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "type": "add",
+            "value": "1",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].damage.parts",
+            "type": "add",
+            "value": "[{\"number\":1,\"denomination\":4,\"types\":[\"thunder\"]}]",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!UVtWUtISe5p6TVZ9.elemWpnthu1b0000"
+    },
+    {
+      "_id": "elemWpnthu2b0000",
+      "name": "Elemental Weapon: Thunder +2",
+      "img": "icons/magic/fire/dagger-rune-enchant-purple-orange.webp",
+      "type": "enchantment",
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "statuses": [],
+      "flags": {
+        "cat": {
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "blue"
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "blue"
+              }
+            }
+          }
+        }
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "type": "override",
+            "value": "{} (Thunder)",
+            "priority": 20
+          },
+          {
+            "key": "system.properties",
+            "type": "add",
+            "value": "mgc",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "type": "add",
+            "value": "2",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].damage.parts",
+            "type": "add",
+            "value": "[{\"number\":2,\"denomination\":4,\"types\":[\"thunder\"]}]",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!UVtWUtISe5p6TVZ9.elemWpnthu2b0000"
+    },
+    {
+      "_id": "elemWpnthu3b0000",
+      "name": "Elemental Weapon: Thunder +3",
+      "img": "icons/magic/fire/dagger-rune-enchant-purple-orange.webp",
+      "type": "enchantment",
+      "transfer": false,
+      "disabled": false,
+      "description": "",
+      "statuses": [],
+      "flags": {
+        "cat": {
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "blue"
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "blue"
+              }
+            }
+          }
+        }
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "name",
+            "type": "override",
+            "value": "{} (Thunder)",
+            "priority": 20
+          },
+          {
+            "key": "system.properties",
+            "type": "add",
+            "value": "mgc",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].attack.bonus",
+            "type": "add",
+            "value": "3",
+            "priority": 20
+          },
+          {
+            "key": "activities[attack].damage.parts",
+            "type": "add",
+            "value": "[{\"number\":3,\"denomination\":4,\"types\":[\"thunder\"]}]",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!UVtWUtISe5p6TVZ9.elemWpnthu3b0000"
+    }
+  ],
+  "folder": "dIULQZnOw9ECXyoi",
   "flags": {
     "midiProperties": {
       "confirmTargets": "default",
@@ -208,22 +1405,18 @@
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "elementalWeapon",
-        "version": "1.2.22",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "elementalWeapon"
-          ]
-        }
+        "version": "2.1.9"
       }
     }
   },
   "_id": "UVtWUtISe5p6TVZ9",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!UVtWUtISe5p6TVZ9"
 }

@@ -1,76 +1,14 @@
 {
-  "name": "Wrathful Smite",
   "type": "spell",
   "system": {
-    "source": {
-      "custom": "PHB 2024",
-      "book": "",
-      "page": "",
-      "license": "",
-      "revision": 1,
-      "rules": "2024"
-    },
-    "description": {
-      "value": "",
-      "chat": ""
-    },
-    "level": 1,
-    "school": "nec",
-    "properties": [
-      "vocal",
-      "mgc"
-    ],
-    "materials": {
-      "value": "",
-      "consumed": false,
-      "cost": 0,
-      "supply": 0
-    },
-    "target": {
-      "affects": {
-        "type": "any",
-        "count": "",
-        "choice": false,
-        "special": ""
-      },
-      "template": {
-        "units": "",
-        "contiguous": false,
-        "type": ""
-      }
-    },
-    "range": {
-      "value": "0",
-      "units": "self",
-      "special": ""
-    },
-    "activation": {
-      "type": "bonus",
-      "condition": "",
-      "value": 1
-    },
-    "duration": {
-      "value": "1",
-      "units": "minute"
-    },
-    "uses": {
-      "max": "",
-      "spent": 0,
-      "recovery": []
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": true
-    },
-    "ability": "",
     "activities": {
-      "EMcvKIpeihtePBBF": {
+      "RMyOwb97mySmeoAF": {
         "type": "save",
-        "_id": "EMcvKIpeihtePBBF",
+        "_id": "RMyOwb97mySmeoAF",
         "sort": 0,
         "activation": {
-          "type": "action",
-          "value": null,
+          "type": "bonus",
+          "value": 1,
           "override": false
         },
         "consumption": {
@@ -84,21 +22,35 @@
           "chatFlavor": ""
         },
         "duration": {
-          "units": "inst",
+          "units": "minute",
+          "value": "1",
           "concentration": false,
-          "override": false
+          "override": true
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "wlhPIDnsn2vnd1F2",
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
         "range": {
-          "override": false
+          "units": "touch",
+          "special": "",
+          "override": true
         },
         "target": {
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "type": ""
           },
           "affects": {
-            "choice": false
+            "choice": false,
+            "count": "",
+            "type": ""
           },
           "override": false,
           "prompt": true
@@ -108,12 +60,109 @@
           "recovery": [],
           "max": ""
         },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "never",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "wrathful-smite-rider",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": true,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Wrathful Smite",
+        "identifier": "wrathful-smite-rider",
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "attackRider"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "attackRider": {
+                  "bonus": "1d6",
+                  "bonusDamageType": "necrotic",
+                  "attackType": "meleeWeaponAttack",
+                  "ownTurn": true,
+                  "useActivityCosts": true,
+                  "animation": {
+                    "source": "chris-premades",
+                    "identifier": "smite"
+                  }
+                }
+              }
+            },
+            "animationGenericConfig": {
+              "chris-premades": {
+                "attackRider": {
+                  "chris-premades": {
+                    "smite": {
+                      "color": "dark_purple"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "damage": {
+          "onSave": "none",
           "parts": [],
           "critical": {
             "allow": false
-          },
-          "onSave": "half"
+          }
         },
         "save": {
           "ability": [
@@ -123,115 +172,159 @@
             "calculation": "spellcasting",
             "formula": ""
           }
-        },
-        "useConditionText": "",
-        "useConditionReason": "",
-        "effectConditionText": "",
-        "otherActivityId": "",
-        "macroData": {
-          "name": "",
-          "command": ""
-        },
-        "ignoreTraits": {
-          "idi": false,
-          "idr": false,
-          "idv": false,
-          "ida": false
-        },
-        "midiProperties": {
-          "ignoreTraits": [],
-          "triggeredActivityId": "none",
-          "triggeredActivityConditionText": "",
-          "triggeredActivityTargets": "targets",
-          "triggeredActivityRollAs": "self",
-          "forceDialog": false,
-          "confirmTargets": "default",
-          "autoTargetType": "any",
-          "autoTargetAction": "default",
-          "automationOnly": false,
-          "otherActivityCompatible": true,
-          "identifier": "",
-          "displayActivityName": false,
-          "rollMode": "default",
-          "chooseEffects": false,
-          "toggleEffect": false,
-          "ignoreFullCover": false
-        },
-        "isOverTimeFlag": false,
-        "overTimeProperties": {
-          "saveRemoves": true,
-          "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
-        },
-        "name": "",
-        "img": "",
-        "appliedEffects": []
+        }
       }
     },
+    "uses": {
+      "spent": null,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
     "identifier": "wrathful-smite",
-    "sourceClass": ""
+    "source": {
+      "book": "PHB 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
+    },
+    "activation": {
+      "type": "bonus",
+      "value": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "1",
+      "units": "minute"
+    },
+    "level": 1,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "vocal"
+    ],
+    "range": {
+      "units": "self"
+    },
+    "school": "nec",
+    "target": {
+      "affects": {
+        "count": "",
+        "type": "creature",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    },
+    "method": "spell",
+    "prepared": 1
   },
-  "img": "icons/magic/fire/dagger-rune-enchant-flame-purple-orange.webp",
+  "effects": [
+    {
+      "name": "Wrathful Smite",
+      "img": "icons/magic/fire/dagger-rune-enchant-flame-purple-orange.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "wlhPIDnsn2vnd1F2",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.OverTime",
+            "value": "turn=end,allowIncapacitated=true,rollType=save,saveAbility=wis,saveDC=$activity.dc,saveDamage=nodamage,saveCount=1,saveMagic=true,rollMode=public,",
+            "priority": 20,
+            "type": "custom",
+            "phase": "initial",
+            "_id": "SorG13dDXMaF3zfP",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": 60,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "tint": "#ffffff",
+      "statuses": [
+        "frightened"
+      ],
+      "flags": {
+        "dnd5e": {
+          "riders": {
+            "statuses": []
+          }
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "identifier": "wrathfulSmiteFrightened"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "showIcon": 2,
+      "description": "",
+      "folder": null,
+      "sort": 0,
+      "_key": "!items.effects!yqZqt2OBh48dR7Jf.wlhPIDnsn2vnd1F2"
+    }
+  ],
+  "name": "Wrathful Smite",
   "flags": {
-    "midiProperties": {
-      "magicdam": true,
-      "magiceffect": true,
-      "confirmTargets": "default",
-      "saveDamage": "default",
-      "bonusSaveDamage": "default",
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "critOther": false,
-      "offHandWeapon": false,
-      "concentration": true,
-      "noConcentrationCheck": false,
-      "toggleEffect": false,
-      "ignoreTotalCover": false,
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
-    },
     "midi-qol": {
-      "rollAttackPerTarget": "default",
-      "removeAttackDamageButtons": "default",
-      "itemCondition": "",
-      "effectCondition": "",
-      "onUseMacroName": "",
-      "AoETargetType": "any",
-      "AoETargetTypeIncludeSelf": true,
-      "autoTarget": "default",
-      "reactionCondition": "",
-      "otherCondition": ""
+      "removeAttackDamageButtons": "default"
     },
-    "core": {},
+    "midiProperties": {
+      "confirmTargets": "default",
+      "magicdam": true,
+      "magiceffect": true
+    },
     "dnd5e": {
       "riders": {
         "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "version": "1.1.14",
-        "identifier": "wrathfulSmite",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "wrathfulSmite"
-          ],
-          "actor": [
-            "wrathfulSmite"
-          ]
-        }
+        "version": "2.1.3"
       }
     }
   },
-  "effects": [],
-  "folder": null,
+  "img": "icons/magic/fire/dagger-rune-enchant-flame-purple-orange.webp",
+  "folder": "CVVxOC68UMmmK5zv",
   "_id": "yqZqt2OBh48dR7Jf",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!yqZqt2OBh48dR7Jf"
 }

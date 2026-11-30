@@ -19,31 +19,34 @@
           "targets": []
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": false
+          "override": false,
+          "expiry": null
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "auraVitalityHost"
+          }
+        ],
         "range": {
-          "override": false
+          "override": false,
+          "units": "self"
         },
         "target": {
+          "prompt": true,
           "template": {
             "contiguous": false,
-            "units": "ft",
-            "type": ""
+            "units": "ft"
           },
           "affects": {
-            "choice": false,
-            "count": "",
-            "type": "self",
-            "special": ""
+            "choice": false
           },
-          "override": true,
-          "prompt": true
+          "override": false
         },
         "uses": {
           "spent": 0,
@@ -66,7 +69,8 @@
           "idi": false,
           "idr": false,
           "idv": false,
-          "ida": false
+          "ida": false,
+          "idm": false
         },
         "midiProperties": {
           "ignoreTraits": [],
@@ -74,12 +78,73 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
           "confirmTargets": "default",
           "automationOnly": false,
-          "identifier": ""
+          "identifier": "",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
         },
-        "name": ""
+        "name": "",
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionReason": "",
+        "otherActivityId": null,
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true
       },
       "AKDhT9uFmO6Zbwu2": {
         "type": "heal",
@@ -87,32 +152,28 @@
         "sort": 0,
         "activation": {
           "type": "special",
-          "value": null,
-          "override": true,
-          "condition": ""
+          "value": 1,
+          "condition": "",
+          "override": true
         },
         "consumption": {
+          "targets": [],
           "scaling": {
-            "allowed": false
+            "allowed": false,
+            "max": ""
           },
-          "spellSlot": false,
-          "targets": [
-            {
-              "type": "activityUses",
-              "value": "1",
-              "scaling": {
-                "mode": ""
-              }
-            }
-          ]
+          "spellSlot": false
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": true
+          "override": true,
+          "value": "",
+          "special": ""
         },
         "effects": [],
         "range": {
@@ -125,7 +186,8 @@
           "template": {
             "contiguous": false,
             "units": "ft",
-            "type": ""
+            "type": "",
+            "stationary": false
           },
           "affects": {
             "choice": false,
@@ -143,7 +205,7 @@
         },
         "healing": {
           "number": 2,
-          "denomination": "6",
+          "denomination": 6,
           "types": [
             "healing"
           ],
@@ -154,7 +216,8 @@
             "number": 1,
             "mode": ""
           },
-          "bonus": ""
+          "bonus": "",
+          "modifiers": []
         },
         "useConditionText": "",
         "effectConditionText": "",
@@ -166,7 +229,8 @@
           "idi": false,
           "idr": false,
           "idv": false,
-          "ida": false
+          "ida": false,
+          "idm": false
         },
         "midiProperties": {
           "ignoreTraits": [],
@@ -174,14 +238,77 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
           "confirmTargets": "default",
           "automationOnly": false,
-          "identifier": ""
+          "identifier": "aura-of-vitality-heal",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "skipConcentrationCheck": false,
+          "autoCEEffects": "default"
         },
         "name": "Aura of Vitality: Heal",
         "img": "",
-        "appliedEffects": []
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "useConditionReason": "",
+        "otherActivityId": null,
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "rollAs": "target",
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "identifier": "aura-of-vitality-heal"
       }
     },
     "uses": {
@@ -198,7 +325,7 @@
       "book": "",
       "page": "",
       "license": "",
-      "custom": "PHB 2024",
+      "custom": "",
       "rules": "2024",
       "revision": 1
     },
@@ -209,7 +336,8 @@
     },
     "duration": {
       "value": "1",
-      "units": "minute"
+      "units": "minute",
+      "expiry": null
     },
     "level": 3,
     "materials": {
@@ -217,10 +345,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
     },
     "properties": [
       "vocal",
@@ -234,23 +358,78 @@
     "target": {
       "affects": {
         "count": "",
-        "type": "",
+        "type": "self",
         "choice": false,
         "special": ""
       },
       "template": {
         "count": "",
         "contiguous": false,
-        "type": "radius",
-        "size": "30",
+        "type": "",
+        "size": "",
         "width": "",
         "height": "",
-        "units": "ft"
+        "units": "ft",
+        "stationary": false
       }
     },
-    "sourceClass": ""
+    "method": "spell",
+    "prepared": 0
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "auraVitalityHost",
+      "name": "Aura of Vitality",
+      "img": "icons/magic/life/cross-area-circle-green-white.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "flags": {
+        "cat": {
+          "identifier": "auraOfVitality",
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "green",
+                "aura": true
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "green",
+                "aura": true
+              }
+            }
+          },
+          "macros": {
+            "combat": [
+              {
+                "source": "chris-premades",
+                "rules": "2024",
+                "identifier": "auraOfVitalityTurn"
+              }
+            ]
+          }
+        }
+      },
+      "statuses": [],
+      "description": "",
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!t3Kxi97FTeHZLa1I.auraVitalityHost"
+    }
+  ],
   "name": "Aura of Vitality",
   "flags": {
     "midi-qol": {
@@ -273,47 +452,33 @@
     },
     "dnd5e": {
       "riders": {
-        "activity": [
-          "AKDhT9uFmO6Zbwu2"
-        ],
+        "activity": [],
         "effect": []
-      },
-      "last": {
-        "AKDhT9uFmO6Zbwu2": {
-          "damageType": {
-            "0": "healing"
-          }
-        }
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "auraOfVitality",
-        "version": "1.2.28",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
+        "version": "2.1.9"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "auraOfVitality"
-          ]
-        }
-      },
-      "hiddenActivities": [
-        "auraOfVitalityHealing"
-      ],
-      "activityIdentifiers": {
-        "auraOfVitality": "6CwnELQaYAmzXkox",
-        "auraOfVitalityHealing": "AKDhT9uFmO6Zbwu2"
-      },
-      "spellActivities": [
-        "auraOfVitalityHealing"
-      ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "aura-of-vitality"
+          }
+        ]
+      }
     }
   },
   "img": "icons/magic/life/cross-area-circle-green-white.webp",
-  "folder": null,
+  "folder": "dIULQZnOw9ECXyoi",
   "_id": "t3Kxi97FTeHZLa1I",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!t3Kxi97FTeHZLa1I"
 }

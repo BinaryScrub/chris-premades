@@ -146,34 +146,25 @@
         "height": "",
         "units": "ft"
       }
-    },
-    "sourceClass": ""
+    }
   },
   "effects": [
     {
       "name": "Blade Ward",
-      "changes": [
-        {
-          "key": "flags.midi-qol.grants.attack.bonus.all",
-          "mode": 2,
-          "value": "-1d4",
-          "priority": 20
-        }
-      ],
       "transfer": false,
       "img": "icons/equipment/shield/buckler-wooden-boss-glowing-blue.webp",
       "_id": "ynXhbNOfYRje4keY",
       "type": "base",
-      "system": {},
+      "system": {
+        "changes": [],
+        "magical": true
+      },
       "disabled": false,
       "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": 60,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
       },
       "description": "",
       "origin": null,
@@ -181,23 +172,49 @@
       "statuses": [],
       "flags": {
         "dae": {
-          "enableCondition": "",
-          "disableCondition": "",
-          "disableIncapacitated": false,
-          "selfTarget": false,
-          "selfTargetAlways": false,
-          "dontApply": false,
           "stackable": "multi",
-          "showIcon": false,
-          "durationExpression": "",
-          "macroRepeat": "none",
-          "specialDuration": []
+          "expiryMode": "delete"
         },
         "core": {
           "overlay": false
+        },
+        "cat": {
+          "identifier": "bladeWard",
+          "macros": {
+            "roll": [
+              {
+                "source": "chris-premades",
+                "rules": "2024",
+                "identifier": "blade-ward"
+              }
+            ]
+          },
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "blue",
+                "shield": true
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "blue",
+                "shield": true
+              }
+            }
+          }
         }
       },
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!r1MLGWtfVPTVFBNt.ynXhbNOfYRje4keY"
     }
   ],
@@ -216,23 +233,22 @@
         "activity": [],
         "effect": []
       },
-      "dependents": [
-        {
-          "uuid": "Actor.yy1I4W4hqhw1yaiM.ActiveEffect.j4L3NmQAKYxBeC4a"
-        }
-      ]
+      "dependents": []
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "bladeWard",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern",
-        "version": "1.1.15"
+        "version": "2.1.9"
       }
     }
   },
   "img": "icons/equipment/shield/buckler-wooden-boss-glowing-blue.webp",
-  "folder": null,
+  "folder": "REb9WDPmbn6kA7fP",
   "_id": "r1MLGWtfVPTVFBNt",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!r1MLGWtfVPTVFBNt"
 }

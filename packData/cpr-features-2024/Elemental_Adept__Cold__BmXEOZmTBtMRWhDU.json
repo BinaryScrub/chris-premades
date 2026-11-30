@@ -1,0 +1,132 @@
+{
+  "_id": "BmXEOZmTBtMRWhDU",
+  "name": "Elemental Adept (Cold)",
+  "type": "feat",
+  "img": "icons/magic/water/projectile-ice-chunk-blue.webp",
+  "folder": "M3jqOSOgp6TElvqU",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "book": "PHB 2024",
+      "page": "",
+      "license": ""
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "properties": [],
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "identifier": "elemental-adept-cold",
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "H9dRgUsKKKTR9Nqv",
+      "name": "Elemental Adept (Cold)",
+      "img": "icons/magic/water/projectile-ice-chunk-blue.webp",
+      "type": "base",
+      "origin": null,
+      "transfer": true,
+      "disabled": false,
+      "statuses": [],
+      "description": "",
+      "tint": "#ffffff",
+      "showIcon": 0,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "damage",
+            "type": "dnd5e.damage.ignore.resistance",
+            "value": "cold",
+            "phase": "initial",
+            "priority": 100,
+            "_id": "7GTYRPBOo1qXQVhU",
+            "conditions": "{\"k\":\"item.school\",\"o\":\"empty\",\"v\":false}",
+            "replacement": ""
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "flags": {},
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!BmXEOZmTBtMRWhDU.H9dRgUsKKKTR9Nqv"
+    }
+  ],
+  "flags": {
+    "cat": {
+      "alternateAttributes": {
+        "RollModifier": [
+          {
+            "value": [
+              "min2"
+            ],
+            "restrictions": {
+              "DamageType": {
+                "value": [
+                  "cold"
+                ]
+              },
+              "Type": {
+                "value": [
+                  "spell"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.9"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!BmXEOZmTBtMRWhDU"
+}

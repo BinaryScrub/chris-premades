@@ -6,7 +6,7 @@
       "chat": ""
     },
     "source": {
-      "custom": "PHB 2024",
+      "custom": "",
       "revision": 1,
       "rules": "2024",
       "book": "",
@@ -19,7 +19,8 @@
     },
     "duration": {
       "value": "1",
-      "units": "minute"
+      "units": "minute",
+      "expiry": null
     },
     "target": {
       "affects": {
@@ -33,7 +34,8 @@
         "size": "20",
         "contiguous": false,
         "count": "",
-        "height": "40"
+        "height": "40",
+        "stationary": false
       }
     },
     "range": {
@@ -54,10 +56,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
     },
     "properties": [
       "vocal",
@@ -83,12 +81,14 @@
           "spellSlot": true
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": false
+          "override": false,
+          "expiry": null
         },
         "effects": [],
         "range": {
@@ -99,7 +99,8 @@
           "prompt": true,
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "stationary": false
           },
           "affects": {
             "choice": false
@@ -138,7 +139,6 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
           "confirmTargets": "default",
           "autoTargetType": "any",
           "autoTargetAction": "default",
@@ -148,8 +148,7 @@
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
+          "forceDamageDialog": "false",
           "otherActivityAsParentType": true,
           "toggleEffect": false,
           "ignoreFullCover": false,
@@ -157,15 +156,92 @@
           "magicEffect": false,
           "magicDamage": false,
           "noConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
         },
         "isOverTimeFlag": false,
         "overTimeProperties": {
           "saveRemoves": true,
           "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
+          "postRemoveConditionText": "",
+          "rollAs": "target"
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "img": null,
+        "behaviors": [
+          {
+            "name": "",
+            "_id": "sleetStormTerr01",
+            "type": "difficultTerrain",
+            "config": {
+              "types": [
+                "ice"
+              ]
+            },
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
+        "flags": {
+          "cat": {
+            "placed": {
+              "region": {
+                "visibility": {
+                  "obscured": true,
+                  "magicalDarkness": false
+                },
+                "coreVisibility": 0,
+                "activities": [
+                  {
+                    "id": "J8iDwMUelCh5xbIN",
+                    "triggers": [
+                      "enter",
+                      "turnStart"
+                    ],
+                    "disposition": "all",
+                    "oncePerTurn": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true
       },
       "J8iDwMUelCh5xbIN": {
         "type": "save",
@@ -174,23 +250,27 @@
         "activation": {
           "type": "special",
           "value": null,
-          "override": true,
-          "condition": ""
+          "condition": "",
+          "override": true
         },
         "consumption": {
+          "targets": [],
           "scaling": {
-            "allowed": false
+            "allowed": false,
+            "max": ""
           },
-          "spellSlot": false,
-          "targets": []
+          "spellSlot": false
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": true
+          "override": true,
+          "value": "",
+          "special": ""
         },
         "effects": [],
         "range": {
@@ -202,7 +282,8 @@
           "template": {
             "contiguous": false,
             "units": "ft",
-            "type": ""
+            "type": "",
+            "stationary": false
           },
           "affects": {
             "choice": false,
@@ -232,7 +313,8 @@
           "dc": {
             "calculation": "spellcasting",
             "formula": ""
-          }
+          },
+          "visible": true
         },
         "useConditionText": "",
         "effectConditionText": "",
@@ -255,18 +337,16 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
-          "confirmTargets": "default",
+          "confirmTargets": "never",
           "autoTargetType": "any",
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "sleet-storm-prone",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
+          "forceDamageDialog": "false",
           "otherActivityAsParentType": true,
           "toggleEffect": false,
           "ignoreFullCover": false,
@@ -274,21 +354,79 @@
           "magicEffect": false,
           "magicDamage": false,
           "noConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
         },
         "isOverTimeFlag": false,
         "overTimeProperties": {
           "saveRemoves": true,
           "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
+          "postRemoveConditionText": "",
+          "rollAs": "target"
         },
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "img": null,
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true,
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "proneOnFail"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "proneOnFail": {
+                  "skipProne": true
+                }
+              }
+            }
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "identifier": "sleet-storm-prone"
       }
     },
     "identifier": "sleet-storm",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
@@ -315,7 +453,6 @@
       "idv": false,
       "ida": false
     },
-    "core": {},
     "midi-qol": {
       "effectActivation": false,
       "onUseMacroName": "",
@@ -331,41 +468,49 @@
     },
     "dnd5e": {
       "riders": {
-        "activity": [
-          "J8iDwMUelCh5xbIN"
-        ],
+        "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "version": "1.2.34",
-        "identifier": "sleetStorm",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
+        "version": "2.1.5"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "sleetStorm"
-          ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "sleet-storm"
+          },
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "areaAnimation": {
+              "source": "chris-premades",
+              "identifier": "sleetStorm"
+            }
+          }
         }
-      },
-      "hiddenActivities": [
-        "sleetStormProne"
-      ],
-      "activityIdentifiers": {
-        "sleetStorm": "dnd5eactivity000",
-        "sleetStormProne": "J8iDwMUelCh5xbIN"
-      },
-      "spellActivities": [
-        "sleetStormProne"
-      ]
+      }
     }
   },
   "effects": [],
   "img": "icons/magic/water/projectile-ice-teardrops-salvo.webp",
-  "folder": null,
+  "folder": "dIULQZnOw9ECXyoi",
   "_id": "8QPh6sLXEBP9oVT1",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!8QPh6sLXEBP9oVT1"
 }

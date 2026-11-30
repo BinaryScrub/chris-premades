@@ -1,0 +1,92 @@
+{
+  "name": "Thrown Weapon Fighting",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "fighting-style-thrown-weapon-fighting",
+    "source": {
+      "book": "PHB",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "repeatable": false,
+      "level": 1
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": "fightingStyle"
+    }
+  },
+  "flags": {
+    "cat": {
+      "genericConfig": {
+        "chris-premades": {
+          "damageBonusToOneRoll": {
+            "attackType": "rangedWeaponAttack",
+            "bonus": "2",
+            "bonusDamageType": [],
+            "damageType": [],
+            "healingType": [],
+            "identifiers": [],
+            "itemType": [],
+            "phase": "postResult",
+            "rollActivity": "",
+            "rollItem": false,
+            "spellLevel": [],
+            "spellSchool": [],
+            "useActivityCosts": false,
+            "allowCritical": true,
+            "properties": [
+              "thr"
+            ]
+          }
+        }
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "identifier": "damageBonusToOneRoll",
+            "rules": "all"
+          }
+        ]
+      },
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.11",
+        "aliases": [
+          "thrown-weapon-fighting"
+        ]
+      }
+    }
+  },
+  "img": "icons/weapons/thrown/daggers-kunai-purple.webp",
+  "folder": "CIKnrWi8pzShUTW9",
+  "_id": "mQ6DVvMKmnF7VPB0",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!mQ6DVvMKmnF7VPB0"
+}

@@ -1,12 +1,18 @@
 {
+    "eslint.useFlatConfig": false,
     "javascript.preferences.importModuleSpecifierEnding": "js",
     "javascript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces": false,
     "javascript.preferences.quoteStyle": "single",
-    "javascript.preferences.autoImportFileExcludePatterns": ["**/node_modules/**"],
+    "javascript.preferences.autoImportFileExcludePatterns": [
+        "**/node_modules/**"
+    ],
     "i18n-ally.localesPaths": [
         "lang",
         "symlinks/foundryLang",
         "symlinks/dndLang"
+        "../cat/lang",
+        "../cat/dnd5e/lang",
+        "../cat/foundry/lang"
     ],
     "i18n-ally.keystyle": "nested",
     "i18n-ally.indent": 4,

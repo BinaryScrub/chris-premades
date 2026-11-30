@@ -58,10 +58,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": true
-    },
     "activities": {
       "dnd5eactivity000": {
         "_id": "dnd5eactivity000",
@@ -197,7 +193,6 @@
       }
     },
     "identifier": "toll-the-dead",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 1
   },
@@ -234,40 +229,35 @@
       "ida": false
     },
     "dnd5e": {
-      "last": {
-        "dnd5eactivity000": {
-          "damageType": {
-            "0": "necrotic"
-          }
-        }
-      },
       "riders": {
         "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "tollTheDead",
-        "version": "1.2.22",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
-      },
-      "config": {
-        "formula": "1d12"
+        "version": "2.0.0"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "tollTheDead"
-          ]
-        }
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "toll-the-dead"
+          }
+        ]
       }
     }
   },
   "effects": [],
   "img": "icons/magic/death/skull-humanoid-worn-teal.webp",
-  "folder": null,
+  "folder": "REb9WDPmbn6kA7fP",
   "_id": "ZP4AYkp8jKluNXCZ",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!ZP4AYkp8jKluNXCZ"
 }

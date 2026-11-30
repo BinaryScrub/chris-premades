@@ -56,10 +56,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "properties": [
       "vocal",
       "somatic",
@@ -100,10 +96,13 @@
           "prompt": true,
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "type": ""
           },
           "affects": {
-            "choice": false
+            "choice": false,
+            "count": "",
+            "type": ""
           },
           "override": false
         },
@@ -145,7 +144,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "spikeGrowth",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -166,12 +165,47 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "otherActivityId": "none"
+        "otherActivityId": "",
+        "name": "",
+        "identifier": "spikeGrowth",
+        "behaviors": [
+          {
+            "name": "",
+            "_id": "spkDifTerrain001",
+            "type": "difficultTerrain",
+            "config": {
+              "types": []
+            },
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
+        "flags": {
+          "cat": {
+            "placed": {
+              "region": {
+                "activities": [
+                  {
+                    "id": "TqUZRrgRnDNmwqAZ",
+                    "triggers": [
+                      "moved"
+                    ],
+                    "disposition": "all",
+                    "oncePerTurn": false,
+                    "perDistance": 5
+                  }
+                ]
+              }
+            }
+          }
+        }
       },
       "TqUZRrgRnDNmwqAZ": {
         "type": "damage",
         "_id": "TqUZRrgRnDNmwqAZ",
-        "sort": 0,
+        "sort": 100,
         "activation": {
           "type": "special",
           "value": null,
@@ -237,7 +271,8 @@
               ],
               "scaling": {
                 "mode": "",
-                "number": 1
+                "number": null,
+                "formula": ""
               }
             }
           ]
@@ -269,7 +304,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "spikeGrowthDamage",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -291,11 +326,17 @@
           "postRemoveConditionText": ""
         },
         "img": "",
-        "appliedEffects": []
+        "appliedEffects": [],
+        "identifier": "spikeGrowthDamage",
+        "otherActivityId": "",
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        }
       }
     },
     "identifier": "spike-growth",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
@@ -312,7 +353,8 @@
       "effectCondition": "",
       "removeAttackDamageButtons": "default",
       "reactionCondition": "",
-      "otherCondition": ""
+      "otherCondition": "",
+      "forceCEOff": true
     },
     "midiProperties": {
       "nodam": false,
@@ -321,7 +363,7 @@
       "rollOther": false,
       "critOther": false,
       "magicdam": false,
-      "magiceffect": false,
+      "magiceffect": true,
       "concentration": false,
       "toggleEffect": false,
       "ignoreTotalCover": false,
@@ -335,49 +377,44 @@
       "idv": false,
       "ida": false
     },
-    "core": {},
     "dnd5e": {
       "riders": {
-        "activity": [
-          "TqUZRrgRnDNmwqAZ"
-        ],
+        "activity": [],
         "effect": []
+      }
+    },
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.5"
       },
-      "last": {
-        "TqUZRrgRnDNmwqAZ": {
-          "damageType": {
-            "0": "piercing"
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "areaAnimation": {
+              "source": "chris-premades",
+              "identifier": "spikeGrowth"
+            }
           }
         }
       }
-    },
-    "chris-premades": {
-      "info": {
-        "version": "1.2.28",
-        "identifier": "spikeGrowth",
-        "source": "chris-premades",
-        "rules": "modern"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "spikeGrowth"
-          ]
-        }
-      },
-      "hiddenActivities": [
-        "spikeGrowthDamage"
-      ],
-      "activityIdentifiers": {
-        "spikeGrowth": "dnd5eactivity000",
-        "spikeGrowthDamage": "TqUZRrgRnDNmwqAZ"
-      },
-      "spellActivities": [
-        "spikeGrowthDamage"
-      ]
     }
   },
-  "folder": null,
+  "folder": "GPvmZmeZsEcVPYFH",
   "_id": "aqwASYbBOqJCioG8",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!aqwASYbBOqJCioG8"
 }

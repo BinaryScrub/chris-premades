@@ -5,77 +5,12 @@
   "effects": [
     {
       "_id": "41aqlsmnj4fdh9gm",
-      "changes": [
-        {
-          "key": "system.attributes.movement.walk",
-          "mode": 5,
-          "value": "0",
-          "priority": 25
-        },
-        {
-          "key": "system.attributes.movement.fly",
-          "mode": 5,
-          "value": "10",
-          "priority": 20
-        },
-        {
-          "key": "flags.midi-qol.advantage.ability.save.str",
-          "mode": 0,
-          "value": "1",
-          "priority": 20
-        },
-        {
-          "key": "flags.midi-qol.advantage.ability.save.dex",
-          "mode": 0,
-          "value": "1",
-          "priority": 20
-        },
-        {
-          "key": "flags.midi-qol.advantage.ability.save.con",
-          "mode": 0,
-          "value": "1",
-          "priority": 20
-        },
-        {
-          "key": "system.traits.dr.value",
-          "mode": 2,
-          "value": "bludgeoning",
-          "priority": 20
-        },
-        {
-          "key": "system.traits.dr.value",
-          "mode": 2,
-          "value": "piercing",
-          "priority": 25
-        },
-        {
-          "key": "system.traits.dr.value",
-          "mode": 2,
-          "value": "slashing",
-          "priority": 25
-        },
-        {
-          "key": "system.attributes.movement.swim",
-          "mode": 5,
-          "value": "0",
-          "priority": 20
-        },
-        {
-          "key": "system.attributes.movement.climb",
-          "mode": 5,
-          "value": "0",
-          "priority": 20
-        }
-      ],
       "disabled": false,
       "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
       },
       "transfer": false,
       "flags": {
@@ -113,8 +48,24 @@
           "wallsBlock": "system"
         },
         "dnd5e": {
-          "riders": {
-            "statuses": []
+          "riders": {}
+        },
+        "cat": {
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "blue"
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "blue"
+              }
+            }
           }
         }
       },
@@ -125,8 +76,130 @@
       "statuses": [],
       "img": "icons/magic/air/fog-gas-smoke-dense-green.webp",
       "type": "base",
-      "system": {},
+      "system": {
+        "changes": [
+          {
+            "key": "system.attributes.movement.speeds.walk",
+            "value": 0,
+            "priority": 25,
+            "type": "override",
+            "phase": "initial",
+            "_id": "hTbzks4mEMW3tY5d",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.attributes.movement.speeds.fly",
+            "value": 10,
+            "priority": 20,
+            "type": "override",
+            "phase": "initial",
+            "_id": "wmYinruhsNpzdgPD",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.midi-qol.advantage.ability.save.str",
+            "value": 1,
+            "priority": 20,
+            "type": "custom",
+            "phase": "initial",
+            "_id": "d9yzpPQ8jh4ayROd",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.midi-qol.advantage.ability.save.dex",
+            "value": 1,
+            "priority": 20,
+            "type": "custom",
+            "phase": "initial",
+            "_id": "FhDFTCkXRiAiTlLF",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.midi-qol.advantage.ability.save.con",
+            "value": 1,
+            "priority": 20,
+            "type": "custom",
+            "phase": "initial",
+            "_id": "RX1Jr0RIA0CMhyMI",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.dr.value",
+            "value": "bludgeoning",
+            "priority": 20,
+            "type": "add",
+            "phase": "initial",
+            "_id": "eLcVKQ0vfWzKITf4",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.dr.value",
+            "value": "piercing",
+            "priority": 25,
+            "type": "add",
+            "phase": "initial",
+            "_id": "ZH1zSw2JBQK3LwbP",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.dr.value",
+            "value": "slashing",
+            "priority": 25,
+            "type": "add",
+            "phase": "initial",
+            "_id": "xELdoHCDdn6jWVNP",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.attributes.movement.speeds.swim",
+            "value": 0,
+            "priority": 20,
+            "type": "override",
+            "phase": "initial",
+            "_id": "lQ4ZDw1Q7fKzXSR2",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.attributes.movement.speeds.climb",
+            "value": 0,
+            "priority": 20,
+            "type": "override",
+            "phase": "initial",
+            "_id": "uBExww6wPqDGiHxl",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "rider": {
+          "statuses": []
+        },
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": true
+      },
       "sort": 0,
+      "showIcon": 1,
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!FHc5vFcpo3OVMIj9.41aqlsmnj4fdh9gm"
     }
   ],
@@ -165,27 +238,16 @@
       "idv": false,
       "ida": false
     },
-    "core": {},
     "dnd5e": {
       "riders": {
         "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "name": "Gaseous Form",
-        "version": "1.2.24",
-        "identifier": "gaseousForm",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "gaseousForm"
-          ]
-        }
+        "version": "2.1.9"
       }
     }
   },
@@ -195,7 +257,7 @@
       "chat": ""
     },
     "source": {
-      "custom": "PHB 2024",
+      "custom": "",
       "revision": 1,
       "rules": "2024",
       "book": "",
@@ -208,7 +270,8 @@
     },
     "duration": {
       "value": "1",
-      "units": "hour"
+      "units": "hour",
+      "expiry": null
     },
     "target": {
       "affects": {
@@ -219,7 +282,8 @@
       "template": {
         "units": "ft",
         "contiguous": false,
-        "type": ""
+        "type": "",
+        "stationary": false
       }
     },
     "range": {
@@ -239,10 +303,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
     },
     "properties": [
       "vocal",
@@ -268,16 +328,20 @@
           "spellSlot": true
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": false
+          "override": false,
+          "expiry": null
         },
         "effects": [
           {
-            "_id": "41aqlsmnj4fdh9gm"
+            "_id": "41aqlsmnj4fdh9gm",
+            "uuid": null,
+            "level": {}
           }
         ],
         "range": {
@@ -288,12 +352,15 @@
           "prompt": true,
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "stationary": false
           },
           "affects": {
-            "choice": false
+            "choice": false,
+            "count": "@item.level - 2",
+            "type": "creature"
           },
-          "override": false
+          "override": true
         },
         "uses": {
           "spent": 0,
@@ -327,7 +394,6 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
           "confirmTargets": "default",
           "autoTargetType": "any",
           "autoTargetAction": "default",
@@ -337,8 +403,7 @@
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
+          "forceDamageDialog": "false",
           "otherActivityAsParentType": true,
           "toggleEffect": false,
           "ignoreFullCover": false,
@@ -346,23 +411,66 @@
           "magicEffect": false,
           "magicDamage": false,
           "noConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
         },
         "isOverTimeFlag": false,
         "overTimeProperties": {
           "saveRemoves": true,
           "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
+          "postRemoveConditionText": "",
+          "rollAs": "target"
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true
       }
     },
     "identifier": "gaseous-form",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
-  "folder": null,
+  "folder": "dIULQZnOw9ECXyoi",
   "_id": "FHc5vFcpo3OVMIj9",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!FHc5vFcpo3OVMIj9"
 }

@@ -6,7 +6,7 @@
       "chat": ""
     },
     "source": {
-      "custom": "PHB 2024",
+      "custom": "",
       "revision": 1,
       "rules": "2024",
       "book": "",
@@ -53,10 +53,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
     },
     "properties": [
       "vocal",
@@ -166,7 +162,7 @@
           "forceDialog": false,
           "confirmTargets": "default",
           "automationOnly": false,
-          "identifier": "",
+          "identifier": "chain-lightning",
           "otherActivityCompatible": false,
           "forceAttackDialog": false,
           "forceDamageDialog": false,
@@ -195,7 +191,8 @@
         },
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "identifier": "chain-lightning"
       },
       "KkFRJcVOIhNDuWvP": {
         "type": "save",
@@ -305,7 +302,7 @@
           "forceDialog": false,
           "confirmTargets": "default",
           "automationOnly": false,
-          "identifier": "",
+          "identifier": "chain-lightning-leap",
           "otherActivityCompatible": false,
           "forceAttackDialog": false,
           "forceDamageDialog": false,
@@ -334,11 +331,25 @@
         },
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "identifier": "chain-lightning-leap",
+        "flags": {
+          "cat": {
+            "hidden": true,
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "inheritCastLevel"
+                }
+              ]
+            }
+          }
+        }
       }
     },
     "identifier": "chain-lightning",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
@@ -380,63 +391,36 @@
       "idv": false,
       "ida": false
     },
-    "core": {},
     "dnd5e": {
       "riders": {
-        "activity": [
-          "KkFRJcVOIhNDuWvP"
-        ],
+        "activity": [],
         "effect": []
-      },
-      "last": {
-        "dnd5eactivity000": {
-          "damageType": {
-            "0": "lightning"
-          }
-        },
-        "KkFRJcVOIhNDuWvP": {
-          "damageType": {
-            "0": "lightning"
-          }
-        }
       }
     },
-    "chris-premades": {
-      "info": {
-        "name": "Chain Lightning",
-        "version": "1.2.34",
-        "hasAnimation": true,
-        "identifier": "chainLightning",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
+        "version": "2.1.4"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "chainLightning"
-          ]
-        }
-      },
-      "config": {
-        "damageType": "lightning",
-        "playAnimation": true,
-        "color": "blue"
-      },
-      "activityIdentifiers": {
-        "chainLightning": "dnd5eactivity000",
-        "chainLightningLeap": "KkFRJcVOIhNDuWvP"
-      },
-      "hiddenActivities": [
-        "chainLightningLeap"
-      ],
-      "spellActivities": [
-        "chainLightningLeap"
-      ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "chain-lightning"
+          }
+        ]
+      }
     }
   },
   "effects": [],
   "img": "icons/magic/lightning/bolts-forked-large-blue.webp",
-  "folder": null,
+  "folder": "7luX4JdSyL7ALLPv",
   "_id": "nzQAShj8ndmF2KI3",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!nzQAShj8ndmF2KI3"
 }

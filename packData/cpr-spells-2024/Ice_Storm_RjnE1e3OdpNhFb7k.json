@@ -6,7 +6,7 @@
       "chat": ""
     },
     "source": {
-      "custom": "PHB 2024",
+      "custom": "",
       "revision": 1,
       "rules": "2024",
       "book": "",
@@ -19,7 +19,8 @@
     },
     "duration": {
       "value": "",
-      "units": "inst"
+      "units": "inst",
+      "expiry": null
     },
     "target": {
       "affects": {
@@ -34,7 +35,8 @@
         "size": "20",
         "contiguous": false,
         "count": "",
-        "height": "40"
+        "height": "40",
+        "stationary": false
       }
     },
     "range": {
@@ -55,10 +57,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
     },
     "properties": [
       "vocal",
@@ -83,13 +81,15 @@
           "spellSlot": true
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "",
+          "value": ""
         },
         "duration": {
           "units": "round",
           "concentration": false,
           "override": true,
-          "value": "1"
+          "value": "1",
+          "expiry": null
         },
         "effects": [],
         "range": {
@@ -100,7 +100,8 @@
           "prompt": true,
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "stationary": false
           },
           "affects": {
             "choice": false
@@ -130,7 +131,8 @@
                 "mode": "whole",
                 "number": 1,
                 "formula": ""
-              }
+              },
+              "modifiers": []
             },
             {
               "custom": {
@@ -146,7 +148,8 @@
               "scaling": {
                 "mode": "",
                 "number": 1
-              }
+              },
+              "modifiers": []
             }
           ],
           "critical": {
@@ -160,7 +163,8 @@
           "dc": {
             "calculation": "spellcasting",
             "formula": ""
-          }
+          },
+          "visible": true
         },
         "sort": 0,
         "useConditionText": "",
@@ -184,7 +188,6 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
           "confirmTargets": "default",
           "autoTargetType": "any",
           "autoTargetAction": "default",
@@ -194,8 +197,7 @@
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
+          "forceDamageDialog": "false",
           "otherActivityAsParentType": true,
           "toggleEffect": false,
           "ignoreFullCover": false,
@@ -203,23 +205,89 @@
           "magicEffect": false,
           "magicDamage": false,
           "noConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
         },
         "isOverTimeFlag": false,
         "overTimeProperties": {
           "saveRemoves": true,
           "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
+          "postRemoveConditionText": "",
+          "rollAs": "target"
         },
         "img": "",
-        "appliedEffects": [],
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "behaviors": [
+          {
+            "name": "",
+            "_id": "iceStormTerrain1",
+            "type": "difficultTerrain",
+            "config": {
+              "types": [
+                "ice"
+              ]
+            },
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
+        "flags": {
+          "cat": {
+            "placed": {
+              "region": {
+                "macros": {
+                  "region": [
+                    {
+                      "source": "chris-premades",
+                      "rules": "all",
+                      "identifier": "ice-storm"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        }
       }
     },
     "identifier": "ice-storm",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
@@ -248,7 +316,6 @@
       "idv": false,
       "ida": false
     },
-    "core": {},
     "midi-qol": {
       "effectActivation": false,
       "onUseMacroName": "",
@@ -266,36 +333,42 @@
       "riders": {
         "activity": [],
         "effect": []
-      },
-      "last": {
-        "dnd5eactivity000": {
-          "damageType": {
-            "0": "bludgeoning",
-            "1": "cold"
-          }
-        }
       }
     },
-    "chris-premades": {
-      "info": {
-        "version": "1.2.29",
-        "hasAnimation": true,
-        "identifier": "iceStorm",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
+        "version": "2.1.5"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "iceStorm"
-          ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "areaAnimation": {
+              "source": "chris-premades",
+              "identifier": "iceStorm"
+            }
+          }
         }
       }
     }
   },
   "effects": [],
   "img": "icons/magic/water/projectiles-ice-faceted-shard-salvo-blue.webp",
-  "folder": null,
+  "folder": "DcgJ2vpIHp0WNqL4",
   "_id": "RjnE1e3OdpNhFb7k",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!RjnE1e3OdpNhFb7k"
 }

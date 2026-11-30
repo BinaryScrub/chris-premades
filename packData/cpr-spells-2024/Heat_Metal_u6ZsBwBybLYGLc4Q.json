@@ -6,11 +6,12 @@
       "chat": ""
     },
     "source": {
-      "custom": "PHB 2024",
-      "revision": 1,
-      "rules": "2024",
       "book": "",
-      "page": ""
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2024",
+      "revision": 1
     },
     "activation": {
       "type": "action",
@@ -53,10 +54,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "properties": [
       "vocal",
       "somatic",
@@ -70,12 +67,14 @@
         "sort": 0,
         "activation": {
           "type": "action",
-          "value": null,
-          "override": false
+          "value": 1,
+          "override": false,
+          "condition": ""
         },
         "consumption": {
           "scaling": {
-            "allowed": false
+            "allowed": false,
+            "max": ""
           },
           "spellSlot": true,
           "targets": []
@@ -117,7 +116,7 @@
         },
         "useConditionText": "",
         "effectConditionText": "",
-        "name": "Heat Metal",
+        "name": "Cast",
         "img": "icons/magic/fire/flame-burning-chain.webp",
         "useConditionReason": "",
         "macroData": {
@@ -143,8 +142,8 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
-          "displayActivityName": false,
+          "identifier": "heat-metal",
+          "displayActivityName": true,
           "rollMode": "default",
           "chooseEffects": false,
           "forceAttackDialog": false,
@@ -164,7 +163,8 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "identifier": "heat-metal"
       },
       "RPeWu1C4fujXuBti": {
         "type": "damage",
@@ -178,13 +178,14 @@
         },
         "consumption": {
           "scaling": {
-            "allowed": false
+            "allowed": false,
+            "max": ""
           },
           "spellSlot": false,
           "targets": []
         },
         "description": {
-          "chatFlavor": "Heat Metal: Damage"
+          "chatFlavor": ""
         },
         "duration": {
           "units": "inst",
@@ -265,8 +266,8 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
-          "displayActivityName": false,
+          "identifier": "heat-metal-damage",
+          "displayActivityName": true,
           "rollMode": "default",
           "chooseEffects": false,
           "forceAttackDialog": false,
@@ -278,7 +279,8 @@
           "magicEffect": false,
           "magicDamage": false,
           "noConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "default",
+          "forceConsumeDialog": "never"
         },
         "isOverTimeFlag": false,
         "overTimeProperties": {
@@ -286,7 +288,13 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "appliedEffects": []
+        "appliedEffects": [],
+        "identifier": "heat-metal-damage",
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        }
       },
       "mnxVTmGwcqMENTcj": {
         "type": "save",
@@ -300,13 +308,14 @@
         },
         "consumption": {
           "scaling": {
-            "allowed": false
+            "allowed": false,
+            "max": ""
           },
           "spellSlot": false,
           "targets": []
         },
         "description": {
-          "chatFlavor": "Heat Metal: Held"
+          "chatFlavor": ""
         },
         "duration": {
           "units": "inst",
@@ -340,7 +349,7 @@
           "critical": {
             "allow": false
           },
-          "onSave": "half"
+          "onSave": "none"
         },
         "save": {
           "ability": [
@@ -379,8 +388,8 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
-          "displayActivityName": false,
+          "identifier": "heat-metal-held",
+          "displayActivityName": true,
           "rollMode": "default",
           "chooseEffects": false,
           "forceAttackDialog": false,
@@ -392,7 +401,8 @@
           "magicEffect": false,
           "magicDamage": false,
           "noConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "default",
+          "forceConsumeDialog": "never"
         },
         "isOverTimeFlag": false,
         "overTimeProperties": {
@@ -403,7 +413,13 @@
         "appliedEffects": [],
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "identifier": "heat-metal-held",
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        }
       },
       "Uc52ckEpY9w8GddF": {
         "type": "utility",
@@ -411,19 +427,20 @@
         "sort": 0,
         "activation": {
           "type": "bonus",
-          "value": null,
+          "value": 1,
           "override": true,
           "condition": ""
         },
         "consumption": {
           "scaling": {
-            "allowed": false
+            "allowed": false,
+            "max": ""
           },
           "spellSlot": false,
           "targets": []
         },
         "description": {
-          "chatFlavor": "Heat Metal: Pulse"
+          "chatFlavor": ""
         },
         "duration": {
           "units": "inst",
@@ -444,10 +461,12 @@
           },
           "affects": {
             "choice": false,
-            "type": ""
+            "type": "",
+            "count": "",
+            "special": ""
           },
           "override": true,
-          "prompt": true
+          "prompt": false
         },
         "uses": {
           "spent": 0,
@@ -488,8 +507,8 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
-          "displayActivityName": false,
+          "identifier": "heat-metal-pulse",
+          "displayActivityName": true,
           "rollMode": "default",
           "chooseEffects": false,
           "forceAttackDialog": false,
@@ -501,7 +520,8 @@
           "magicEffect": false,
           "magicDamage": false,
           "noConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "default",
+          "forceConsumeDialog": "never"
         },
         "isOverTimeFlag": false,
         "overTimeProperties": {
@@ -510,104 +530,120 @@
           "postRemoveConditionText": ""
         },
         "appliedEffects": [],
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "identifier": "heat-metal-pulse",
+        "flags": {
+          "cat": {
+            "hidden": true,
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "inheritCastLevel"
+                }
+              ]
+            }
+          }
+        }
       }
     },
     "identifier": "heat-metal",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
   "name": "Heat Metal",
   "flags": {
     "midi-qol": {
-      "effectActivation": false,
-      "onUseMacroName": "",
-      "rollAttackPerTarget": "default",
-      "removeAttackDamageButtons": "default",
-      "itemCondition": "",
-      "effectCondition": "",
-      "-=onUseMacroName": null,
-      "AoETargetType": "any",
-      "AoETargetTypeIncludeSelf": true,
-      "autoTarget": "default",
-      "reactionCondition": "",
-      "otherCondition": ""
+      "removeAttackDamageButtons": "default"
     },
     "midiProperties": {
-      "nodam": false,
-      "fulldam": false,
-      "halfdam": false,
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "rollOther": false,
-      "critOther": false,
-      "offHandWeapon": false,
-      "magicdam": false,
-      "magiceffect": false,
-      "concentration": false,
-      "toggleEffect": false,
-      "ignoreTotalCover": false,
       "confirmTargets": "default",
-      "noConcentrationCheck": false,
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
+      "magicdam": true,
+      "magiceffect": true
     },
-    "core": {},
-    "dnd5e": {
-      "riders": {
-        "activity": [
-          "RPeWu1C4fujXuBti",
-          "mnxVTmGwcqMENTcj",
-          "Uc52ckEpY9w8GddF"
-        ],
-        "effect": []
-      },
-      "last": {
-        "RPeWu1C4fujXuBti": {
-          "damageType": {
-            "0": "fire"
-          }
-        }
-      }
-    },
-    "chris-premades": {
-      "info": {
-        "version": "1.2.28",
-        "identifier": "heatMetal",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
+        "version": "2.1.3"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "heatMetal"
-          ]
-        }
-      },
-      "hiddenActivities": [
-        "heatMetalDamage",
-        "heatMetalHeld",
-        "heatMetalPulse"
-      ],
-      "activityIdentifiers": {
-        "heatMetal": "WWhDaDkhdR3vrMCn",
-        "heatMetalDamage": "RPeWu1C4fujXuBti",
-        "heatMetalHeld": "mnxVTmGwcqMENTcj",
-        "heatMetalPulse": "Uc52ckEpY9w8GddF"
-      },
-      "spellActivities": [
-        "heatMetalDamage",
-        "heatMetalHeld",
-        "heatMetalPulse"
-      ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "heat-metal"
+          }
+        ]
+      }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "hEaTmEtAlHeLd024",
+      "name": "Heat Metal: Held",
+      "img": "icons/magic/fire/flame-burning-chain.webp",
+      "origin": null,
+      "transfer": false,
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.disadvantage.attack.all",
+            "type": "custom",
+            "value": "1",
+            "phase": "initial",
+            "priority": 20,
+            "_id": "hMhAtk0000000024",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.midi-qol.disadvantage.check.all",
+            "type": "custom",
+            "value": "1",
+            "phase": "initial",
+            "priority": 20,
+            "_id": "hMhChk0000000024",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": 1,
+        "units": "rounds",
+        "expiry": "sourceStart",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "heatMetalHeld"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!u6ZsBwBybLYGLc4Q.hEaTmEtAlHeLd024"
+    }
+  ],
   "img": "icons/magic/fire/flame-burning-chain.webp",
-  "folder": null,
+  "folder": "GPvmZmeZsEcVPYFH",
   "_id": "u6ZsBwBybLYGLc4Q",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!u6ZsBwBybLYGLc4Q"
 }

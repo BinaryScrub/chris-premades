@@ -7,8 +7,8 @@
         "_id": "CzcwzhGC2W6fg9OB",
         "sort": 0,
         "activation": {
-          "type": "action",
-          "value": null,
+          "type": "bonus",
+          "value": 1,
           "override": false
         },
         "consumption": {
@@ -22,21 +22,27 @@
           "chatFlavor": ""
         },
         "duration": {
-          "units": "inst",
-          "concentration": false,
-          "override": false
+          "units": "minute",
+          "value": "1",
+          "concentration": true,
+          "override": true
         },
         "effects": [],
         "range": {
-          "override": false
+          "units": "touch",
+          "special": "",
+          "override": true
         },
         "target": {
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "type": ""
           },
           "affects": {
-            "choice": false
+            "choice": false,
+            "count": "",
+            "type": ""
           },
           "override": false,
           "prompt": true
@@ -53,6 +59,7 @@
           "formula": ""
         },
         "useConditionText": "",
+        "useConditionReason": "",
         "effectConditionText": "",
         "macroData": {
           "name": "",
@@ -62,7 +69,8 @@
           "idi": false,
           "idr": false,
           "idv": false,
-          "ida": false
+          "ida": false,
+          "idm": false
         },
         "midiProperties": {
           "ignoreTraits": [],
@@ -70,20 +78,85 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
-          "confirmTargets": "default",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "never",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
           "automationOnly": false,
-          "identifier": ""
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "banishing-smite-rider",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default"
         },
-        "name": ""
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Banishing Smite",
+        "identifier": "banishing-smite-rider",
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "attackRider"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "attackRider": {
+                  "bonus": "5d10",
+                  "bonusDamageType": "force",
+                  "attackType": "meleeWeaponAttack",
+                  "ownTurn": true,
+                  "useActivityCosts": true,
+                  "animation": {
+                    "source": "chris-premades",
+                    "identifier": "smite"
+                  }
+                }
+              }
+            },
+            "animationGenericConfig": {
+              "chris-premades": {
+                "attackRider": {
+                  "chris-premades": {
+                    "smite": {
+                      "color": "blueyellow"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       },
       "N4EumfAvDJdHqpNs": {
         "type": "save",
         "_id": "N4EumfAvDJdHqpNs",
         "sort": 0,
         "activation": {
-          "type": "action",
-          "value": null,
+          "type": "bonus",
+          "value": 1,
           "override": false
         },
         "consumption": {
@@ -97,9 +170,10 @@
           "chatFlavor": ""
         },
         "duration": {
-          "units": "inst",
+          "units": "minute",
+          "value": "1",
           "concentration": false,
-          "override": false
+          "override": true
         },
         "effects": [
           {
@@ -113,10 +187,13 @@
         "target": {
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "type": ""
           },
           "affects": {
-            "choice": false
+            "choice": false,
+            "count": "",
+            "type": ""
           },
           "override": false,
           "prompt": true
@@ -126,23 +203,14 @@
           "recovery": [],
           "max": ""
         },
-        "damage": {
-          "parts": [],
-          "critical": {
-            "allow": false
-          },
-          "onSave": "half"
-        },
-        "save": {
-          "ability": [
-            "cha"
-          ],
-          "dc": {
-            "calculation": "spellcasting",
-            "formula": ""
-          }
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
         },
         "useConditionText": "",
+        "useConditionReason": "",
         "effectConditionText": "",
         "macroData": {
           "name": "",
@@ -152,7 +220,8 @@
           "idi": false,
           "idr": false,
           "idv": false,
-          "ida": false
+          "ida": false,
+          "idm": false
         },
         "midiProperties": {
           "ignoreTraits": [],
@@ -160,16 +229,59 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
-          "confirmTargets": "default",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "never",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
           "automationOnly": false,
-          "identifier": ""
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "identifier": "banish",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default"
         },
-        "name": "Banishment: Banish",
-        "img": "",
-        "appliedEffects": [
-          "UoD6VPnqomTghzQn"
-        ]
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Banish",
+        "identifier": "banish",
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "damage": {
+          "parts": [],
+          "critical": {
+            "allow": false
+          },
+          "onSave": "none"
+        },
+        "save": {
+          "ability": [
+            "cha"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        }
       }
     },
     "uses": {
@@ -183,17 +295,17 @@
     },
     "identifier": "banishing-smite",
     "source": {
-      "book": "",
+      "book": "PHB 2024",
       "page": "",
       "license": "",
-      "custom": "PHB 2024",
+      "custom": "",
       "rules": "2024",
       "revision": 1
     },
     "activation": {
       "type": "bonus",
       "value": 1,
-      "condition": "which you take immediately after hitting a creature with a Melee weapon or an Unarmed Strike"
+      "condition": ""
     },
     "duration": {
       "value": "1",
@@ -206,17 +318,12 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": true
-    },
     "properties": [
       "vocal",
       "concentration"
     ],
     "range": {
-      "units": "self",
-      "special": ""
+      "units": "self"
     },
     "school": "con",
     "target": {
@@ -236,150 +343,153 @@
         "units": "ft"
       }
     },
-    "sourceClass": ""
+    "method": "spell",
+    "prepared": 1
   },
   "effects": [
     {
-      "name": "Banished",
       "img": "icons/weapons/swords/sword-broad-crystal-paired.webp",
-      "origin": "Actor.yy1I4W4hqhw1yaiM.Item.3lvQX0WLhrLjssYC",
-      "transfer": false,
-      "_id": "UoD6VPnqomTghzQn",
-      "type": "base",
-      "system": {},
-      "changes": [
-        {
-          "key": "flags.midi-qol.superSaver.all",
-          "mode": 0,
-          "value": "1",
-          "priority": 20
-        },
-        {
-          "key": "system.attributes.ac.bonus",
-          "mode": 4,
-          "value": "99",
-          "priority": 20
-        },
-        {
-          "key": "flags.midi-qol.min.ability.save.all",
-          "mode": 0,
-          "value": "99",
-          "priority": 20
-        },
-        {
-          "key": "flags.midi-qol.grants.noCritical.all",
-          "mode": 0,
-          "value": "1",
-          "priority": 20
-        },
-        {
-          "key": "flags.midi-qol.neverTarget",
-          "mode": 0,
-          "value": "1",
-          "priority": 20
-        },
-        {
-          "key": "macro.tokenMagic",
-          "mode": 0,
-          "value": "invalid",
-          "priority": 20
-        }
-      ],
-      "disabled": false,
+      "name": "Banished",
+      "statuses": [],
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.superSaver.all",
+            "type": "custom",
+            "value": 1,
+            "phase": "initial",
+            "priority": 20,
+            "_id": "rFwKYVdju8WwLwoD",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.attributes.ac.bonus",
+            "type": "upgrade",
+            "value": 99,
+            "phase": "initial",
+            "priority": 20,
+            "_id": "vxwv4MvnAqjwQuYn",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.rolls.ability.save.success",
+            "type": "override",
+            "value": true,
+            "phase": "initial",
+            "priority": 20,
+            "_id": "lWqw0cyhIoHqlBDU",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.midi-qol.grants.noCritical.all",
+            "type": "custom",
+            "value": 1,
+            "phase": "initial",
+            "priority": 20,
+            "_id": "6cTJfqCM0alb3TU6",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.midi-qol.neverTarget",
+            "type": "custom",
+            "value": 1,
+            "phase": "initial",
+            "priority": 20,
+            "_id": "4CZ3DsdGIlKGiRg5",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "magical": true
+      },
       "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": 0,
+        "units": "rounds",
+        "expired": false,
+        "expiry": "turnStart"
+      },
+      "tint": "#ffffff",
+      "transfer": false,
+      "disabled": false,
+      "showIcon": 1,
+      "flags": {
+        "cat": {
+          "identifier": "banished",
+          "conditions": [
+            "incapacitated"
+          ],
+          "macros": {
+            "effect": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "banish"
+              }
+            ]
+          }
+        },
+        "dae": {
+          "stackable": "multi",
+          "expiryMode": "delete"
+        }
       },
       "description": "",
-      "tint": "#ffffff",
-      "statuses": [],
-      "flags": {
-        "dae": {
-          "enableCondition": "",
-          "disableCondition": "",
-          "disableIncapacitated": false,
-          "selfTarget": false,
-          "selfTargetAlways": false,
-          "dontApply": false,
-          "stackable": "multi",
-          "showIcon": false,
-          "durationExpression": "",
-          "macroRepeat": "none",
-          "specialDuration": []
-        },
-        "core": {
-          "overlay": false
-        }
-      },
+      "_id": "UoD6VPnqomTghzQn",
+      "type": "base",
+      "origin": null,
+      "folder": null,
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!AqrisuprlAAiHdJW.UoD6VPnqomTghzQn"
     }
   ],
   "name": "Banishing Smite",
   "flags": {
     "midi-qol": {
-      "removeAttackDamageButtons": "default",
-      "forceCEOff": true,
-      "rollAttackPerTarget": "default",
-      "itemCondition": "",
-      "reactionCondition": "",
-      "otherCondition": "",
-      "effectCondition": ""
+      "removeAttackDamageButtons": "default"
     },
     "midiProperties": {
       "confirmTargets": "default",
       "magicdam": true,
-      "magiceffect": true,
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "noConcentrationCheck": false,
-      "toggleEffect": false,
-      "ignoreTotalCover": false
+      "magiceffect": true
     },
     "dnd5e": {
       "riders": {
-        "activity": [
-          "N4EumfAvDJdHqpNs"
-        ],
+        "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "banishingSmite",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern",
-        "version": "1.2.28"
+        "version": "2.1.4"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "banishingSmite"
-          ],
-          "actor": [
-            "banishingSmite"
-          ]
-        }
-      },
-      "hiddenActivities": [
-        "banish"
-      ],
-      "activityIdentifiers": {
-        "use": "CzcwzhGC2W6fg9OB",
-        "banish": "N4EumfAvDJdHqpNs"
-      },
-      "spellActivities": [
-        "banish"
-      ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "banishing-smite"
+          }
+        ]
+      }
     }
   },
   "img": "icons/weapons/swords/sword-broad-crystal-paired.webp",
-  "folder": null,
+  "folder": "NiZrtuHI7PwyPEJc",
   "_id": "AqrisuprlAAiHdJW",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!AqrisuprlAAiHdJW"
 }

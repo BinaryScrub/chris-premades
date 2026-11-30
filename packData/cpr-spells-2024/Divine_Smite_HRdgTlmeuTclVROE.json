@@ -7,8 +7,8 @@
         "_id": "Q91MmgNjEG53pfKZ",
         "sort": 0,
         "activation": {
-          "type": "action",
-          "value": null,
+          "type": "bonus",
+          "value": 1,
           "override": false
         },
         "consumption": {
@@ -28,7 +28,9 @@
         },
         "effects": [],
         "range": {
-          "override": false
+          "units": "touch",
+          "special": "",
+          "override": true
         },
         "target": {
           "template": {
@@ -56,6 +58,7 @@
           "formula": ""
         },
         "useConditionText": "",
+        "useConditionReason": "",
         "effectConditionText": "",
         "macroData": {
           "name": "",
@@ -65,7 +68,8 @@
           "idi": false,
           "idr": false,
           "idv": false,
-          "ida": false
+          "ida": false,
+          "idm": false
         },
         "midiProperties": {
           "ignoreTraits": [],
@@ -73,14 +77,71 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
-          "confirmTargets": "default",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "never",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
           "automationOnly": false,
-          "identifier": ""
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "divine-smite-rider",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default"
         },
-        "name": "",
-        "img": "",
-        "appliedEffects": []
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Divine Smite",
+        "identifier": "divine-smite-rider",
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "attackRider"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "attackRider": {
+                  "bonus": "2d8",
+                  "bonusDamageType": "radiant",
+                  "attackType": "meleeWeaponAttack",
+                  "ownTurn": true,
+                  "useActivityCosts": true,
+                  "creatureTypeBonus": "1d8",
+                  "targetCreatureTypes": [
+                    "undead",
+                    "fiend"
+                  ],
+                  "animation": {
+                    "source": "chris-premades",
+                    "identifier": "divineSmite"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "uses": {
@@ -94,17 +155,17 @@
     },
     "identifier": "divine-smite",
     "source": {
-      "book": "",
+      "book": "PHB 2024",
       "page": "",
       "license": "",
-      "custom": "PHB 2024",
+      "custom": "",
       "rules": "2024",
       "revision": 1
     },
     "activation": {
       "type": "bonus",
       "value": 1,
-      "condition": "Which you take immediately after hitting a target with a Melee weapon or an Unarmed Strike"
+      "condition": ""
     },
     "duration": {
       "value": "0",
@@ -116,10 +177,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": true
     },
     "properties": [
       "vocal"
@@ -145,7 +202,8 @@
         "units": "ft"
       }
     },
-    "sourceClass": ""
+    "method": "spell",
+    "prepared": 1
   },
   "effects": [],
   "name": "Divine Smite",
@@ -164,24 +222,20 @@
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "divineSmite",
-        "version": "1.1.14",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
-      },
-      "macros": {
-        "midi": {
-          "actor": [
-            "divineSmite"
-          ]
-        }
+        "version": "2.1.3"
       }
     }
   },
   "img": "icons/skills/melee/strike-flail-destructive-yellow.webp",
-  "folder": null,
+  "folder": "CVVxOC68UMmmK5zv",
   "_id": "HRdgTlmeuTclVROE",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!HRdgTlmeuTclVROE"
 }

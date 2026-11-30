@@ -626,9 +626,6 @@
       "src": "icons/svg/mystery-man.svg",
       "scaleX": 1,
       "scaleY": 1,
-      "offsetX": 0,
-      "offsetY": 0,
-      "rotation": 0,
       "tint": "#ffffff",
       "anchorX": 0.5,
       "anchorY": 0.5,
@@ -684,7 +681,7 @@
       "saturation": -1,
       "contrast": 0
     },
-    "detectionModes": [],
+    "detectionModes": {},
     "flags": {
       "wall-height": {
         "tokenHeight": 0
@@ -727,7 +724,8 @@
       "src": null,
       "disposition": false
     },
-    "movementAction": null
+    "movementAction": null,
+    "depth": 1
   },
   "items": [],
   "effects": [],
@@ -735,12 +733,20 @@
     "midi-qol": {
       "concentration-damage": 0
     },
-    "core": {},
-    "chris-premades": {
-      "version": 5
+    "cat": {
+      "identifier": "aberrantSpirit",
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.0"
+      }
     }
   },
   "folder": null,
   "_id": "m4uFebEzanosXwyT",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!actors!m4uFebEzanosXwyT"
 }

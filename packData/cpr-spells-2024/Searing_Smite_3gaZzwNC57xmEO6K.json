@@ -2,13 +2,13 @@
   "type": "spell",
   "system": {
     "activities": {
-      "W0pHVVQgwxjEpgn7": {
+      "k7QwZp3mXe9LtVb2": {
         "type": "utility",
-        "_id": "W0pHVVQgwxjEpgn7",
+        "_id": "k7QwZp3mXe9LtVb2",
         "sort": 0,
         "activation": {
-          "type": "action",
-          "value": null,
+          "type": "bonus",
+          "value": 1,
           "override": false
         },
         "consumption": {
@@ -26,17 +26,30 @@
           "concentration": false,
           "override": false
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "Gv6TnEa2WqMxB5zD",
+            "level": {
+              "min": null,
+              "max": null
+            }
+          }
+        ],
         "range": {
-          "override": false
+          "units": "touch",
+          "special": "",
+          "override": true
         },
         "target": {
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "type": ""
           },
           "affects": {
-            "choice": false
+            "choice": false,
+            "count": "",
+            "type": ""
           },
           "override": false,
           "prompt": true
@@ -53,6 +66,7 @@
           "formula": ""
         },
         "useConditionText": "",
+        "useConditionReason": "",
         "effectConditionText": "",
         "macroData": {
           "name": "",
@@ -62,7 +76,8 @@
           "idi": false,
           "idr": false,
           "idv": false,
-          "ida": false
+          "ida": false,
+          "idm": false
         },
         "midiProperties": {
           "ignoreTraits": [],
@@ -70,12 +85,206 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
-          "confirmTargets": "default",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "never",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
           "automationOnly": false,
-          "identifier": ""
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "searing-smite-rider",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default"
         },
-        "name": ""
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Searing Smite",
+        "identifier": "searing-smite-rider",
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "attackRider"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "attackRider": {
+                  "bonus": "1d6",
+                  "bonusDamageType": "fire",
+                  "attackType": "meleeWeaponAttack",
+                  "ownTurn": true,
+                  "useActivityCosts": true,
+                  "animation": {
+                    "source": "chris-premades",
+                    "identifier": "smite"
+                  }
+                }
+              }
+            },
+            "animationGenericConfig": {
+              "chris-premades": {
+                "attackRider": {
+                  "chris-premades": {
+                    "smite": {
+                      "color": "orange"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Hs4NdRy8CaUfJ1oP": {
+        "type": "save",
+        "_id": "Hs4NdRy8CaUfJ1oP",
+        "sort": 1,
+        "activation": {
+          "type": "bonus",
+          "value": 1,
+          "override": false
+        },
+        "consumption": {
+          "scaling": {
+            "allowed": false
+          },
+          "spellSlot": false,
+          "targets": []
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [],
+        "range": {
+          "units": "touch",
+          "special": "",
+          "override": true
+        },
+        "target": {
+          "template": {
+            "contiguous": false,
+            "units": "ft",
+            "type": ""
+          },
+          "affects": {
+            "choice": false,
+            "count": "",
+            "type": ""
+          },
+          "override": false,
+          "prompt": true
+        },
+        "uses": {
+          "spent": 0,
+          "recovery": [],
+          "max": ""
+        },
+        "roll": {
+          "prompt": false,
+          "visible": false,
+          "name": "",
+          "formula": ""
+        },
+        "useConditionText": "",
+        "useConditionReason": "",
+        "effectConditionText": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "never",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": true,
+          "otherActivityCompatible": false,
+          "otherActivityAsParentType": true,
+          "identifier": "searing-smite-save",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "",
+        "identifier": "searing-smite-save",
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": [],
+          "critical": {
+            "allow": false
+          }
+        }
       }
     },
     "uses": {
@@ -89,10 +298,10 @@
     },
     "identifier": "searing-smite",
     "source": {
-      "book": "",
+      "book": "PHB 2024",
       "page": "",
       "license": "",
-      "custom": "PHB 2024",
+      "custom": "",
       "rules": "2024",
       "revision": 1
     },
@@ -111,10 +320,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": true
     },
     "properties": [
       "vocal"
@@ -140,14 +345,70 @@
         "units": "ft"
       }
     },
-    "sourceClass": ""
+    "method": "spell",
+    "prepared": 1
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Searing Smite",
+      "img": "icons/magic/fire/dagger-rune-enchant-flame-orange.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "Gv6TnEa2WqMxB5zD",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.OverTime",
+            "value": "turn=start,allowIncapacitated=true,rollType=save,saveAbility=con,saveDC=$activity.dc,saveDamage=fulldamage,saveMagic=true,saveCount=1,damageRoll=(1 + ##effect.flags.dnd5e.scaling)d6,damageType=fire,label=Searing Smite",
+            "priority": 20,
+            "type": "custom",
+            "phase": "initial",
+            "_id": "t4EfvuFgCAFBw0bo",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": 1,
+        "units": "minutes",
+        "expiry": null,
+        "expired": false
+      },
+      "statuses": [],
+      "flags": {
+        "dnd5e": {
+          "riders": {
+            "statuses": []
+          }
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "identifier": "searingSmite"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "showIcon": 1,
+      "description": "",
+      "folder": null,
+      "sort": 0,
+      "tint": "#ffffff",
+      "_key": "!items.effects!3gaZzwNC57xmEO6K.Gv6TnEa2WqMxB5zD"
+    }
+  ],
   "name": "Searing Smite",
   "flags": {
     "midi-qol": {
-      "removeAttackDamageButtons": "default",
-      "forceCEOff": true
+      "removeAttackDamageButtons": "default"
     },
     "midiProperties": {
       "confirmTargets": "default",
@@ -158,34 +419,22 @@
       "riders": {
         "activity": [],
         "effect": []
-      },
-      "dependents": [
-        {
-          "uuid": "Scene.iGwlIbnzeJk0iHC2.Token.MXY0ziSuEqGOEPWW.Actor.szyevsXsdQSq5snz.ActiveEffect.jg2AN6LToXSpYK3d"
-        }
-      ]
+      }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "searingSmite",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern",
-        "version": "1.2.21"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "searingSmite"
-          ],
-          "actor": [
-            "searingSmite"
-          ]
-        }
+        "version": "2.1.3"
       }
     }
   },
   "img": "icons/magic/fire/dagger-rune-enchant-flame-orange.webp",
-  "folder": null,
+  "folder": "CVVxOC68UMmmK5zv",
   "_id": "3gaZzwNC57xmEO6K",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!3gaZzwNC57xmEO6K"
 }

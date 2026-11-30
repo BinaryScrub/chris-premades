@@ -8,7 +8,7 @@
       "chat": ""
     },
     "source": {
-      "custom": "PHB 2024",
+      "custom": "",
       "revision": 1,
       "rules": "2024",
       "book": "",
@@ -22,7 +22,8 @@
     },
     "duration": {
       "value": "10",
-      "units": "minute"
+      "units": "minute",
+      "expiry": null
     },
     "target": {
       "affects": {
@@ -36,7 +37,8 @@
         "size": "60",
         "contiguous": false,
         "count": "",
-        "height": ""
+        "height": "",
+        "stationary": false
       }
     },
     "range": {
@@ -57,10 +59,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
     },
     "properties": [
       "vocal",
@@ -85,28 +83,40 @@
           "spellSlot": true
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": false
-        },
-        "effects": [],
-        "range": {
           "override": false,
-          "units": "self"
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "callLightningEf1"
+          }
+        ],
+        "range": {
+          "override": true,
+          "units": "self",
+          "special": ""
         },
         "target": {
-          "prompt": true,
+          "override": true,
+          "prompt": false,
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "type": "",
+            "size": ""
           },
           "affects": {
-            "choice": false
-          },
-          "override": false
+            "choice": false,
+            "count": "",
+            "type": "self",
+            "special": ""
+          }
         },
         "uses": {
           "spent": 0,
@@ -141,12 +151,10 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
           "confirmTargets": "default",
           "automationOnly": false,
-          "identifier": "",
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
+          "identifier": "call-lightning",
+          "forceDamageDialog": "false",
           "autoTargetType": "any",
           "autoTargetAction": "default",
           "otherActivityCompatible": true,
@@ -160,16 +168,55 @@
           "magicEffect": false,
           "magicDamage": false,
           "noConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
         },
         "useConditionReason": "",
         "isOverTimeFlag": false,
         "overTimeProperties": {
           "saveRemoves": true,
           "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
+          "postRemoveConditionText": "",
+          "rollAs": "target"
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true,
+        "identifier": "call-lightning"
       },
       "zlDhux2rffASd60x": {
         "type": "save",
@@ -177,36 +224,45 @@
         "sort": 0,
         "activation": {
           "type": "action",
-          "value": null,
-          "override": false
+          "value": 1,
+          "condition": "",
+          "override": true
         },
         "consumption": {
+          "targets": [],
           "scaling": {
-            "allowed": false
+            "allowed": false,
+            "max": ""
           },
-          "spellSlot": false,
-          "targets": []
+          "spellSlot": false
         },
         "description": {
-          "chatFlavor": "Storm Bolt"
+          "chatFlavor": "Storm Bolt",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": true
+          "override": true,
+          "value": "",
+          "special": ""
         },
         "effects": [],
         "range": {
-          "override": false,
-          "units": "self"
+          "override": true,
+          "units": "ft",
+          "value": "120",
+          "special": ""
         },
         "target": {
           "template": {
             "contiguous": false,
             "units": "ft",
-            "type": "sphere",
+            "type": "cylinder",
             "size": "5",
-            "count": ""
+            "height": "100",
+            "count": "",
+            "stationary": false
           },
           "affects": {
             "choice": false,
@@ -239,7 +295,8 @@
                 "mode": "whole",
                 "number": 1,
                 "formula": ""
-              }
+              },
+              "modifiers": []
             }
           ],
           "critical": {
@@ -254,7 +311,8 @@
           "dc": {
             "calculation": "spellcasting",
             "formula": ""
-          }
+          },
+          "visible": true
         },
         "useConditionText": "",
         "effectConditionText": "",
@@ -277,12 +335,10 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
           "confirmTargets": "default",
           "automationOnly": false,
-          "identifier": "",
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
+          "identifier": "storm-bolt",
+          "forceDamageDialog": "false",
           "autoTargetType": "any",
           "autoTargetAction": "default",
           "otherActivityCompatible": true,
@@ -296,34 +352,112 @@
           "magicEffect": false,
           "magicDamage": false,
           "noConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
         },
-        "appliedEffects": [],
         "useConditionReason": "",
         "isOverTimeFlag": false,
         "overTimeProperties": {
           "saveRemoves": true,
           "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
+          "postRemoveConditionText": "",
+          "rollAs": "target"
         },
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "behaviors": [],
+        "flags": {
+          "cat": {
+            "hidden": true,
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "inheritCastLevel"
+                }
+              ]
+            }
+          }
+        },
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "identifier": "storm-bolt"
       }
     },
     "identifier": "call-lightning",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "callLightningEf1",
+      "name": "Call Lightning",
+      "img": "icons/magic/lightning/bolt-forked-large-blue-yellow.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "flags": {
+        "cat": {
+          "identifier": "callLightning",
+          "unhideActivities": [
+            "storm-bolt"
+          ],
+          "favoriteActivities": true
+        }
+      },
+      "statuses": [],
+      "description": "",
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!WEr4WxCuiOKHX0oh.callLightningEf1"
+    }
+  ],
   "flags": {
     "dae": {
       "activeEquipped": false,
       "alwaysActive": false
     },
     "midi-qol": {
-      "onUseMacroName": "",
       "effectActivation": false,
       "AoETargetType": "any",
       "AoETargetTypeIncludeSelf": true,
@@ -331,7 +465,6 @@
       "rollAttackPerTarget": "default",
       "itemCondition": "",
       "effectCondition": "",
-      "-=onUseMacroName": null,
       "removeAttackDamageButtons": "default",
       "reactionCondition": "",
       "otherCondition": ""
@@ -357,53 +490,49 @@
       "idv": false,
       "ida": false
     },
-    "core": {},
     "dnd5e": {
       "riders": {
-        "activity": [
-          "zlDhux2rffASd60x"
-        ],
+        "activity": [],
         "effect": []
+      }
+    },
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.9"
       },
-      "last": {
-        "zlDhux2rffASd60x": {
-          "damageType": {
-            "0": "lightning"
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "call-lightning"
+          },
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "areaAnimation": {
+              "source": "chris-premades",
+              "identifier": "callLightning"
+            }
           }
         }
       }
-    },
-    "chris-premades": {
-      "info": {
-        "name": "Call Lightning",
-        "version": "1.2.28",
-        "mutation": {
-          "self": "Storm Bolt"
-        },
-        "identifier": "callLightning",
-        "source": "chris-premades",
-        "rules": "modern"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "callLightning"
-          ]
-        }
-      },
-      "hiddenActivities": [
-        "stormBolt"
-      ],
-      "activityIdentifiers": {
-        "callLightning": "dnd5eactivity000",
-        "stormBolt": "zlDhux2rffASd60x"
-      },
-      "spellActivities": [
-        "stormBolt"
-      ]
     }
   },
-  "folder": null,
+  "folder": "dIULQZnOw9ECXyoi",
   "_id": "WEr4WxCuiOKHX0oh",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!WEr4WxCuiOKHX0oh"
 }

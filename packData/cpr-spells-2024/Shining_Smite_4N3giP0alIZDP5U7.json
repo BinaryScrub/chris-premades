@@ -2,18 +2,18 @@
   "type": "spell",
   "system": {
     "activities": {
-      "OLI5FRmvYpUyoJDx": {
+      "sH1n1ngSm1teRdr0": {
         "type": "utility",
-        "_id": "OLI5FRmvYpUyoJDx",
+        "_id": "sH1n1ngSm1teRdr0",
         "sort": 0,
         "activation": {
-          "type": "action",
-          "value": null,
+          "type": "bonus",
+          "value": 1,
           "override": false
         },
         "consumption": {
           "scaling": {
-            "allowed": false
+            "allowed": true
           },
           "spellSlot": true,
           "targets": []
@@ -22,25 +22,31 @@
           "chatFlavor": ""
         },
         "duration": {
-          "units": "inst",
-          "concentration": false,
-          "override": false
+          "units": "minute",
+          "value": "1",
+          "concentration": true,
+          "override": true
         },
         "effects": [
           {
-            "_id": "k5Jc0E5u4Iba0oWE"
+            "_id": "sH1n1ngSm1teEff0"
           }
         ],
         "range": {
-          "override": false
+          "units": "touch",
+          "special": "",
+          "override": true
         },
         "target": {
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "type": ""
           },
           "affects": {
-            "choice": false
+            "choice": false,
+            "count": "",
+            "type": "creature"
           },
           "override": false,
           "prompt": true
@@ -57,6 +63,7 @@
           "formula": ""
         },
         "useConditionText": "",
+        "useConditionReason": "",
         "effectConditionText": "",
         "macroData": {
           "name": "",
@@ -66,7 +73,8 @@
           "idi": false,
           "idr": false,
           "idv": false,
-          "ida": false
+          "ida": false,
+          "idm": false
         },
         "midiProperties": {
           "ignoreTraits": [],
@@ -74,12 +82,77 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
-          "confirmTargets": "default",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "never",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
           "automationOnly": false,
-          "identifier": ""
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "shining-smite-rider",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default"
         },
-        "name": ""
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Shining Smite",
+        "identifier": "shining-smite-rider",
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "attackRider"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "attackRider": {
+                  "bonus": "2d6",
+                  "bonusDamageType": "radiant",
+                  "attackType": "meleeWeaponAttack",
+                  "ownTurn": true,
+                  "useActivityCosts": true,
+                  "animation": {
+                    "source": "chris-premades",
+                    "identifier": "smite"
+                  }
+                }
+              }
+            },
+            "animationGenericConfig": {
+              "chris-premades": {
+                "attackRider": {
+                  "chris-premades": {
+                    "smite": {
+                      "color": "yellowhite"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "uses": {
@@ -93,17 +166,17 @@
     },
     "identifier": "shining-smite",
     "source": {
-      "book": "",
+      "book": "PHB 2024",
       "page": "",
       "license": "",
-      "custom": "PHB 2024",
+      "custom": "",
       "rules": "2024",
       "revision": 1
     },
     "activation": {
       "type": "bonus",
       "value": 1,
-      "condition": "which you take immediately after hitting a creature with a Melee weapon or an Unarmed Strike"
+      "condition": ""
     },
     "duration": {
       "value": "1",
@@ -115,10 +188,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": true
     },
     "properties": [
       "vocal",
@@ -145,77 +214,87 @@
         "units": "ft"
       }
     },
-    "sourceClass": ""
+    "method": "spell",
+    "prepared": 1
   },
   "effects": [
     {
       "name": "Shining Smite",
-      "changes": [
-        {
-          "key": "ATL.light.bright",
-          "mode": 4,
-          "value": "5",
-          "priority": 20
-        },
-        {
-          "key": "flags.midi-qol.grants.advantage.attack.all",
-          "mode": 0,
-          "value": "1",
-          "priority": 20
-        },
-        {
-          "key": "system.traits.ci.value",
-          "mode": 2,
-          "value": "invisible",
-          "priority": 20
-        }
-      ],
-      "transfer": false,
       "img": "icons/skills/melee/strike-sword-dagger-runes-yellow.webp",
-      "_id": "k5Jc0E5u4Iba0oWE",
+      "origin": null,
+      "transfer": false,
+      "_id": "sH1n1ngSm1teEff0",
       "type": "base",
-      "system": {},
+      "system": {
+        "changes": [
+          {
+            "key": "token.light.bright",
+            "type": "upgrade",
+            "value": 5,
+            "phase": "initial",
+            "priority": null,
+            "_id": "sQ7LXDelt7HU62A0",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "flags.midi-qol.grants.advantage.attack.all",
+            "type": "override",
+            "value": 1,
+            "phase": "initial",
+            "priority": null,
+            "_id": "A0MbRAx7Bm33AWRr",
+            "conditions": "{}",
+            "replacement": ""
+          },
+          {
+            "key": "system.traits.ci.value",
+            "type": "add",
+            "value": "invisible",
+            "phase": "initial",
+            "priority": 20,
+            "_id": "fdhzcmVT6rwZ4b2d",
+            "conditions": "{}",
+            "replacement": ""
+          }
+        ],
+        "magical": true
+      },
       "disabled": false,
       "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": 1,
+        "units": "minutes",
+        "expiry": null,
+        "expired": false
       },
       "description": "",
-      "origin": null,
       "tint": "#ffffff",
       "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
       "flags": {
-        "dae": {
-          "enableCondition": "",
-          "disableCondition": "",
-          "disableIncapacitated": false,
-          "selfTarget": false,
-          "selfTargetAlways": false,
-          "dontApply": false,
-          "stackable": "multi",
-          "showIcon": false,
-          "durationExpression": "",
-          "macroRepeat": "none",
-          "specialDuration": []
+        "dnd5e": {
+          "riders": {
+            "statuses": []
+          }
         },
-        "core": {
-          "overlay": false
+        "cat": {
+          "identifier": "shiningSmite"
         }
       },
-      "sort": 0,
-      "_key": "!items.effects!4N3giP0alIZDP5U7.k5Jc0E5u4Iba0oWE"
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!4N3giP0alIZDP5U7.sH1n1ngSm1teEff0"
     }
   ],
   "name": "Shining Smite",
   "flags": {
     "midi-qol": {
-      "removeAttackDamageButtons": "default",
-      "forceCEOff": true
+      "removeAttackDamageButtons": "default"
     },
     "midiProperties": {
       "confirmTargets": "default",
@@ -228,24 +307,20 @@
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "shiningSmite",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern",
-        "version": "1.1.14"
-      },
-      "macros": {
-        "midi": {
-          "actor": [
-            "shiningSmite"
-          ]
-        }
+        "version": "2.1.3"
       }
     }
   },
   "img": "icons/skills/melee/strike-sword-dagger-runes-yellow.webp",
-  "folder": null,
+  "folder": "GPvmZmeZsEcVPYFH",
   "_id": "4N3giP0alIZDP5U7",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!4N3giP0alIZDP5U7"
 }

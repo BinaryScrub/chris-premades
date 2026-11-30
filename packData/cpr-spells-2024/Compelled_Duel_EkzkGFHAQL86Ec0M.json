@@ -54,10 +54,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "properties": [
       "vocal",
       "concentration"
@@ -151,7 +147,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "compelled-duel",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -177,17 +173,16 @@
         "appliedEffects": [],
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "identifier": "compelled-duel"
       }
     },
     "identifier": "compelled-duel",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
   "name": "Compelled Duel",
   "flags": {
-    "core": {},
     "midi-qol": {
       "effectActivation": false,
       "onUseMacroName": "",
@@ -228,33 +223,148 @@
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "name": "Compelled Duel",
-        "version": "1.2.21",
-        "identifier": "compelledDuel",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
+        "version": "2.1.9"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "compelledDuel"
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "compelled-duel"
+          }
+        ]
+      }
+    }
+  },
+  "effects": [
+    {
+      "_id": "Rk5tNb2wGx8MvD4q",
+      "name": "Compelled Duel: Source",
+      "img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
+      "origin": null,
+      "transfer": false,
+      "type": "base",
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "compelledDuelSource",
+          "macros": {
+            "roll": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "compelled-duel-source"
+              }
+            ],
+            "combat": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "compelled-duel-source"
+              }
+            ]
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!EkzkGFHAQL86Ec0M.Rk5tNb2wGx8MvD4q"
+    },
+    {
+      "_id": "Hj7yLc1pSz6FaE3u",
+      "name": "Compelled Duel: Target",
+      "img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
+      "origin": null,
+      "transfer": false,
+      "type": "base",
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "cat": {
+          "identifier": "compelledDuelTarget",
+          "macros": {
+            "roll": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "compelled-duel-target"
+              }
+            ],
+            "move": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "compelled-duel-target"
+              }
+            ],
+            "effect": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "compelled-duel-target"
+              }
+            ]
+          },
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "compelledDuel",
+              "config": {}
+            }
+          },
+          "specialDuration": [
+            "damagedBySourceAlly"
           ]
         }
       },
-      "activityIdentifiers": {
-        "compelledDuelMoved": "2xnYUd891b0vOwZN",
-        "compelledDuel": "dnd5eactivity000"
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
       },
-      "hiddenActivities": [
-        "compelledDuelMoved"
-      ]
+      "_key": "!items.effects!EkzkGFHAQL86Ec0M.Hj7yLc1pSz6FaE3u"
     }
-  },
-  "effects": [],
+  ],
   "img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
-  "folder": null,
+  "folder": "CVVxOC68UMmmK5zv",
   "_id": "EkzkGFHAQL86Ec0M",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!EkzkGFHAQL86Ec0M"
 }

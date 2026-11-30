@@ -20,7 +20,8 @@
     },
     "duration": {
       "value": "1",
-      "units": "minute"
+      "units": "minute",
+      "expiry": null
     },
     "target": {
       "affects": {
@@ -33,7 +34,8 @@
         "units": "ft",
         "contiguous": false,
         "type": "emanationNoTemplate",
-        "size": "30"
+        "size": "30",
+        "stationary": false
       }
     },
     "range": {
@@ -54,10 +56,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
     },
     "properties": [
       "vocal",
@@ -82,28 +80,41 @@
           "spellSlot": true
         },
         "description": {
-          "chatFlavor": ""
+          "chatFlavor": "",
+          "value": ""
         },
         "duration": {
           "units": "inst",
           "concentration": false,
-          "override": false
-        },
-        "effects": [],
-        "range": {
           "override": false,
-          "units": "self"
+          "expiry": null
+        },
+        "effects": [
+          {
+            "_id": "beaconOfHopeEff1"
+          }
+        ],
+        "range": {
+          "override": true,
+          "units": "ft",
+          "value": "30",
+          "special": ""
         },
         "target": {
           "prompt": true,
           "template": {
             "contiguous": false,
-            "units": "ft"
+            "units": "ft",
+            "type": "",
+            "size": ""
           },
           "affects": {
-            "choice": false
+            "choice": true,
+            "count": "",
+            "type": "creature",
+            "special": ""
           },
-          "override": false
+          "override": true
         },
         "uses": {
           "spent": 0,
@@ -136,12 +147,10 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
           "confirmTargets": "default",
           "automationOnly": false,
           "identifier": "",
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
+          "forceDamageDialog": "false",
           "autoTargetType": "any",
           "autoTargetAction": "default",
           "otherActivityCompatible": true,
@@ -155,20 +164,58 @@
           "magicEffect": false,
           "magicDamage": false,
           "noConcentrationCheck": false,
-          "autoCEEffects": "default"
+          "autoCEEffects": "default",
+          "triggeredActivityConsume": true,
+          "triggeredActivityConfigure": true,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "skipConcentrationCheck": false
         },
         "useConditionReason": "",
         "isOverTimeFlag": false,
         "overTimeProperties": {
           "saveRemoves": true,
           "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
+          "postRemoveConditionText": "",
+          "rollAs": "target"
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "img": null,
+        "behaviors": [],
+        "flags": {},
+        "visibility": {
+          "level": {},
+          "requireAttunement": false,
+          "requireIdentification": false,
+          "requireMagic": false
+        },
+        "regionBehavior": {
+          "enabled": false,
+          "dispositionFilter": -1,
+          "excludeSource": true,
+          "oncePerTurn": true,
+          "wallRestriction": "none",
+          "regionVisibility": 2,
+          "attachToken": "default",
+          "templateOrigin": "default",
+          "rules": []
+        },
+        "regionLight": {
+          "enabled": false,
+          "dim": 0,
+          "bright": 0,
+          "color": null,
+          "alpha": 0.5,
+          "luminosity": 0.5,
+          "animationType": "",
+          "animationSpeed": 5,
+          "animationIntensity": 5
+        },
+        "otherActivityAsParentType": true
       }
     },
     "identifier": "beacon-of-hope",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
@@ -188,7 +235,6 @@
       "reactionCondition": "",
       "otherCondition": ""
     },
-    "core": {},
     "midiProperties": {
       "nodam": false,
       "fulldam": false,
@@ -216,26 +262,85 @@
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "name": "Beacon of Hope",
-        "version": "1.2.32",
-        "identifier": "beaconOfHope",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "beaconOfHope"
-          ]
-        }
+        "version": "2.1.9"
       }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "beaconOfHopeEff1",
+      "name": "Beacon of Hope",
+      "img": "icons/magic/light/explosion-star-blue-yellow.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "system.abilities.wis.save.roll.mode",
+            "type": "upgrade",
+            "value": "1",
+            "priority": 20
+          },
+          {
+            "key": "system.attributes.death.roll.mode",
+            "type": "upgrade",
+            "value": "1",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "flags": {
+        "cat": {
+          "identifier": "beaconOfHope",
+          "macros": {
+            "roll": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "beacon-of-hope"
+              }
+            ]
+          },
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "yellow"
+              }
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "castBuff",
+              "config": {
+                "color": "yellow"
+              }
+            }
+          }
+        }
+      },
+      "statuses": [],
+      "description": "",
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!nHYjBLU9wB2QGTBC.beaconOfHopeEff1"
+    }
+  ],
   "img": "icons/magic/light/explosion-star-blue-yellow.webp",
-  "folder": null,
+  "folder": "dIULQZnOw9ECXyoi",
   "_id": "nHYjBLU9wB2QGTBC",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!nHYjBLU9wB2QGTBC"
 }

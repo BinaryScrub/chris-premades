@@ -139,10 +139,8 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
+    "method": "spell",
+    "prepared": 0,
     "properties": [
       "vocal",
       "somatic"
@@ -167,45 +165,10 @@
         "height": "",
         "units": "ft"
       }
-    },
-    "sourceClass": ""
+    }
   },
-  "effects": [],
   "name": "Burning Hands",
   "flags": {
-    "ddbimporter": {
-      "id": 21171349,
-      "definitionId": 2618946,
-      "entityTypeId": 435869154,
-      "dndbeyond": {
-        "lookup": "generic",
-        "lookupName": "generic",
-        "level": null,
-        "castAtLevel": null,
-        "homebrew": false
-      },
-      "originalName": "Burning Hands",
-      "sources": [
-        {
-          "sourceId": 148,
-          "pageNumber": 248,
-          "sourceType": 1
-        }
-      ],
-      "tags": [
-        "Damage"
-      ],
-      "version": "6.0.61",
-      "is2014": false,
-      "is2024": true,
-      "addSpellEffects": true,
-      "legacy": false,
-      "defaultAdditionalActivities": {
-        "enabled": true,
-        "data": {}
-      },
-      "effectsApplied": true
-    },
     "midi-qol": {
       "removeAttackDamageButtons": "default"
     },
@@ -219,25 +182,40 @@
         "activity": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "burningHands",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern",
-        "version": "1.2.40",
-        "hasAnimation": true
+        "version": "2.1.5"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "burningHands"
-          ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "areaAnimation": {
+              "source": "chris-premades",
+              "identifier": "burningHands"
+            }
+          }
         }
       }
     }
   },
+  "effects": [],
   "img": "icons/magic/earth/volcano-explosion-lava-yellow.webp",
-  "folder": null,
+  "folder": "CVVxOC68UMmmK5zv",
   "_id": "pr9OSdcpIfvViafp",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!pr9OSdcpIfvViafp"
 }

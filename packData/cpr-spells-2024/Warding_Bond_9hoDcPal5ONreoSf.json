@@ -58,10 +58,6 @@
       "cost": 50,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "activities": {
       "dnd5eactivity000": {
         "_id": "dnd5eactivity000",
@@ -143,7 +139,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "warding-bond",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -164,7 +160,8 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "identifier": "warding-bond"
       },
       "8Ms5R9w5U4JaZmVt": {
         "type": "damage",
@@ -184,7 +181,7 @@
           "targets": []
         },
         "description": {
-          "chatFlavor": "Warding Bond: Damage"
+          "chatFlavor": ""
         },
         "duration": {
           "units": "inst",
@@ -268,7 +265,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "damage",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -288,11 +285,16 @@
           "saveRemoves": true,
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
+        },
+        "identifier": "damage",
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
         }
       }
     },
     "identifier": "warding-bond",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
@@ -327,80 +329,179 @@
       "idv": false,
       "ida": false
     },
-    "dae": {
-      "macro": {
-        "name": "Warding Bond",
-        "type": "script",
-        "scope": "global",
-        "command": "",
-        "img": "icons/skills/targeting/target-strike-triple-blue.webp",
-        "author": "Sxnc2j6hSZtjzxy2",
-        "ownership": {
-          "default": 3
-        },
-        "_id": null,
-        "folder": null,
-        "sort": 0,
-        "flags": {},
-        "_stats": {
-          "coreVersion": "12.328",
-          "systemId": "dnd5e",
-          "systemVersion": "3.2.1",
-          "createdTime": null,
-          "modifiedTime": null,
-          "lastModifiedBy": null,
-          "compendiumSource": null,
-          "duplicateSource": null
-        }
-      }
-    },
     "dnd5e": {
       "riders": {
-        "activity": [
-          "8Ms5R9w5U4JaZmVt"
-        ],
+        "activity": [],
         "effect": []
-      },
-      "last": {
-        "8Ms5R9w5U4JaZmVt": {
-          "damageType": {
-            "0": "none"
-          }
-        }
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "wardingBond",
-        "version": "1.2.29",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
+        "version": "2.1.9"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "wardingBond"
-          ]
-        }
-      },
-      "hiddenActivities": [
-        "wardingBondDamage",
-        "wardingBondDismiss"
-      ],
-      "activityIdentifiers": {
-        "wardingBond": "dnd5eactivity000",
-        "wardingBondDamage": "8Ms5R9w5U4JaZmVt",
-        "wardingBondDismiss": "lP7h2QXXLeU6ltip"
-      },
-      "spellActivities": [
-        "wardingBondDamage",
-        "wardingBondDismiss"
-      ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "warding-bond"
+          }
+        ]
+      }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "WbSrc2024bRy8Mnw",
+      "name": "Warding Bond: Source",
+      "img": "icons/skills/targeting/target-strike-triple-blue.webp",
+      "origin": null,
+      "transfer": false,
+      "type": "base",
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "specialDuration": [
+            "zeroHP"
+          ]
+        },
+        "cat": {
+          "identifier": "wardingBondSource",
+          "macros": {
+            "move": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "warding-bond-source"
+              }
+            ]
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!9hoDcPal5ONreoSf.WbSrc2024bRy8Mnw"
+    },
+    {
+      "_id": "WbTgt2024bRy8Mnw",
+      "name": "Warding Bond",
+      "img": "icons/skills/targeting/target-strike-triple-blue.webp",
+      "origin": null,
+      "transfer": false,
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.dr.value",
+            "value": "ALL",
+            "priority": 20,
+            "type": "add",
+            "phase": "initial",
+            "_id": "Wb24ChangeDR0001"
+          },
+          {
+            "key": "system.attributes.ac.bonus",
+            "value": "1",
+            "priority": 20,
+            "type": "add",
+            "phase": "initial",
+            "_id": "Wb24ChangeAC0001"
+          },
+          {
+            "key": "system.rolls.ability.save.bonus",
+            "value": "+1",
+            "priority": 20,
+            "type": "add",
+            "phase": "initial",
+            "_id": "Wb24ChangeSV0001"
+          }
+        ],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "specialDuration": [
+            "zeroHP"
+          ]
+        },
+        "cat": {
+          "identifier": "wardingBondTarget",
+          "macros": {
+            "roll": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "warding-bond-target"
+              }
+            ],
+            "move": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "warding-bond-target"
+              }
+            ],
+            "effect": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "warding-bond-target"
+              }
+            ]
+          },
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "wardingBond",
+              "config": {}
+            }
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!9hoDcPal5ONreoSf.WbTgt2024bRy8Mnw"
+    }
+  ],
   "img": "icons/skills/targeting/target-strike-triple-blue.webp",
-  "folder": null,
+  "folder": "GPvmZmeZsEcVPYFH",
   "_id": "9hoDcPal5ONreoSf",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!9hoDcPal5ONreoSf"
 }

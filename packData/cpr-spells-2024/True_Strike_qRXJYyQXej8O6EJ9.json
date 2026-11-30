@@ -131,7 +131,10 @@
       "mode": "prepared",
       "prepared": false
     },
-    "properties": [],
+    "properties": [
+      "somatic",
+      "material"
+    ],
     "range": {
       "units": "self",
       "special": ""
@@ -148,11 +151,10 @@
         "type": ""
       }
     },
-    "sourceClass": "",
     "ability": ""
   },
   "effects": [],
-  "folder": null,
+  "folder": "REb9WDPmbn6kA7fP",
   "flags": {
     "midi-qol": {
       "rollAttackPerTarget": "default",
@@ -178,21 +180,47 @@
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "version": "1.2.24",
-        "rules": "modern",
-        "identifier": "trueStrike"
+        "version": "2.0.0"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "trueStrike"
-          ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "bladeSpell"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "bladeSpell": {
+            "meleeOnly": false,
+            "proficientOnly": true,
+            "ability": "spellcasting",
+            "damageTypes": [
+              "radiant"
+            ],
+            "optionalDamageReplacement": true,
+            "bonusDamageDieDenomination": 6,
+            "bonusDamageTypes": [
+              "radiant"
+            ],
+            "animation": {
+              "source": "chris-premades",
+              "identifier": "trueStrike"
+            }
+          }
         }
       }
     }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
   },
   "_key": "!items!qRXJYyQXej8O6EJ9"
 }

@@ -51,10 +51,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "properties": [
       "vocal",
       "somatic",
@@ -86,7 +82,11 @@
           "concentration": false,
           "override": false
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "7mdRhO4w6o6pM3qq"
+          }
+        ],
         "range": {
           "override": false,
           "units": "self"
@@ -165,7 +165,6 @@
       }
     },
     "identifier": "detect-magic",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
@@ -204,37 +203,72 @@
       "idv": false,
       "ida": false
     },
-    "core": {},
     "dnd5e": {
       "riders": {
         "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "name": "Detect Magic",
-        "version": "1.2.21",
-        "identifier": "detectMagic",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "hasAnimation": true,
-        "rules": "modern"
-      },
-      "config": {
-        "playAnimation": true
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "detectMagic"
-          ]
-        }
+        "version": "2.1.9"
       }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "7mdRhO4w6o6pM3qq",
+      "name": "Detect Magic",
+      "img": "icons/magic/light/explosion-star-blue.webp",
+      "type": "base",
+      "origin": null,
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "value": 600,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "flags": {
+        "cat": {
+          "identifier": "detectMagic",
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "detectMagic"
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "detectMagic"
+            }
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!nuc4fPAw5sX2H8kr.7mdRhO4w6o6pM3qq"
+    }
+  ],
   "img": "icons/magic/light/explosion-star-blue.webp",
-  "folder": null,
+  "folder": "CVVxOC68UMmmK5zv",
   "_id": "nuc4fPAw5sX2H8kr",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!nuc4fPAw5sX2H8kr"
 }

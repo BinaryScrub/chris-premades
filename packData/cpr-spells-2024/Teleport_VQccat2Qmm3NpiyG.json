@@ -6,7 +6,7 @@
       "chat": ""
     },
     "source": {
-      "custom": "PHB 2024",
+      "custom": "",
       "revision": 1,
       "rules": "2024",
       "book": "",
@@ -52,10 +52,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
     },
     "properties": [
       "vocal"
@@ -139,7 +135,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "teleport",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -160,7 +156,8 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "identifier": "teleport"
       },
       "r94NTi3JJldt25Mk": {
         "type": "damage",
@@ -261,7 +258,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "teleport-damage",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -281,11 +278,25 @@
           "saveRemoves": true,
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
+        },
+        "identifier": "teleport-damage",
+        "flags": {
+          "cat": {
+            "hidden": true,
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "inheritCastLevel"
+                }
+              ]
+            }
+          }
         }
       }
     },
     "identifier": "teleport",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
@@ -325,52 +336,36 @@
       "idv": false,
       "ida": false
     },
-    "core": {},
     "dnd5e": {
       "riders": {
-        "activity": [
-          "r94NTi3JJldt25Mk"
-        ],
+        "activity": [],
         "effect": []
-      },
-      "last": {
-        "r94NTi3JJldt25Mk": {
-          "damageType": {
-            "0": "force"
-          }
-        }
       }
     },
-    "chris-premades": {
-      "info": {
-        "version": "1.2.29",
-        "identifier": "teleport",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "hasAnimation": true,
-        "rules": "modern"
+        "version": "2.1.4"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "teleport"
-          ]
-        }
-      },
-      "activityIdentifiers": {
-        "teleport": "dnd5eactivity000",
-        "teleportDamage": "r94NTi3JJldt25Mk"
-      },
-      "hiddenActivities": [
-        "teleportDamage"
-      ],
-      "spellActivities": [
-        "teleportDamage"
-      ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "teleport"
+          }
+        ]
+      }
     }
   },
   "effects": [],
   "img": "icons/magic/symbols/runes-star-blue.webp",
-  "folder": null,
+  "folder": "qsKky18mhqbUJjds",
   "_id": "VQccat2Qmm3NpiyG",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!VQccat2Qmm3NpiyG"
 }

@@ -55,10 +55,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "properties": [
       "vocal",
       "somatic"
@@ -88,7 +84,11 @@
           "concentration": false,
           "override": false
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "mRrImg2024Effect"
+          }
+        ],
         "range": {
           "override": false,
           "units": "self"
@@ -142,7 +142,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "mirror-image",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -163,15 +163,80 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "identifier": "mirror-image"
       }
     },
     "identifier": "mirror-image",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "mRrImg2024Effect",
+      "name": "Mirror Image",
+      "img": "icons/magic/defensive/illusion-evasion-echo-purple.webp",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "expired": false,
+        "value": null,
+        "units": "seconds",
+        "expiry": null
+      },
+      "description": "",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "statuses": [],
+      "showIcon": 1,
+      "sort": 0,
+      "flags": {
+        "dae": {
+          "stackable": "noneName",
+          "expiryMode": "delete"
+        },
+        "core": {
+          "overlay": false
+        },
+        "chris-premades": {
+          "mirrorImage": {
+            "destroyed": 0
+          }
+        },
+        "cat": {
+          "identifier": "mirrorImage",
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "mirrorImage",
+              "config": {}
+            }
+          },
+          "macros": {
+            "roll": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "mirror-image"
+              }
+            ]
+          }
+        }
+      },
+      "folder": null,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!kkMkwHuCaPopj6lM.mRrImg2024Effect"
+    }
+  ],
   "flags": {
     "midi-qol": {
       "effectActivation": false,
@@ -208,34 +273,25 @@
       "idv": false,
       "ida": false
     },
-    "core": {},
     "dnd5e": {
       "riders": {
         "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "name": "Mirror Image",
-        "version": "1.2.30",
-        "settings": [
-          "Mirror Image"
-        ],
-        "identifier": "mirrorImage",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "mirrorImage"
-          ]
-        }
+        "version": "2.1.3"
       }
     }
   },
-  "folder": null,
+  "folder": "GPvmZmeZsEcVPYFH",
   "_id": "kkMkwHuCaPopj6lM",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!kkMkwHuCaPopj6lM"
 }

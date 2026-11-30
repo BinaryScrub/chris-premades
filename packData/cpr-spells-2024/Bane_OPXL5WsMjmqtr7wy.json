@@ -43,11 +43,9 @@
             "type": ""
           },
           "affects": {
-            "choice": false,
-            "count": "",
-            "type": "creature"
+            "choice": false
           },
-          "override": true,
+          "override": false,
           "prompt": true
         },
         "uses": {
@@ -131,10 +129,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "properties": [
       "vocal",
       "somatic",
@@ -148,7 +142,7 @@
     "school": "enc",
     "target": {
       "affects": {
-        "count": "3",
+        "count": "2 + @item.level",
         "type": "creature",
         "choice": false,
         "special": ""
@@ -163,77 +157,84 @@
         "units": "ft"
       }
     },
-    "sourceClass": ""
+    "method": "spell",
+    "prepared": 0
   },
   "effects": [
     {
       "img": "icons/magic/unholy/hands-praying-fire-green.webp",
       "name": "Bane",
       "statuses": [],
-      "changes": [
-        {
-          "key": "system.bonuses.mwak.attack",
-          "value": "-1d4",
-          "mode": 2,
-          "priority": 0
-        },
-        {
-          "key": "system.bonuses.rwak.attack",
-          "value": "-1d4",
-          "mode": 2,
-          "priority": 0
-        },
-        {
-          "key": "system.bonuses.msak.attack",
-          "value": "-1d4",
-          "mode": 2,
-          "priority": 0
-        },
-        {
-          "key": "system.bonuses.rsak.attack",
-          "value": "-1d4",
-          "mode": 2,
-          "priority": 0
-        },
-        {
-          "key": "system.bonuses.abilities.save",
-          "value": "-1d4",
-          "mode": 2,
-          "priority": 20
-        }
-      ],
       "duration": {
-        "seconds": null,
-        "startTime": null,
-        "rounds": 10,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null,
-        "combat": null
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
       },
       "tint": "#ffffff",
       "transfer": false,
       "disabled": false,
       "flags": {
         "dae": {
-          "transfer": false,
           "stackable": "noneName",
-          "specialDuration": []
-        },
-        "ddbimporter": {
-          "disabled": false
+          "expiryMode": "delete"
         },
         "midi-qol": {
           "forceCEOff": true
         },
-        "core": {}
+        "core": {
+          "overlay": false
+        },
+        "dnd5e": {
+          "riders": {
+            "statuses": []
+          }
+        },
+        "cat": {
+          "identifier": "bane",
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "bane",
+              "config": {}
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "bane",
+              "config": {}
+            }
+          }
+        }
       },
       "description": "",
       "_id": "ZJEp9zJLvNcbfwu6",
       "type": "base",
-      "system": {},
+      "system": {
+        "changes": [
+          {
+            "key": "system.rolls.attack.bonus",
+            "type": "add",
+            "value": "-1d4",
+            "phase": "initial",
+            "priority": 20
+          },
+          {
+            "key": "system.rolls.ability.save.bonus",
+            "type": "add",
+            "value": "-1d4",
+            "phase": "initial",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
       "origin": null,
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!OPXL5WsMjmqtr7wy.ZJEp9zJLvNcbfwu6"
     }
   ],
@@ -254,24 +255,39 @@
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "bane",
-        "version": "1.1.13",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
+        "version": "2.1.5"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "bane"
-          ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "areaAnimation": {
+              "source": "chris-premades",
+              "identifier": "bane"
+            }
+          }
         }
       }
     }
   },
   "img": "icons/magic/unholy/hands-praying-fire-green.webp",
-  "folder": null,
+  "folder": "CVVxOC68UMmmK5zv",
   "_id": "OPXL5WsMjmqtr7wy",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!OPXL5WsMjmqtr7wy"
 }

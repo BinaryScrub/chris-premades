@@ -1,0 +1,132 @@
+{
+  "_id": "gr4Ly3VvsSjGcn5d",
+  "name": "Elemental Adept (Fire)",
+  "type": "feat",
+  "img": "icons/magic/fire/projectile-embers-orange.webp",
+  "folder": "M3jqOSOgp6TElvqU",
+  "system": {
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "source": {
+      "custom": "",
+      "rules": "2024",
+      "revision": 1,
+      "book": "PHB 2024",
+      "page": "",
+      "license": ""
+    },
+    "uses": {
+      "max": "",
+      "spent": 0,
+      "recovery": []
+    },
+    "type": {
+      "value": "feat",
+      "subtype": "general"
+    },
+    "requirements": "",
+    "properties": [],
+    "prerequisites": {
+      "level": null,
+      "items": [],
+      "repeatable": false
+    },
+    "activities": {},
+    "identifier": "elemental-adept-fire",
+    "enchant": {},
+    "advancement": {},
+    "crewed": false
+  },
+  "effects": [
+    {
+      "_id": "xRptdmxxrqUyCsx5",
+      "name": "Elemental Adept (Fire)",
+      "img": "icons/magic/fire/projectile-embers-orange.webp",
+      "type": "base",
+      "origin": null,
+      "transfer": true,
+      "disabled": false,
+      "statuses": [],
+      "description": "",
+      "tint": "#ffffff",
+      "showIcon": 0,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "damage",
+            "type": "dnd5e.damage.ignore.resistance",
+            "value": "fire",
+            "phase": "initial",
+            "priority": 100,
+            "_id": "ojztvefVAwL6vm6r",
+            "conditions": "{\"k\":\"item.school\",\"o\":\"empty\",\"v\":false}",
+            "replacement": ""
+          }
+        ],
+        "origin": {
+          "actor": null,
+          "behavior": null,
+          "effect": null,
+          "item": null,
+          "message": null
+        },
+        "conditions": "{}",
+        "magical": false,
+        "rider": {
+          "statuses": []
+        }
+      },
+      "flags": {},
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.370",
+        "systemId": "dnd5e",
+        "systemVersion": "6.1.1"
+      },
+      "_key": "!items.effects!gr4Ly3VvsSjGcn5d.xRptdmxxrqUyCsx5"
+    }
+  ],
+  "flags": {
+    "cat": {
+      "alternateAttributes": {
+        "RollModifier": [
+          {
+            "value": [
+              "min2"
+            ],
+            "restrictions": {
+              "DamageType": {
+                "value": [
+                  "fire"
+                ]
+              },
+              "Type": {
+                "value": [
+                  "spell"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.9"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!gr4Ly3VvsSjGcn5d"
+}

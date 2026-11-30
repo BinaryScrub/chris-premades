@@ -1,76 +1,13 @@
 {
   "type": "spell",
   "system": {
-    "description": {
-      "value": "",
-      "chat": ""
-    },
-    "source": {
-      "book": "",
-      "page": "",
-      "license": "",
-      "custom": "PHB 2024",
-      "revision": 1,
-      "rules": "2024"
-    },
-    "activation": {
-      "type": "action",
-      "condition": "",
-      "value": 1
-    },
-    "duration": {
-      "value": "1",
-      "units": "minute"
-    },
-    "target": {
-      "affects": {
-        "choice": false,
-        "count": "",
-        "type": ""
-      },
-      "template": {
-        "units": "ft",
-        "contiguous": false,
-        "type": ""
-      }
-    },
-    "range": {
-      "value": "60",
-      "units": "ft",
-      "special": ""
-    },
-    "uses": {
-      "max": "",
-      "spent": 0,
-      "recovery": []
-    },
-    "ability": "",
-    "level": 2,
-    "school": "con",
-    "properties": [
-      "vocal",
-      "somatic",
-      "material",
-      "concentration"
-    ],
-    "materials": {
-      "value": "",
-      "consumed": false,
-      "cost": 0,
-      "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "activities": {
       "e1mCIrR78dOTWlMv": {
-        "type": "utility",
+        "type": "summon",
         "_id": "e1mCIrR78dOTWlMv",
         "sort": 0,
         "activation": {
           "type": "action",
-          "value": null,
           "override": false
         },
         "consumption": {
@@ -90,8 +27,8 @@
         },
         "effects": [],
         "range": {
-          "override": false,
-          "units": "self"
+          "units": "ft",
+          "override": false
         },
         "target": {
           "template": {
@@ -109,17 +46,9 @@
           "recovery": [],
           "max": ""
         },
-        "roll": {
-          "prompt": false,
-          "visible": false,
-          "name": "",
-          "formula": ""
-        },
         "useConditionText": "",
-        "effectConditionText": "",
-        "name": "Flaming Sphere",
-        "img": "icons/magic/light/explosion-star-orange.webp",
         "useConditionReason": "",
+        "effectConditionText": "",
         "macroData": {
           "name": "",
           "command": ""
@@ -137,19 +66,20 @@
           "triggeredActivityConditionText": "",
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
-          "forceDialog": false,
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
           "confirmTargets": "default",
           "autoTargetType": "any",
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "otherActivityAsParentType": true,
+          "identifier": "summon",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
-          "otherActivityAsParentType": true,
           "toggleEffect": false,
           "ignoreFullCover": false,
           "removeChatButtons": "default",
@@ -164,7 +94,47 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Flaming Sphere",
+        "identifier": "summon",
+        "img": "icons/magic/light/explosion-star-orange.webp",
+        "profiles": [
+          {
+            "_id": "flamingSphere001",
+            "uuid": "Compendium.chris-premades.CPRSummons2014.Actor.5U8e9C3Ssas3acSE",
+            "count": "1",
+            "cr": "",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "name": "",
+            "types": []
+          }
+        ],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "bonuses": {
+          "ac": "",
+          "hd": "",
+          "hp": "",
+          "attackDamage": "",
+          "saveDamage": "",
+          "healing": ""
+        },
+        "match": {
+          "ability": "",
+          "attacks": false,
+          "disposition": false,
+          "proficiency": false,
+          "saves": false
+        },
+        "creatureSizes": [],
+        "creatureTypes": [],
+        "tempHP": ""
       },
       "nwAFaDn6e3VQsM6s": {
         "type": "utility",
@@ -172,9 +142,9 @@
         "sort": 0,
         "activation": {
           "type": "bonus",
-          "value": null,
-          "override": true,
-          "condition": ""
+          "value": 1,
+          "condition": "",
+          "override": true
         },
         "consumption": {
           "scaling": {
@@ -184,7 +154,7 @@
           "targets": []
         },
         "description": {
-          "chatFlavor": "Flaming Sphere: Move"
+          "chatFlavor": ""
         },
         "duration": {
           "units": "inst",
@@ -193,9 +163,10 @@
         },
         "effects": [],
         "range": {
-          "override": true,
-          "units": "any",
-          "special": ""
+          "value": "30",
+          "units": "ft",
+          "special": "",
+          "override": true
         },
         "target": {
           "template": {
@@ -220,9 +191,164 @@
           "formula": ""
         },
         "useConditionText": "",
+        "useConditionReason": "",
         "effectConditionText": "",
-        "name": "Flaming Sphere: Move",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "autoConsume": false,
+          "forceConsumeDialog": "default",
+          "forceRollDialog": "default",
+          "forceDamageDialog": "default",
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "otherActivityAsParentType": true,
+          "identifier": "move",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "none",
+        "otherActivityAsParentType": true,
+        "name": "Move",
+        "identifier": "move",
         "img": "icons/magic/light/explosion-star-orange.webp",
+        "flags": {
+          "cat": {
+            "hidden": true,
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "inheritCastLevel"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "0AktUE4i8FLHqI0r": {
+        "_id": "0AktUE4i8FLHqI0r",
+        "type": "save",
+        "activation": {
+          "type": "special",
+          "value": null,
+          "condition": "",
+          "override": true
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": false
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": true
+        },
+        "effects": [],
+        "range": {
+          "units": "any",
+          "special": "",
+          "override": true
+        },
+        "target": {
+          "prompt": false,
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "count": "1",
+            "type": "creature",
+            "choice": false,
+            "special": ""
+          },
+          "override": true
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [
+            {
+              "custom": {
+                "enabled": false,
+                "formula": ""
+              },
+              "number": 2,
+              "denomination": 6,
+              "bonus": "",
+              "types": [
+                "fire"
+              ],
+              "scaling": {
+                "mode": "whole",
+                "number": 1,
+                "formula": ""
+              }
+            }
+          ],
+          "critical": {
+            "allow": false
+          }
+        },
+        "save": {
+          "ability": [
+            "dex"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "sort": 0,
+        "useConditionText": "",
+        "forceDialog": false,
+        "effectConditionText": "",
+        "name": "Ram",
+        "img": "icons/magic/light/explosion-star-orange.webp",
+        "appliedEffects": [],
         "useConditionReason": "",
         "macroData": {
           "name": "",
@@ -242,18 +368,18 @@
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
           "forceDialog": false,
+          "forceAttackDialog": false,
+          "forceDamageDialog": false,
           "confirmTargets": "default",
           "autoTargetType": "any",
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "otherActivityAsParentType": true,
+          "identifier": "ram",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
-          "otherActivityAsParentType": true,
           "toggleEffect": false,
           "ignoreFullCover": false,
           "removeChatButtons": "default",
@@ -268,88 +394,195 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "appliedEffects": [],
-        "otherActivityId": "none"
+        "otherActivityId": "",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "identifier": "ram",
+        "flags": {
+          "cat": {
+            "hidden": true,
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "inheritCastLevel"
+                }
+              ]
+            }
+          }
+        }
       }
     },
+    "uses": {
+      "spent": 0,
+      "max": "",
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
     "identifier": "flaming-sphere",
-    "sourceClass": "",
+    "source": {
+      "book": "PHB 2024",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "revision": 1,
+      "rules": "2024"
+    },
+    "activation": {
+      "type": "action",
+      "value": 1,
+      "condition": ""
+    },
+    "duration": {
+      "value": "1",
+      "units": "minute"
+    },
+    "level": 2,
+    "materials": {
+      "value": "",
+      "consumed": false,
+      "cost": 0,
+      "supply": 0
+    },
+    "properties": [
+      "vocal",
+      "somatic",
+      "material",
+      "concentration"
+    ],
+    "range": {
+      "value": "60",
+      "units": "ft",
+      "special": ""
+    },
+    "school": "con",
+    "target": {
+      "affects": {
+        "count": "",
+        "type": "",
+        "choice": false,
+        "special": ""
+      },
+      "template": {
+        "count": "",
+        "contiguous": false,
+        "type": "",
+        "size": "",
+        "width": "",
+        "height": "",
+        "units": "ft"
+      }
+    },
+    "ability": "",
     "method": "spell",
     "prepared": 0
   },
+  "effects": [],
   "name": "Flaming Sphere",
   "flags": {
     "midi-qol": {
-      "removeAttackDamageButtons": "default",
-      "AoETargetType": "any",
-      "AoETargetTypeIncludeSelf": true,
-      "autoTarget": "default",
-      "rollAttackPerTarget": "default",
-      "itemCondition": "",
-      "effectCondition": "",
-      "-=onUseMacroName": null,
-      "reactionCondition": "",
-      "otherCondition": ""
+      "removeAttackDamageButtons": "default"
     },
     "midiProperties": {
       "confirmTargets": "default",
       "magicdam": true,
-      "magiceffect": true,
-      "saveDamage": "default",
-      "bonusSaveDamage": "default",
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "critOther": false,
-      "offHandWeapon": false,
-      "noConcentrationCheck": false,
-      "toggleEffect": false,
-      "ignoreTotalCover": false,
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
-    },
-    "region-attacher": {
-      "attachRegionToTemplate": false
+      "magiceffect": true
     },
     "dnd5e": {
       "riders": {
-        "activity": [
-          "nwAFaDn6e3VQsM6s"
-        ],
+        "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "flamingSphere",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "version": "1.2.28",
-        "hasAnimation": true,
-        "rules": "modern"
+        "version": "2.1.3"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "flamingSphere"
-          ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ],
+        "summon": [
+          {
+            "source": "cat",
+            "rules": "all",
+            "identifier": "summon"
+          }
+        ],
+        "move": [
+          {
+            "source": "cat",
+            "rules": "all",
+            "identifier": "summon"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "animation": {
+              "source": "chris-premades",
+              "identifier": "flamingSphereBurn"
+            }
+          }
+        },
+        "cat": {
+          "summon": {
+            "activityId": "e1mCIrR78dOTWlMv",
+            "moveActivityId": "nwAFaDn6e3VQsM6s",
+            "followUpActivityId": "0AktUE4i8FLHqI0r",
+            "followUpTiming": "move",
+            "followUpRange": 5,
+            "replaceExisting": true,
+            "favorite": true,
+            "summons": [
+              {
+                "profile": "flamingSphere001",
+                "name": "Flaming Sphere",
+                "initiative": "none",
+                "animation": {
+                  "source": "chris-premades",
+                  "identifier": "flamingSphere"
+                },
+                "items": [
+                  {
+                    "uuid": "Compendium.chris-premades.CPRAutomationItems.Item.tSz0EhFMDmxkOTEX",
+                    "matchDC": true,
+                    "scaling": {
+                      "damageNumber": "@castLevel"
+                    }
+                  },
+                  {
+                    "uuid": "Compendium.chris-premades.CPRAutomationItems.Item.12i7ZjlJVDuuPwbL",
+                    "matchDC": true,
+                    "scaling": {
+                      "damageNumber": "@castLevel"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
         }
-      },
-      "hiddenActivities": [
-        "flamingSphereMove"
-      ],
-      "activityIdentifiers": {
-        "flamingSphere": "e1mCIrR78dOTWlMv",
-        "flamingSphereMove": "nwAFaDn6e3VQsM6s"
-      },
-      "spellActivities": [
-        "flamingSphereMove"
-      ]
+      }
     }
   },
-  "effects": [],
   "img": "icons/magic/light/explosion-star-orange.webp",
-  "folder": null,
+  "folder": "GPvmZmeZsEcVPYFH",
   "_id": "ssPKgcMfmLz0JztX",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!ssPKgcMfmLz0JztX"
 }

@@ -606,7 +606,7 @@
     },
     "source": {
       "revision": 1,
-      "rules": "2014"
+      "rules": "2024"
     }
   },
   "prototypeToken": {
@@ -617,9 +617,6 @@
       "src": "icons/svg/mystery-man.svg",
       "scaleX": 0.5,
       "scaleY": 0.5,
-      "offsetX": 0,
-      "offsetY": 0,
-      "rotation": 0,
       "tint": "#ffffff",
       "anchorX": 0.5,
       "anchorY": 0.5,
@@ -675,7 +672,7 @@
       "saturation": 0,
       "contrast": 0
     },
-    "detectionModes": [],
+    "detectionModes": {},
     "flags": {
       "wall-height": {
         "tokenHeight": 0.001
@@ -719,7 +716,8 @@
       "src": null,
       "disposition": false
     },
-    "movementAction": null
+    "movementAction": null,
+    "depth": 1
   },
   "items": [],
   "effects": [],
@@ -728,15 +726,23 @@
       "concentration-damage": 0,
       "neverTarget": true
     },
-    "chris-premades": {
-      "version": 5
-    },
-    "core": {},
     "dnd5e": {
       "showTokenPortrait": false
+    },
+    "cat": {
+      "identifier": "mageHand",
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.0"
+      }
     }
   },
   "folder": null,
   "_id": "bwGotMo1CMQ7wFn0",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!actors!bwGotMo1CMQ7wFn0"
 }

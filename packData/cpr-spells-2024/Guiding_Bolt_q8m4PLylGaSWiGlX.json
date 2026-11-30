@@ -53,10 +53,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "properties": [
       "vocal",
       "somatic"
@@ -112,7 +108,7 @@
           "recovery": []
         },
         "attack": {
-          "ability": "",
+          "ability": "spellcasting",
           "bonus": "",
           "critical": {
             "threshold": null
@@ -207,116 +203,122 @@
       }
     },
     "identifier": "guiding-bolt",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
   "name": "Guiding Bolt",
   "flags": {
     "midi-qol": {
-      "forceCEOff": true,
-      "fumbleThreshold": null,
-      "effectActivation": false,
-      "forceCEOn": false,
-      "rollAttackPerTarget": "default",
       "removeAttackDamageButtons": "default",
-      "itemCondition": "",
-      "effectCondition": "",
-      "AoETargetType": "any",
-      "AoETargetTypeIncludeSelf": true,
-      "autoTarget": "default",
-      "reactionCondition": "",
-      "otherCondition": ""
+      "forceCEOff": true
     },
     "midiProperties": {
-      "nodam": false,
-      "fulldam": false,
-      "halfdam": false,
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "rollOther": false,
-      "critOther": false,
-      "offHandWeapon": false,
-      "magicdam": false,
-      "magiceffect": false,
-      "concentration": false,
-      "toggleEffect": false,
-      "ignoreTotalCover": false,
       "confirmTargets": "default",
-      "noConcentrationCheck": false,
-      "idr": false,
-      "idi": false,
-      "idv": false,
-      "ida": false
+      "magicdam": true,
+      "magiceffect": true
     },
-    "core": {},
     "dnd5e": {
       "riders": {
         "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "version": "1.2.22",
-        "identifier": "guidingBolt",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
+        "version": "2.1.9"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "animation": {
+              "source": "chris-premades",
+              "identifier": "guidingBolt"
+            }
+          }
+        }
       }
     }
   },
   "effects": [
     {
-      "changes": [
-        {
-          "key": "flags.midi-qol.grants.advantage.attack.all",
-          "mode": 5,
-          "value": "1",
-          "priority": 20
-        }
-      ],
+      "img": "icons/magic/fire/flame-burning-hand-purple.webp",
+      "name": "Guiding Bolt",
+      "statuses": [],
       "duration": {
-        "startTime": null,
-        "seconds": null,
-        "rounds": 1,
-        "turns": 1,
-        "startRound": null,
-        "startTurn": null,
-        "combat": null
+        "value": 1,
+        "units": "rounds",
+        "expiry": "sourceEnd",
+        "expired": false
       },
       "tint": "#ffffff",
       "transfer": false,
       "disabled": false,
       "flags": {
+        "midi-qol": {
+          "forceCEOff": true
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "identifier": "guidingBolt",
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "guidingBolt",
+              "config": {}
+            }
+          }
+        },
         "dae": {
-          "transfer": false,
-          "stackable": "noneName",
           "specialDuration": [
             "isAttacked"
           ],
-          "selfTarget": false,
-          "selfTargetAlways": false,
-          "durationExpression": "",
-          "macroRepeat": "none"
-        },
-        "core": {
-          "statusId": ""
+          "expiryMode": "delete"
         }
       },
-      "_id": "TOA1xaUiNvosLR2h",
-      "origin": null,
-      "name": "Guiding Bolt",
       "description": "",
-      "statuses": [],
-      "img": "icons/magic/fire/flame-burning-hand-purple.webp",
+      "_id": "TOA1xaUiNvosLR2h",
       "type": "base",
-      "system": {},
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.grants.advantage.attack.all",
+            "type": "override",
+            "value": "1",
+            "phase": "initial",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "origin": null,
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!q8m4PLylGaSWiGlX.TOA1xaUiNvosLR2h"
     }
   ],
   "img": "icons/magic/fire/flame-burning-hand-purple.webp",
-  "folder": null,
+  "folder": "CVVxOC68UMmmK5zv",
   "_id": "q8m4PLylGaSWiGlX",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!q8m4PLylGaSWiGlX"
 }

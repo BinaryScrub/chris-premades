@@ -8,10 +8,12 @@
       "chat": ""
     },
     "source": {
-      "custom": "PHB 2024",
-      "revision": 1,
+      "book": "PHB",
+      "page": "",
+      "license": "",
+      "custom": "",
       "rules": "2024",
-      "book": ""
+      "revision": 1
     },
     "activation": {
       "type": "action",
@@ -54,10 +56,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
     },
     "properties": [
       "vocal",
@@ -143,7 +141,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "darkness",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -164,11 +162,32 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "flags": {
+          "cat": {
+            "placed": {
+              "region": {
+                "visibility": {
+                  "obscured": false,
+                  "magicalDarkness": true
+                },
+                "coreVisibility": 0,
+                "macros": {
+                  "region": [
+                    {
+                      "source": "chris-premades",
+                      "rules": "all",
+                      "identifier": "darkness"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
       }
     },
     "identifier": "darkness",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
@@ -208,36 +227,26 @@
       "idv": false,
       "ida": false
     },
-    "core": {},
     "dnd5e": {
       "riders": {
         "activity": [],
         "effect": []
-      }
+      },
+      "dependents": []
     },
-    "chris-premades": {
-      "info": {
-        "name": "Darkness",
-        "version": "1.2.21",
-        "hasAnimation": true,
-        "identifier": "darkness",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "darkness"
-          ]
-        }
-      },
-      "config": {
-        "playAnimation": true,
-        "useRealDarkness": false
+        "version": "2.1.5"
       }
     }
   },
-  "folder": null,
+  "folder": "GPvmZmeZsEcVPYFH",
   "_id": "LU6P6r1fW52d2B1i",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!LU6P6r1fW52d2B1i"
 }

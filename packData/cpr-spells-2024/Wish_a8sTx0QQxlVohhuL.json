@@ -81,7 +81,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": false,
-          "identifier": "",
+          "identifier": "wish-duplicate-spell",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false
@@ -92,7 +92,8 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "name": "Duplicate Spell"
+        "name": "Duplicate Spell",
+        "identifier": "wish-duplicate-spell"
       },
       "6x8gKXtNlZpSvpq3": {
         "type": "utility",
@@ -169,7 +170,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": false,
-          "identifier": "",
+          "identifier": "wish-object-creation",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false
@@ -180,7 +181,8 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "name": "Object Creation"
+        "name": "Object Creation",
+        "identifier": "wish-object-creation"
       },
       "Z9Pyhv23hfxVJzSl": {
         "type": "utility",
@@ -263,7 +265,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": false,
-          "identifier": "",
+          "identifier": "wish-instant-health",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false
@@ -274,7 +276,8 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "name": "Instant Health"
+        "name": "Instant Health",
+        "identifier": "wish-instant-health"
       },
       "undbvjnXx6HupatJ": {
         "type": "utility",
@@ -355,7 +358,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": false,
-          "identifier": "",
+          "identifier": "wish-resistance",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false
@@ -366,7 +369,8 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "name": "Resistance"
+        "name": "Resistance",
+        "identifier": "wish-resistance"
       },
       "kDKH8A4BUa4cHXny": {
         "type": "utility",
@@ -448,7 +452,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": false,
-          "identifier": "",
+          "identifier": "wish-spell-immunity",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false
@@ -459,7 +463,8 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "name": "Spell Immunity"
+        "name": "Spell Immunity",
+        "identifier": "wish-spell-immunity"
       },
       "izgEL2oKNyS3ccXY": {
         "type": "utility",
@@ -536,7 +541,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": false,
-          "identifier": "",
+          "identifier": "wish-sudden-learning",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false
@@ -547,7 +552,8 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "name": "Sudden Learning"
+        "name": "Sudden Learning",
+        "identifier": "wish-sudden-learning"
       },
       "qLwvzWzCNxtmlOat": {
         "type": "utility",
@@ -624,7 +630,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": false,
-          "identifier": "",
+          "identifier": "wish-roll-redo",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false
@@ -635,7 +641,8 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "name": "Roll Redo"
+        "name": "Roll Redo",
+        "identifier": "wish-roll-redo"
       },
       "N27NiehRB5Li1X14": {
         "type": "utility",
@@ -712,7 +719,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": false,
-          "identifier": "",
+          "identifier": "wish-reshape-reality",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false
@@ -723,7 +730,8 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "name": "Reshape Reality"
+        "name": "Reshape Reality",
+        "identifier": "wish-reshape-reality"
       },
       "u55A8T5aIYkCd1gl": {
         "type": "damage",
@@ -784,7 +792,7 @@
               "denomination": 10,
               "bonus": "",
               "types": [
-                "none"
+                "necrotic"
               ],
               "scaling": {
                 "mode": "",
@@ -818,7 +826,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": false,
-          "identifier": "",
+          "identifier": "wish-stress",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false
@@ -829,7 +837,13 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "name": "Wish Stress"
+        "name": "Wish Stress",
+        "identifier": "wish-stress",
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        }
       }
     },
     "uses": {
@@ -846,7 +860,7 @@
       "book": "",
       "page": "",
       "license": "",
-      "custom": "PHB 2024",
+      "custom": "",
       "rules": "2024",
       "revision": 1
     },
@@ -893,39 +907,38 @@
         "height": "",
         "units": "ft"
       }
-    },
-    "sourceClass": ""
+    }
   },
   "effects": [
     {
-      "name": "Wish: Stress",
-      "changes": [
-        {
-          "key": "system.abilities.str.value",
-          "mode": 3,
-          "value": "3",
-          "priority": 20
-        }
-      ],
-      "transfer": false,
-      "img": "icons/magic/light/projectiles-star-purple.webp",
       "_id": "X2ZBxNbcXlkVu866",
+      "name": "Wish: Stress",
+      "img": "icons/magic/light/projectiles-star-purple.webp",
       "type": "base",
-      "system": {},
+      "system": {
+        "changes": [
+          {
+            "key": "system.abilities.str.value",
+            "value": "3",
+            "priority": 20,
+            "type": "downgrade",
+            "phase": "initial"
+          }
+        ],
+        "magical": true
+      },
       "disabled": false,
       "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": null,
+        "units": "seconds",
+        "expiry": null
       },
       "description": "",
       "origin": null,
       "tint": "#ffffff",
+      "transfer": false,
       "statuses": [],
+      "sort": 0,
       "flags": {
         "dae": {
           "enableCondition": "",
@@ -935,7 +948,6 @@
           "selfTargetAlways": false,
           "dontApply": true,
           "stackable": "multi",
-          "showIcon": false,
           "durationExpression": "",
           "macroRepeat": "none",
           "specialDuration": []
@@ -948,58 +960,62 @@
         "core": {
           "overlay": false
         },
-        "chris-premades": {
-          "noAnimation": false,
-          "conditions": [],
-          "specialDuration": [],
-          "info": {
-            "identifier": "wishStress"
-          },
-          "rules": "modern",
+        "cat": {
+          "identifier": "wishStress",
           "macros": {
-            "midi": {
-              "actor": [
-                "wishStress"
-              ]
-            },
+            "roll": [
+              {
+                "source": "chris-premades",
+                "rules": "2024",
+                "identifier": "wish-stress"
+              }
+            ],
             "rest": [
-              "wishStress"
+              {
+                "source": "chris-premades",
+                "rules": "2024",
+                "identifier": "wish-stress"
+              }
             ]
           }
         }
       },
-      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!a8sTx0QQxlVohhuL.X2ZBxNbcXlkVu866"
     },
     {
-      "name": "Wish: Resistance",
-      "changes": [
-        {
-          "key": "system.traits.dr.value",
-          "mode": 2,
-          "value": "acid",
-          "priority": 20
-        }
-      ],
-      "transfer": false,
-      "img": "icons/magic/light/projectiles-star-purple.webp",
       "_id": "XInfXKso0FRMJlYD",
+      "name": "Wish: Resistance",
+      "img": "icons/magic/light/projectiles-star-purple.webp",
       "type": "base",
-      "system": {},
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.dr.value",
+            "value": "acid",
+            "priority": 20,
+            "type": "add",
+            "phase": "initial"
+          }
+        ],
+        "magical": true
+      },
       "disabled": false,
       "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": null,
+        "units": "seconds",
+        "expiry": null
       },
       "description": "",
       "origin": null,
       "tint": "#ffffff",
+      "transfer": false,
       "statuses": [],
+      "sort": 0,
       "flags": {
         "dae": {
           "enableCondition": "",
@@ -1009,7 +1025,6 @@
           "selfTargetAlways": false,
           "dontApply": true,
           "stackable": "multi",
-          "showIcon": false,
           "durationExpression": "",
           "macroRepeat": "none",
           "specialDuration": []
@@ -1022,57 +1037,39 @@
         "core": {
           "overlay": false
         },
-        "chris-premades": {
-          "noAnimation": false,
-          "conditions": [],
-          "specialDuration": [],
-          "info": {
-            "identifier": "wishResistance"
-          }
+        "cat": {
+          "identifier": "wishResistance"
         }
       },
-      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!a8sTx0QQxlVohhuL.XInfXKso0FRMJlYD"
     },
     {
-      "name": "Wish: Spell Immunity",
-      "changes": [],
-      "transfer": false,
-      "img": "icons/magic/light/projectiles-star-purple.webp",
       "_id": "9NArL1Q03OPDZCDo",
+      "name": "Wish: Spell Immunity",
+      "img": "icons/magic/light/projectiles-star-purple.webp",
       "type": "base",
-      "system": {},
+      "system": {
+        "changes": [],
+        "magical": true
+      },
       "disabled": false,
       "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": null,
+        "units": "seconds",
+        "expiry": null
       },
       "description": "",
       "origin": null,
       "tint": "#ffffff",
+      "transfer": false,
       "statuses": [],
+      "sort": 0,
       "flags": {
-        "chris-premades": {
-          "noAnimation": false,
-          "conditions": [],
-          "specialDuration": [],
-          "info": {
-            "identifier": "wishImmunity"
-          },
-          "rules": "modern",
-          "macros": {
-            "midi": {
-              "actor": [
-                "wishImmunity"
-              ]
-            }
-          }
-        },
         "dae": {
           "enableCondition": "",
           "disableCondition": "",
@@ -1081,7 +1078,6 @@
           "selfTargetAlways": false,
           "dontApply": true,
           "stackable": "multi",
-          "showIcon": false,
           "durationExpression": "",
           "macroRepeat": "none",
           "specialDuration": []
@@ -1093,9 +1089,25 @@
         },
         "core": {
           "overlay": false
+        },
+        "cat": {
+          "identifier": "wishImmunity",
+          "macros": {
+            "roll": [
+              {
+                "source": "chris-premades",
+                "rules": "2024",
+                "identifier": "wish-immunity"
+              }
+            ]
+          }
         }
       },
-      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!a8sTx0QQxlVohhuL.9NArL1Q03OPDZCDo"
     }
   ],
@@ -1111,43 +1123,59 @@
     },
     "dnd5e": {
       "riders": {
-        "activity": [
-          "u55A8T5aIYkCd1gl"
-        ],
+        "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "wish",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern",
-        "version": "1.1.19"
+        "version": "2.1.5"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "wish"
-          ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "wish"
+          },
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "areaAnimation": {
+              "source": "chris-premades",
+              "identifier": "castArea"
+            }
+          }
         }
       },
-      "hiddenActivities": [
-        "stressDamage"
-      ],
-      "activityIdentifiers": {
-        "duplicateSpell": "9b8shbWOG9s8zBj0",
-        "instantHealth": "Z9Pyhv23hfxVJzSl",
-        "resistance": "undbvjnXx6HupatJ",
-        "spellImmunity": "kDKH8A4BUa4cHXny",
-        "stressDamage": "u55A8T5aIYkCd1gl"
-      },
-      "spellActivities": [
-        "stressDamage"
-      ]
+      "animationGenericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "chris-premades": {
+              "castArea": {
+                "color": "yellow"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "img": "icons/magic/light/projectiles-star-purple.webp",
-  "folder": null,
+  "folder": "hJyhwtEJsMHmf3hy",
   "_id": "a8sTx0QQxlVohhuL",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!a8sTx0QQxlVohhuL"
 }

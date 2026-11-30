@@ -1,0 +1,109 @@
+import constants from './constants.mjs';
+import {all, generic, legacy, modern} from './macros.mjs';
+import {genericActionsHooks} from './macros/all/actions/genericActions.mjs';
+import {alertHooks} from './macros/modern/feats/alert.mjs';
+import * as animations from './macros/animations.mjs';
+import {environmentHooks} from './macros/generic/environment.mjs';
+import {registerFirearms} from './macros/generic/firearm.mjs';
+import {selectDamageTypeHooks} from './macros/generic/selectDamageType.mjs';
+import {crimsonRiteHooks} from './macros/legacy/classFeatures/bloodHunter/crimsonRite.mjs';
+import {bg3Hooks} from './macros/legacy/homebrew/bg3WeaponActions.mjs';
+import {dmgCleaveHooks} from './macros/legacy/homebrew/dmgCleave.mjs';
+import * as weaponMasteries from './macros/weaponMasteries.mjs';
+import {api, constants as catConstants} from './proxy.mjs';
+import {registerSettings} from './settings.mjs';
+
+export {default as cprUtils} from './utils.mjs';
+export {constants as cpr};
+
+Hooks.once('catInit', () => {
+    registerSettings();
+    registerFirearms();
+    Hooks.on(catConstants.workflowHookNames.rollFinished, dmgCleaveHooks.rollFinished);
+});
+Hooks.on('createToken', genericActionsHooks.createToken);
+Hooks.on('createActiveEffect', genericActionsHooks.createActiveEffect);
+Hooks.on('createToken', environmentHooks.createToken);
+Hooks.on('dnd5e.preRollDamageV2', selectDamageTypeHooks.preRollDamage);
+Hooks.on('updateCombatant', alertHooks.updateCombatant);
+Hooks.on('updateItem', bg3Hooks.equipped);
+Hooks.on('dnd5e.restCompleted', bg3Hooks.rest);
+Hooks.on('dnd5e.canEnchant', crimsonRiteHooks.canEnchant);
+Hooks.once('setup', () => {
+    const validKeys = [...catConstants.triggerTypes, 'rules', 'generic', 'genericConfig', 'documents', 'category'];
+    Object.entries(animations).forEach(([identifier, value]) => api.registerAnimation({
+        ...value,
+        source: 'chris-premades',
+        identifier
+    }));
+    const data = [...Object.entries(all), ...Object.entries(generic),...Object.entries(legacy), ...Object.entries(modern)];
+    data.forEach(([identifier, value]) => {
+        const functionData = {
+            source: 'chris-premades',
+            identifier
+        };
+        validKeys.forEach(key => {
+            if (value[key] !== undefined) functionData[key] = value[key];
+        });
+        const nameKey = 'CHRISPREMADES.Macros.Generic.' + identifier.capitalize() + '.Name';
+        if (value.generic && game.i18n.has(nameKey)) functionData.label = _loc(nameKey);
+        api.registerFnMacro(functionData);
+        if (value.scales) {
+            value.scales.forEach(i => {
+                if (!i.data) return;
+                api.registerScale({
+                    source: 'chris-premades',
+                    rules: value.rules ?? 'all',
+                    identifier: i.identifier,
+                    classIdentifier: i.classIdentifier,
+                    data: i.data
+                });
+            });
+        }
+    });
+    if (game.settings.get('chris-premades', 'thirdPartyMasteries')) {
+        delete CONFIG.DND5E.weaponMasteries.strongDraw;
+        Object.entries(weaponMasteries).forEach(([mastery, value]) => api.registerMastery({...value, mastery}));
+    }
+});
+Hooks.once('catReady', () => {
+    const ignoredPackIds = [constants.packs.samples.embeddedMacros, constants.packs.misc.automationItems];
+    api.registerSourceName('chris-premades', 'Cauldron of Plentiful Resources');
+    api.registerAutomationModule('chris-premades', {ignoredPackIds, infoFetcherCallback});
+    api.postWelcome('chris-premades', {title: 'CHRISPREMADES.Welcome.Title', content: 'CHRISPREMADES.Welcome.Content'});
+});
+
+// result is merged back into defaultInfo and used for the registered automation
+function infoFetcherCallback(_document, defaultInfo) {
+    const rules = defaultInfo.rules || 'all';
+    const collection = getMacroCollection(rules);
+    const baseID = defaultInfo.identifier;
+    const sourcedID = baseID + '|' + defaultInfo.sourceType;
+    const macro = collection[baseID] ?? collection[sourcedID];
+    const allMacro = all[baseID] ?? all[sourcedID];
+    if (macro || allMacro) return {
+        monsterIdentifier: macro?.monsterIdentifier ?? allMacro?.monsterIdentifier,
+        scales: getScale(macro, rules) ?? getScale(allMacro, 'all'),
+        version: macro?.version ?? allMacro?.version,
+        config: macro?.config ?? allMacro?.config,
+        notes: macro?.notes ?? allMacro?.notes
+    };
+}
+
+function getMacroCollection(rules) {
+    switch(rules) {
+        case '2024': return modern;
+        case '2014': return legacy;
+        default: return all;
+    }
+}
+
+function getScale(macro, rules) {
+    if (!macro?.scales?.length) return;
+    return macro.scales.map(i => ({
+        classIdentifier: i.classIdentifier,
+        identifier: i.identifier,
+        source: 'chris-premades',
+        rules
+    }));
+}

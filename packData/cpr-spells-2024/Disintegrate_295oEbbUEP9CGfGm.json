@@ -6,7 +6,7 @@
       "chat": ""
     },
     "source": {
-      "custom": "PHB 2024",
+      "custom": "",
       "revision": 1,
       "rules": "2024",
       "book": ""
@@ -51,10 +51,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
     },
     "properties": [
       "vocal",
@@ -108,7 +104,7 @@
           "recovery": []
         },
         "damage": {
-          "onSave": "half",
+          "onSave": "none",
           "parts": [
             {
               "custom": {
@@ -169,7 +165,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "disintegrate",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -192,17 +188,16 @@
         },
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "identifier": "disintegrate"
       }
     },
     "identifier": "disintegrate",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
   "name": "Disintegrate",
   "flags": {
-    "core": {},
     "midi-qol": {
       "effectActivation": false,
       "onUseMacroName": "",
@@ -240,45 +235,50 @@
       "ida": false
     },
     "dnd5e": {
-      "last": {
-        "dnd5eactivity000": {
-          "damageType": {
-            "0": "force"
-          }
-        }
-      },
       "riders": {
         "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "configuration": {
-        "animation": "default"
-      },
-      "info": {
-        "name": "Disintegrate",
-        "version": "1.2.21",
-        "hasAnimation": true,
-        "identifier": "disintegrate",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
+        "version": "2.1.4"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "disintegrate"
-          ]
-        }
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "disintegrate"
+          },
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
       },
-      "config": {
-        "playAnimation": true
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "animation": {
+              "source": "chris-premades",
+              "identifier": "disintegrate"
+            }
+          }
+        }
       }
     }
   },
   "effects": [],
   "img": "icons/magic/unholy/strike-body-explode-disintegrate.webp",
-  "folder": null,
+  "folder": "7luX4JdSyL7ALLPv",
   "_id": "295oEbbUEP9CGfGm",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!295oEbbUEP9CGfGm"
 }

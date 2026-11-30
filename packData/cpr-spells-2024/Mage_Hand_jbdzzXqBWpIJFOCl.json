@@ -3,7 +3,7 @@
   "system": {
     "activities": {
       "fIyjRy9HfceGWgFO": {
-        "type": "utility",
+        "type": "summon",
         "_id": "fIyjRy9HfceGWgFO",
         "sort": 0,
         "activation": {
@@ -27,7 +27,7 @@
         },
         "effects": [],
         "range": {
-          "units": "self",
+          "units": "ft",
           "override": false
         },
         "target": {
@@ -45,12 +45,6 @@
           "spent": 0,
           "recovery": [],
           "max": ""
-        },
-        "roll": {
-          "prompt": false,
-          "visible": false,
-          "name": "",
-          "formula": ""
         },
         "useConditionText": "",
         "useConditionReason": "",
@@ -82,7 +76,7 @@
           "automationOnly": false,
           "otherActivityCompatible": true,
           "otherActivityAsParentType": true,
-          "identifier": "",
+          "identifier": "spawn",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -102,7 +96,44 @@
         },
         "otherActivityId": "none",
         "otherActivityAsParentType": true,
-        "name": "Spawn"
+        "name": "Spawn",
+        "identifier": "spawn",
+        "profiles": [
+          {
+            "_id": "mageHand00000001",
+            "uuid": "Compendium.chris-premades.CPRSummons2024.Actor.bwGotMo1CMQ7wFn0",
+            "count": "1",
+            "cr": "",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "name": "",
+            "types": []
+          }
+        ],
+        "summon": {
+          "mode": "",
+          "prompt": true
+        },
+        "bonuses": {
+          "ac": "",
+          "hd": "",
+          "hp": "",
+          "attackDamage": "",
+          "saveDamage": "",
+          "healing": ""
+        },
+        "match": {
+          "ability": "",
+          "attacks": false,
+          "disposition": false,
+          "proficiency": false,
+          "saves": false
+        },
+        "creatureSizes": [],
+        "creatureTypes": [],
+        "tempHP": ""
       },
       "l1UMiVaDUVthOExU": {
         "type": "utility",
@@ -116,7 +147,7 @@
           "scaling": {
             "allowed": false
           },
-          "spellSlot": true,
+          "spellSlot": false,
           "targets": []
         },
         "description": {
@@ -129,7 +160,7 @@
         },
         "effects": [],
         "range": {
-          "units": "self",
+          "units": "ft",
           "override": false
         },
         "target": {
@@ -184,7 +215,7 @@
           "automationOnly": false,
           "otherActivityCompatible": true,
           "otherActivityAsParentType": true,
-          "identifier": "",
+          "identifier": "move",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -204,7 +235,13 @@
         },
         "otherActivityId": "none",
         "otherActivityAsParentType": true,
-        "name": "Move"
+        "name": "Move",
+        "identifier": "move",
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        }
       }
     },
     "uses": {
@@ -268,8 +305,7 @@
       }
     },
     "method": "spell",
-    "prepared": 1,
-    "sourceClass": ""
+    "prepared": 1
   },
   "effects": [],
   "name": "Mage Hand",
@@ -284,40 +320,62 @@
     },
     "dnd5e": {
       "riders": {
-        "activity": [
-          "l1UMiVaDUVthOExU"
-        ],
+        "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "mageHand",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern",
-        "version": "1.3.38"
+        "version": "2.1.3"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "mageHand"
-          ]
+        "summon": [
+          {
+            "source": "cat",
+            "rules": "all",
+            "identifier": "summon"
+          }
+        ],
+        "move": [
+          {
+            "source": "cat",
+            "rules": "all",
+            "identifier": "summon"
+          }
+        ]
+      },
+      "genericConfig": {
+        "cat": {
+          "summon": {
+            "activityId": "fIyjRy9HfceGWgFO",
+            "moveActivityId": "l1UMiVaDUVthOExU",
+            "replaceExisting": true,
+            "favorite": true,
+            "maxDistance": 30,
+            "summons": [
+              {
+                "profile": "mageHand00000001",
+                "name": "Mage Hand",
+                "initiative": "none",
+                "animation": {
+                  "source": "chris-premades",
+                  "identifier": "defaultSummon"
+                }
+              }
+            ]
+          }
         }
-      },
-      "hiddenActivities": [
-        "move"
-      ],
-      "activityIdentifiers": {
-        "use": "fIyjRy9HfceGWgFO",
-        "move": "l1UMiVaDUVthOExU"
-      },
-      "spellActivities": [
-        "move"
-      ]
+      }
     }
   },
   "img": "icons/magic/unholy/strike-hand-glow-pink.webp",
-  "folder": null,
+  "folder": "REb9WDPmbn6kA7fP",
   "_id": "jbdzzXqBWpIJFOCl",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!jbdzzXqBWpIJFOCl"
 }

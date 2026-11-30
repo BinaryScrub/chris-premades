@@ -1,0 +1,115 @@
+{
+  "_id": "kciMozW5g0pnSZOq",
+  "name": "Disciple of Life",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": []
+    },
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "disciple-of-life",
+    "source": {
+      "book": "",
+      "page": "",
+      "license": "",
+      "custom": "PHB 2024",
+      "rules": "2024",
+      "revision": 1
+    },
+    "advancement": [],
+    "cover": null,
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "level": 3,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "dae": {
+      "alwaysActive": false,
+      "activeEquipped": false
+    },
+    "midi-qol": {
+      "removeAttackDamageButtons": "default",
+      "forceCEOff": true
+    },
+    "midiProperties": {
+      "confirmTargets": "default"
+    },
+    "dnd5e": {
+      "riders": {
+        "activity": [],
+        "effect": []
+      }
+    },
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.9"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "identifier": "damageBonusToOneRoll",
+            "rules": "all"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "damageBonusToOneRoll": {
+            "bonus": "2 + @workflow.castData.castLevel",
+            "bonusDamageType": [],
+            "applyTo": "healing",
+            "attackType": "",
+            "damageType": [],
+            "healingType": [
+              "healing"
+            ],
+            "identifiers": [],
+            "properties": [],
+            "itemType": [
+              "spell"
+            ],
+            "spellLevel": [],
+            "spellSchool": [],
+            "firstCastOnly": true,
+            "rollActivity": "",
+            "rollItem": true,
+            "maxTargets": 0,
+            "everyRoll": false,
+            "requireHit": true,
+            "attackerRange": 0,
+            "targetWounded": false,
+            "targetEffects": [],
+            "targetCreatureTypes": [],
+            "useActivityCosts": false,
+            "allowCritical": true
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/magic/light/hand-sparks-smoke-teal.webp",
+  "folder": "ajmGBA5GHs18BaY5",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!kciMozW5g0pnSZOq"
+}

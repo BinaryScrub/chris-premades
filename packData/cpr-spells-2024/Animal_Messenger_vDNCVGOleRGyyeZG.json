@@ -12,11 +12,12 @@
           "override": false
         },
         "consumption": {
-          "scaling": {
-            "allowed": false
-          },
           "spellSlot": true,
-          "targets": []
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          }
         },
         "description": {
           "chatFlavor": ""
@@ -48,22 +49,21 @@
         },
         "damage": {
           "parts": [],
+          "onSave": "half",
           "critical": {
             "allow": false
-          },
-          "onSave": "half"
+          }
         },
         "save": {
           "ability": [
             "cha"
           ],
           "dc": {
-            "calculation": "spellcasting",
-            "formula": ""
+            "formula": "",
+            "calculation": "spellcasting"
           }
         },
         "useConditionText": "",
-        "useConditionReason": "",
         "effectConditionText": "",
         "macroData": {
           "name": "",
@@ -83,24 +83,9 @@
           "triggeredActivityRollAs": "self",
           "forceDialog": false,
           "confirmTargets": "default",
-          "autoTargetType": "any",
-          "autoTargetAction": "default",
           "automationOnly": false,
-          "otherActivityCompatible": true,
-          "identifier": "",
-          "displayActivityName": false,
-          "rollMode": "default",
-          "chooseEffects": false,
-          "toggleEffect": false,
-          "ignoreFullCover": false
+          "identifier": ""
         },
-        "isOverTimeFlag": false,
-        "overTimeProperties": {
-          "saveRemoves": true,
-          "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
-        },
-        "otherActivityId": "",
         "name": "",
         "img": "",
         "appliedEffects": []
@@ -130,7 +115,7 @@
       "condition": ""
     },
     "duration": {
-      "value": "24",
+      "value": "24 + 48 * (@item.level - 2)",
       "units": "hour"
     },
     "level": 2,
@@ -140,10 +125,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "properties": [
       "vocal",
       "somatic",
@@ -152,13 +133,12 @@
     ],
     "range": {
       "value": "30",
-      "units": "ft",
-      "special": ""
+      "units": "ft"
     },
     "school": "enc",
     "target": {
       "affects": {
-        "count": "",
+        "count": "1",
         "type": "creature",
         "choice": false,
         "special": ""
@@ -173,28 +153,19 @@
         "units": "ft"
       }
     },
-    "sourceClass": ""
+    "method": "spell",
+    "prepared": 0
   },
   "effects": [],
   "name": "Animal Messenger",
   "flags": {
     "midi-qol": {
-      "removeAttackDamageButtons": "default",
-      "rollAttackPerTarget": "default",
-      "itemCondition": "",
-      "reactionCondition": "",
-      "otherCondition": "",
-      "effectCondition": ""
+      "removeAttackDamageButtons": "default"
     },
     "midiProperties": {
       "confirmTargets": "default",
       "magicdam": true,
-      "magiceffect": true,
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
-      "noConcentrationCheck": false,
-      "toggleEffect": false,
-      "ignoreTotalCover": false
+      "magiceffect": true
     },
     "dnd5e": {
       "riders": {
@@ -202,24 +173,62 @@
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "animalMessenger",
-        "version": "1.2.34",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
+        "version": "2.1.3"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "animalMessenger"
-          ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "targetCreatureTypes"
+          },
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "targetCreatureTypes": {
+            "creatureTypes": [
+              "beast"
+            ],
+            "maxSize": "tiny",
+            "maxCR": 0
+          },
+          "spellAnimation": {
+            "animation": {
+              "source": "chris-premades",
+              "identifier": "charmPerson"
+            }
+          }
+        }
+      },
+      "animationGenericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "chris-premades": {
+              "charmPerson": {
+                "color": "teal"
+              }
+            }
+          }
         }
       }
     }
   },
   "img": "icons/creatures/birds/corvid-flying-wings-purple.webp",
-  "folder": null,
+  "folder": "GPvmZmeZsEcVPYFH",
   "_id": "vDNCVGOleRGyyeZG",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!vDNCVGOleRGyyeZG"
 }

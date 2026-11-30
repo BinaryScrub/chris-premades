@@ -1,14 +1,13 @@
 {
   "name": "Moonbeam",
   "type": "spell",
-  "_id": "z92oDaB1tWGoASy3",
   "img": "icons/magic/light/beam-rays-blue-large.webp",
   "system": {
     "activities": {
       "n8LHtbwz9XiYPlfA": {
         "type": "utility",
         "_id": "n8LHtbwz9XiYPlfA",
-        "sort": 100000,
+        "sort": 100,
         "activation": {
           "type": "action",
           "value": null,
@@ -39,12 +38,15 @@
           "template": {
             "contiguous": false,
             "units": "ft",
-            "type": ""
+            "type": "cylinder",
+            "size": "5",
+            "height": "40",
+            "count": ""
           },
           "affects": {
             "choice": false,
             "count": "",
-            "type": "any",
+            "type": "",
             "special": ""
           },
           "override": true,
@@ -88,7 +90,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "moonbeamMove",
           "forceAttackDialog": false,
           "forceDamageDialog": false,
           "otherActivityAsParentType": true,
@@ -111,12 +113,40 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "identifier": "moonbeamMove",
+        "flags": {
+          "cat": {
+            "hidden": true,
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "inheritCastLevel"
+                },
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "moveRegion"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "moveRegion": {
+                  "sourceActivityId": "TUR8EQbqALJeQGMV",
+                  "maxRange": 60
+                }
+              }
+            }
+          }
+        }
       },
       "ny8jAwG7myN6zsgs": {
         "type": "save",
         "_id": "ny8jAwG7myN6zsgs",
-        "sort": 300000,
+        "sort": 200,
         "activation": {
           "type": "special",
           "value": null,
@@ -225,7 +255,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "moonbeamDamage",
           "forceAttackDialog": false,
           "forceDamageDialog": false,
           "otherActivityAsParentType": true,
@@ -250,7 +280,22 @@
         },
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "identifier": "moonbeamDamage",
+        "flags": {
+          "cat": {
+            "hidden": true,
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "moonbeam"
+                }
+              ]
+            }
+          }
+        }
       },
       "TUR8EQbqALJeQGMV": {
         "type": "save",
@@ -356,7 +401,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "moonbeam",
           "forceAttackDialog": false,
           "forceDamageDialog": false,
           "otherActivityAsParentType": true,
@@ -382,7 +427,48 @@
         },
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "identifier": "moonbeam",
+        "flags": {
+          "cat": {
+            "placed": {
+              "region": {
+                "macros": {
+                  "region": [
+                    {
+                      "source": "chris-premades",
+                      "rules": "all",
+                      "identifier": "moonbeam"
+                    }
+                  ]
+                },
+                "activities": [
+                  {
+                    "id": "ny8jAwG7myN6zsgs",
+                    "triggers": [
+                      "enter",
+                      "passedThrough",
+                      "turnEnd",
+                      "entered",
+                      "passedOver"
+                    ],
+                    "disposition": "all",
+                    "oncePerTurn": true
+                  }
+                ]
+              }
+            },
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "moonbeam"
+                }
+              ]
+            }
+          }
+        }
       }
     },
     "uses": {
@@ -419,10 +505,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "properties": [
       "vocal",
       "somatic",
@@ -451,12 +533,10 @@
       }
     },
     "ability": "",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
   "effects": [],
-  "folder": null,
   "flags": {
     "midi-qol": {
       "forceCEOff": true,
@@ -468,7 +548,6 @@
       "rollAttackPerTarget": "default",
       "itemCondition": "",
       "effectCondition": "",
-      "-=onUseMacroName": null,
       "removeAttackDamageButtons": "default",
       "reactionCondition": "",
       "otherCondition": ""
@@ -494,63 +573,25 @@
       "idv": false,
       "ida": false
     },
-    "core": {},
     "dnd5e": {
       "riders": {
-        "activity": [
-          "ny8jAwG7myN6zsgs",
-          "n8LHtbwz9XiYPlfA"
-        ],
+        "activity": [],
         "effect": []
-      },
-      "last": {
-        "ny8jAwG7myN6zsgs": {
-          "damageType": {
-            "0": "radiant"
-          }
-        },
-        "TUR8EQbqALJeQGMV": {
-          "damageType": {
-            "0": "radiant"
-          }
-        }
       }
     },
-    "chris-premades": {
-      "info": {
-        "name": "Moonbeam",
-        "version": "1.2.14",
-        "settings": [
-          "Template Listener"
-        ],
-        "mutation": {
-          "self": "Moonbeam"
-        },
-        "identifier": "moonbeam",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "moonbeam"
-          ]
-        }
-      },
-      "hiddenActivities": [
-        "moonbeamDamage",
-        "moonbeamMove"
-      ],
-      "activityIdentifiers": {
-        "moonbeam": "TUR8EQbqALJeQGMV",
-        "moonbeamMove": "n8LHtbwz9XiYPlfA",
-        "moonbeamDamage": "ny8jAwG7myN6zsgs"
-      },
-      "spellActivities": [
-        "moonbeamMove",
-        "moonbeamDamage"
-      ]
+        "version": "2.1.3"
+      }
     }
+  },
+  "folder": "GPvmZmeZsEcVPYFH",
+  "_id": "z92oDaB1tWGoASy3",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
   },
   "_key": "!items!z92oDaB1tWGoASy3"
 }

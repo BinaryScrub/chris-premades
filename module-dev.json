@@ -6,9 +6,9 @@
   "library": "false",
   "socket": true,
   "compatibility": {
-    "minimum": "13",
-    "verified": "13",
-    "maximum": "13"
+    "minimum": "14",
+    "verified": "14",
+    "maximum": "14"
   },
   "authors": [
     {
@@ -31,10 +31,20 @@
       "name": "SagaTympana",
       "url": "https://github.com/SagaTympana",
       "discord": "sagatympana"
+    },
+    {
+      "name": "Bacon",
+      "url": "https://github.com/bacon-nugget",
+      "discord": "bacon-nugget"
+    },
+    {
+      "name": "Tyler",
+      "url": "https://github.com/Sayshal",
+      "discord": "sayshal"
     }
   ],
   "esmodules": [
-    "scripts/module.js"
+    "scripts/module.mjs"
   ],
   "styles": [
     "styles/module.css"
@@ -45,30 +55,6 @@
       "name": "English",
       "path": "lang/en.json",
       "flags": {}
-    },
-    {
-      "lang": "pt-BR",
-      "name": "Português (Brasil)",
-      "path": "lang/pt-BR.json",
-      "flags": {}
-    },
-    {
-      "lang": "fr",
-      "name": "Français",
-      "path": "lang/fr.json",
-      "flags": {}
-    },
-    {
-      "lang": "it",
-      "name": "Italiano",
-      "path": "lang/it.json",
-      "flags": {}
-    },
-    {
-      "lang": "cs",
-      "name": "Čeština",
-      "path": "lang/cs.json",
-      "flags": {}
     }
   ],
   "relationships": {
@@ -77,9 +63,9 @@
         "id": "dnd5e",
         "type": "system",
         "compatibility": {
-          "minimum": "5.1.9",
-          "verified": "5.1.9",
-          "maximum": "5.9.9"
+          "minimum": "6.1.0",
+          "verified": "6.1.1",
+          "maximum": "6.999"
         }
       }
     ],
@@ -88,156 +74,72 @@
         "id": "midi-qol",
         "type": "module",
         "compatibility": {
-          "minimum": "13.0.19"
-        }
-      },
-      {
-        "id": "socketlib",
-        "type": "module",
-        "compatibility": {
-          "minimum": "1.1.2"
+          "minimum": "14.7.0"
         }
       },
       {
         "id": "dae",
         "type": "module",
         "compatibility": {
-          "minimum": "13.0.4"
+          "minimum": "14.6.10"
         }
       },
       {
-        "id": "times-up",
+        "id": "cat",
         "type": "module",
         "compatibility": {
-          "minimum": "13.1.0"
+          "minimum": "0.0.1"
         }
       }
     ]
   },
   "packs": [
     {
-      "name": "CPRSummons",
-      "label": "CPR Summons",
-      "path": "packs/cpr-summons",
+      "name": "CPRSummons2014",
+      "label": "CPR Summons (2014)",
+      "path": "packs/cpr-summons-2014",
       "type": "Actor",
       "module": "chris-premades"
     },
     {
-      "name": "CPRThirdPartyClassFeatures",
-      "label": "CPR 3rd Party Class Features",
-      "path": "packs/cpr-3rd-party-class-features",
+      "name": "CPRSummons2024",
+      "label": "CPR Summons (2024)",
+      "path": "packs/cpr-summons-2024",
+      "type": "Actor",
+      "module": "chris-premades"
+    },
+    {
+      "name": "CPRFeatures2014",
+      "label": "CPR Features (2014)",
+      "path": "packs/cpr-features-2014",
       "type": "Item",
       "module": "chris-premades"
     },
     {
-      "name": "CPRThirdPartyItems",
-      "label": "CPR 3rd Party Items",
-      "path": "packs/cpr-3rd-party-items",
+      "name": "CPRMonsterFeatures2014",
+      "label": "CPR Monster Features (2014)",
+      "path": "packs/cpr-monster-features-2014",
       "type": "Item",
       "module": "chris-premades"
     },
     {
-      "name": "CPRThirdPartyFeats",
-      "label": "CPR 3rd Party Feats",
-      "path": "packs/cpr-3rd-party-feats",
+      "name": "CPRFeatures2024",
+      "label": "CPR Features (2024)",
+      "path": "packs/cpr-features-2024",
       "type": "Item",
       "module": "chris-premades"
     },
     {
-      "name": "CPRActions",
-      "label": "CPR Actions",
-      "path": "packs/cpr-actions",
+      "name": "CPRMonsterFeatures2024",
+      "label": "CPR Monster Features (2024)",
+      "path": "packs/cpr-monster-features-2024",
       "type": "Item",
       "module": "chris-premades"
     },
     {
-      "name": "CPRClassFeatureItems",
-      "label": "CPR Class Feature Items",
-      "path": "packs/cpr-class-feature-items",
-      "type": "Item",
-      "module": "chris-premades"
-    },
-    {
-      "name": "CPRClassFeatures",
-      "label": "CPR Class Features",
-      "path": "packs/cpr-class-features",
-      "type": "Item",
-      "module": "chris-premades"
-    },
-    {
-      "name": "CPRFeats",
-      "label": "CPR Feats",
-      "path": "packs/cpr-feats",
-      "type": "Item",
-      "module": "chris-premades"
-    },
-    {
-      "name": "CPRFeatFeatures",
-      "label": "CPR Feat Features",
-      "path": "packs/cpr-feat-features",
-      "type": "Item",
-      "module": "chris-premades"
-    },
-    {
-      "name": "CPRItemFeatures",
-      "label": "CPR Item Features",
-      "path": "packs/cpr-item-features",
-      "type": "Item",
-      "module": "chris-premades"
-    },
-    {
-      "name": "CPRItems",
-      "label": "CPR Items",
-      "path": "packs/cpr-items",
-      "type": "Item",
-      "module": "chris-premades"
-    },
-    {
-      "name": "CPRMiscellaneousItems",
-      "label": "CPR Miscellaneous Items",
-      "path": "packs/cpr-miscellaneous-items",
-      "type": "Item",
-      "module": "chris-premades"
-    },
-    {
-      "name": "CPRMonsterFeatures",
-      "label": "CPR Monster Features",
-      "path": "packs/cpr-monster-features",
-      "type": "Item",
-      "module": "chris-premades"
-    },
-    {
-      "name": "CPRRaceFeatures",
-      "label": "CPR Race Features",
-      "path": "packs/cpr-race-features",
-      "type": "Item",
-      "module": "chris-premades"
-    },
-    {
-      "name": "CPRSpellFeatures",
-      "label": "CPR Spell Features",
-      "path": "packs/cpr-spell-features",
-      "type": "Item",
-      "module": "chris-premades"
-    },
-    {
-      "name": "CPRSpells",
-      "label": "CPR Spells",
-      "path": "packs/cpr-spells",
-      "type": "Item",
-      "module": "chris-premades"
-    },
-    {
-      "name": "CPRSummonFeatures",
-      "label": "CPR Summon Features",
-      "path": "packs/cpr-summon-features",
-      "type": "Item",
-      "module": "chris-premades"
-    },
-    {
-      "name": "CPRMiscellaneous",
-      "label": "CPR Miscellaneous",
-      "path": "packs/cpr-miscellaneous",
+      "name": "CPRSpells2014",
+      "label": "CPR Spells (2014)",
+      "path": "packs/cpr-spells-2014",
       "type": "Item",
       "module": "chris-premades"
     },
@@ -249,44 +151,30 @@
       "module": "chris-premades"
     },
     {
-      "name": "CPRClassFeatures2024",
-      "label": "CPR Class Features (2024)",
-      "path": "packs/cpr-class-features-2024",
+      "name": "CPREquipment2014",
+      "label": "CPR Equipment (2014)",
+      "path": "packs/cpr-equipment-2014",
       "type": "Item",
       "module": "chris-premades"
     },
     {
-      "name": "CPRItems2024",
-      "label": "CPR Items (2024)",
-      "path": "packs/cpr-items-2024",
+      "name": "CPREquipment2024",
+      "label": "CPR Equipment (2024)",
+      "path": "packs/cpr-equipment-2024",
       "type": "Item",
       "module": "chris-premades"
     },
     {
-      "name": "CPRSummons2024",
-      "label": "CPR Summons (2024)",
-      "path": "packs/cpr-summons-2024",
-      "type": "Actor",
-      "module": "chris-premades"
-    },
-    {
-      "name": "CPRSummonFeatures2024",
-      "label": "CPR Summon Features (2024)",
-      "path": "packs/cpr-summon-features-2024",
+      "name": "CPRMisc2014",
+      "label": "CPR Miscellaneous (2014)",
+      "path": "packs/cpr-misc-2014",
       "type": "Item",
       "module": "chris-premades"
     },
     {
-      "name": "CPRFeats2024",
-      "label": "CPR Feats (2024)",
-      "path": "packs/cpr-feats-2024",
-      "type": "Item",
-      "module": "chris-premades"
-    },
-    {
-      "name": "CPRFeatFeatures2024",
-      "label": "CPR Feat Features (2024)",
-      "path": "packs/cpr-feat-features-2024",
+      "name": "CPRMisc2024",
+      "label": "CPR Miscellaneous (2024)",
+      "path": "packs/cpr-misc-2024",
       "type": "Item",
       "module": "chris-premades"
     },
@@ -298,9 +186,9 @@
       "module": "chris-premades"
     },
     {
-      "name": "CPRActions2024",
-      "label": "CPR Actions (2024)",
-      "path": "packs/cpr-actions-2024",
+      "name": "CPRAutomationItems",
+      "label": "CPR Automation Items",
+      "path": "packs/cpr-automation-items",
       "type": "Item",
       "module": "chris-premades"
     }
@@ -316,22 +204,12 @@
           "sorting": "a",
           "color": "#348f2d",
           "packs": [
-            "CPRActions",
-            "CPRSpells",
-            "CPRSpellFeatures",
-            "CPRSummons",
-            "CPRSummonFeatures",
-            "CPRItems",
-            "CPRItemFeatures",
-            "CPRClassFeatures",
-            "CPRClassFeatureItems",
-            "CPRFeats",
-            "CPRFeatFeatures",
-            "CPRRaceFeatures",
-            "CPRThirdPartyClassFeatures",
-            "CPRThirdPartyItems",
-            "CPRThirdPartyFeats",
-            "CPRMonsterFeatures"
+            "CPRSummons2014",
+            "CPRFeatures2014",
+            "CPRMonsterFeatures2014",
+            "CPRSpells2014",
+            "CPREquipment2014",
+            "CPRMisc2014"
           ]
         },
         {
@@ -339,21 +217,18 @@
           "sorting": "a",
           "color": "#348f2d",
           "packs": [
-            "CPRSpells2024",
-            "CPRClassFeatures2024",
-            "CPRItems2024",
             "CPRSummons2024",
-            "CPRSummonFeatures2024",
-            "CPRFeats2024",
-            "CPRFeatFeatures2024",
-            "CPRActions2024"
+            "CPRFeatures2024",
+            "CPRMonsterFeatures2024",
+            "CPRSpells2024",
+            "CPREquipment2024",
+            "CPRMisc2024"
           ]
         }
       ],
       "packs": [
-        "CPRMiscellaneousItems",
-        "CPRMiscellaneous",
-        "CPREmbeddedMacroSampleItems"
+        "CPREmbeddedMacroSampleItems",
+        "CPRAutomationItems"
       ]
     }
   ],

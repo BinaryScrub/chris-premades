@@ -128,10 +128,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "properties": [
       "vocal",
       "somatic"
@@ -143,7 +139,7 @@
     "school": "enc",
     "target": {
       "affects": {
-        "count": "1",
+        "count": "@item.level",
         "type": "creature",
         "choice": false,
         "special": ""
@@ -158,59 +154,60 @@
         "units": "ft"
       }
     },
-    "sourceClass": ""
+    "method": "spell",
+    "prepared": 0
   },
   "effects": [
     {
       "name": "Charm Person",
-      "changes": [],
       "transfer": false,
       "img": "icons/magic/life/heart-shadow-red.webp",
       "_id": "5iDlBsDMm8nzlD0x",
       "type": "base",
-      "system": {},
+      "system": {
+        "changes": [],
+        "magical": true
+      },
       "disabled": false,
       "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": 1,
+        "units": "hours",
+        "expiry": null,
+        "expired": false
       },
       "description": "",
       "origin": null,
       "tint": "#ffffff",
-      "statuses": [],
+      "statuses": [
+        "charmed"
+      ],
       "flags": {
-        "chris-premades": {
-          "noAnimation": false,
-          "conditions": [
-            "charmed"
-          ],
-          "specialDuration": [
-            "damagedByEnemy"
-          ]
-        },
-        "dae": {
-          "enableCondition": "",
-          "disableCondition": "",
-          "disableIncapacitated": false,
-          "selfTarget": false,
-          "selfTargetAlways": false,
-          "dontApply": false,
-          "stackable": "multi",
-          "showIcon": false,
-          "durationExpression": "",
-          "macroRepeat": "none",
-          "specialDuration": []
+        "midi-qol": {
+          "forceCEOff": true
         },
         "core": {
           "overlay": false
+        },
+        "cat": {
+          "identifier": "charmPerson",
+          "specialDuration": [
+            "damagedBySourceOrAlly"
+          ],
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "charmPerson",
+              "config": {}
+            }
+          }
         }
       },
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!zHaAWVlE6hB7camF.5iDlBsDMm8nzlD0x"
     }
   ],
@@ -229,31 +226,45 @@
       "riders": {
         "activity": [],
         "effect": []
-      },
-      "dependents": [
-        {
-          "uuid": "Scene.iGwlIbnzeJk0iHC2.Token.bUQ7ipuEQf8Wt6bb.Actor.szyevsXsdQSq5snz.ActiveEffect.TnYWzNQiTy4wCHGR"
-        }
-      ]
+      }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "charmPerson",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern",
-        "version": "1.1.19"
+        "version": "2.1.9"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "charmPerson"
-          ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "targetCreatureTypes"
+          },
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "charm-person"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "targetCreatureTypes": {
+            "creatureTypes": [
+              "humanoid"
+            ]
+          }
         }
       }
     }
   },
   "img": "icons/magic/life/heart-shadow-red.webp",
-  "folder": null,
+  "folder": "CVVxOC68UMmmK5zv",
   "_id": "zHaAWVlE6hB7camF",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!zHaAWVlE6hB7camF"
 }

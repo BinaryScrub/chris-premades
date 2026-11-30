@@ -85,9 +85,43 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": false,
-          "identifier": ""
+          "identifier": "power-word-heal"
         },
-        "name": ""
+        "name": "",
+        "identifier": "power-word-heal",
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "identifier": "choiceRemoveCondition",
+                  "rules": "all"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "choiceRemoveCondition": {
+                  "conditions": [
+                    "charmed",
+                    "frightened",
+                    "paralyzed",
+                    "poisoned",
+                    "stunned"
+                  ],
+                  "affects": "target",
+                  "count": "99",
+                  "autoSingle": true,
+                  "requireCondition": false,
+                  "reactionConditions": [
+                    "prone"
+                  ]
+                }
+              }
+            }
+          }
+        }
       }
     },
     "uses": {
@@ -104,7 +138,7 @@
       "book": "",
       "page": "",
       "license": "",
-      "custom": "PHB 2024",
+      "custom": "",
       "rules": "2024",
       "revision": 1
     },
@@ -152,8 +186,7 @@
         "height": "",
         "units": "ft"
       }
-    },
-    "sourceClass": ""
+    }
   },
   "effects": [],
   "name": "Power Word Heal",
@@ -170,33 +203,53 @@
       "riders": {
         "activity": [],
         "effect": []
-      },
-      "last": {
-        "2Tn5mrRIRO7KVgPa": {
-          "damageType": {
-            "0": "healing"
-          }
-        }
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "powerWordHeal",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern",
-        "version": "1.1.34"
+        "version": "2.1.4"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "powerWordHeal"
-          ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "animation": {
+              "source": "chris-premades",
+              "identifier": "castBurst"
+            }
+          }
+        }
+      },
+      "animationGenericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "chris-premades": {
+              "castBurst": {
+                "style": "impact",
+                "color": "yellow"
+              }
+            }
+          }
         }
       }
     }
   },
   "img": "icons/magic/water/heart-ice-freeze.webp",
-  "folder": null,
+  "folder": "hJyhwtEJsMHmf3hy",
   "_id": "iJdwzVKzGMbOuXmD",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!iJdwzVKzGMbOuXmD"
 }

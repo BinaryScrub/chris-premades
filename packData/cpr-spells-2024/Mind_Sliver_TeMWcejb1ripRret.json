@@ -5,40 +5,27 @@
   "effects": [
     {
       "_id": "19euxgc9vmso0mdr",
-      "changes": [
-        {
-          "key": "system.bonuses.abilities.save",
-          "mode": 2,
-          "value": "-1d4",
-          "priority": 20
-        }
-      ],
       "disabled": false,
       "duration": {
-        "startTime": null,
-        "rounds": null,
-        "seconds": null,
-        "combat": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": null,
+        "units": "seconds",
+        "expiry": "sourceEnd",
+        "expired": false
       },
       "transfer": false,
       "flags": {
         "dae": {
-          "selfTarget": false,
           "stackable": "noneName",
-          "durationExpression": "",
-          "macroRepeat": "none",
+          "expiryMode": "delete",
           "specialDuration": [
-            "turnEndSource",
             "isSave"
-          ],
-          "transfer": false,
-          "selfTargetAlways": false
+          ]
         },
         "core": {
           "statusId": ""
+        },
+        "cat": {
+          "identifier": "mindSliver"
         }
       },
       "tint": "#ffffff",
@@ -48,8 +35,24 @@
       "statuses": [],
       "img": "icons/magic/light/beam-rays-magenta.webp",
       "type": "base",
-      "system": {},
+      "system": {
+        "changes": [
+          {
+            "key": "system.rolls.ability.save.bonus",
+            "type": "add",
+            "value": "-1d4",
+            "phase": "initial",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!TeMWcejb1ripRret.19euxgc9vmso0mdr"
     }
   ],
@@ -90,19 +93,46 @@
       "idv": false,
       "ida": false
     },
-    "core": {},
     "dnd5e": {
       "riders": {
         "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "version": "1.2.22",
-        "identifier": "mindSliver",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
+        "version": "2.1.9"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
+      },
+      "animationGenericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "chris-premades": {
+              "castBurst": {
+                "style": "impact"
+              }
+            }
+          }
+        }
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "animation": {
+              "source": "chris-premades",
+              "identifier": "castBurst"
+            }
+          }
+        }
       }
     }
   },
@@ -158,10 +188,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": true
     },
     "properties": [
       "vocal"
@@ -306,11 +332,15 @@
       }
     },
     "identifier": "mind-sliver",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 1
   },
-  "folder": null,
+  "folder": "REb9WDPmbn6kA7fP",
   "_id": "TeMWcejb1ripRret",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!TeMWcejb1ripRret"
 }

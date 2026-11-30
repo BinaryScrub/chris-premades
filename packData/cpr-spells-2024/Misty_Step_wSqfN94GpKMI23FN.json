@@ -1,16 +1,19 @@
 {
+  "name": "Misty Step",
   "type": "spell",
+  "img": "icons/magic/control/debuff-energy-snare-brown.webp",
   "system": {
     "description": {
       "value": "",
       "chat": ""
     },
     "source": {
-      "custom": "PHB 2024",
-      "revision": 1,
+      "book": "PHB",
+      "page": "",
+      "license": "",
+      "custom": "",
       "rules": "2024",
-      "book": "",
-      "page": ""
+      "revision": 1
     },
     "activation": {
       "type": "bonus",
@@ -52,10 +55,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "properties": [
       "vocal"
     ],
@@ -64,7 +63,7 @@
         "_id": "dnd5eactivity000",
         "type": "utility",
         "activation": {
-          "type": "action",
+          "type": "bonus",
           "value": null,
           "override": false
         },
@@ -133,12 +132,12 @@
           "triggeredActivityTargets": "targets",
           "triggeredActivityRollAs": "self",
           "forceDialog": false,
-          "confirmTargets": "default",
+          "confirmTargets": "never",
           "autoTargetType": "any",
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "misty-step",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -159,25 +158,48 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "flags": {
+          "cat": {
+            "genericConfig": {
+              "chris-premades": {
+                "teleport": {
+                  "range": "30",
+                  "animation": {
+                    "source": "chris-premades",
+                    "identifier": "mistyStep"
+                  }
+                }
+              }
+            },
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "teleport"
+                }
+              ]
+            }
+          }
+        }
       }
     },
     "identifier": "misty-step",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
-  "name": "Misty Step",
+  "effects": [],
   "flags": {
     "midi-qol": {
-      "forceCEOff": true,
+      "onUseMacroName": "",
       "effectActivation": false,
-      "rollAttackPerTarget": "default",
-      "itemCondition": "",
-      "effectCondition": "",
       "AoETargetType": "any",
       "AoETargetTypeIncludeSelf": true,
       "autoTarget": "default",
+      "rollAttackPerTarget": "default",
+      "itemCondition": "",
+      "effectCondition": "",
       "removeAttackDamageButtons": "default",
       "reactionCondition": "",
       "otherCondition": ""
@@ -186,16 +208,16 @@
       "nodam": false,
       "fulldam": false,
       "halfdam": false,
-      "autoFailFriendly": false,
-      "autoSaveFriendly": false,
       "rollOther": false,
       "critOther": false,
-      "offHandWeapon": false,
       "magicdam": false,
       "magiceffect": false,
       "concentration": false,
       "toggleEffect": false,
       "ignoreTotalCover": false,
+      "autoFailFriendly": false,
+      "offHandWeapon": false,
+      "autoSaveFriendly": false,
       "confirmTargets": "default",
       "noConcentrationCheck": false,
       "idr": false,
@@ -203,36 +225,26 @@
       "idv": false,
       "ida": false
     },
-    "core": {},
     "dnd5e": {
       "riders": {
         "activity": [],
         "effect": []
-      }
+      },
+      "dependents": []
     },
-    "chris-premades": {
-      "info": {
-        "version": "1.2.22",
-        "identifier": "mistyStep",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "hasAnimation": true,
-        "rules": "modern"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "mistyStep"
-          ]
-        }
-      },
-      "config": {
-        "playAnimation": true
+        "version": "2.0.0"
       }
     }
   },
-  "effects": [],
-  "img": "icons/magic/control/debuff-energy-snare-brown.webp",
-  "folder": null,
+  "folder": "GPvmZmeZsEcVPYFH",
   "_id": "wSqfN94GpKMI23FN",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!wSqfN94GpKMI23FN"
 }

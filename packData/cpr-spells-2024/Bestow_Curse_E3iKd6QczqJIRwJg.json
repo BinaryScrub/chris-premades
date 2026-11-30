@@ -53,10 +53,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "properties": [
       "vocal",
       "somatic",
@@ -152,7 +148,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "bestow-curse-ability",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -175,7 +171,8 @@
         },
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "identifier": "bestow-curse-ability"
       },
       "uZc2L3BrbHNUPrp3": {
         "type": "save",
@@ -266,7 +263,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "bestow-curse-damage",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -289,7 +286,8 @@
         },
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "identifier": "bestow-curse-damage"
       },
       "KyUPkDug19CbJOd2": {
         "type": "save",
@@ -380,7 +378,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "bestow-curse-attack",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -403,7 +401,8 @@
         },
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "identifier": "bestow-curse-attack"
       },
       "sfVeItk4TaQKsCpo": {
         "type": "save",
@@ -494,7 +493,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "bestow-curse-turn",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -519,7 +518,8 @@
         "appliedEffects": [],
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "identifier": "bestow-curse-turn"
       },
       "VyYgL3Xwp5oe1ylN": {
         "type": "save",
@@ -610,7 +610,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "bestow-curse-other",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -633,11 +633,11 @@
         },
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "identifier": "bestow-curse-other"
       }
     },
     "identifier": "bestow-curse",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
@@ -677,44 +677,315 @@
       "idv": false,
       "ida": false
     },
-    "core": {},
     "dnd5e": {
       "riders": {
         "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "name": "Bestow Curse",
-        "version": "1.2.21",
-        "identifier": "bestowCurse",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
+        "version": "2.1.9"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "bestowCurse"
-          ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "bestow-curse"
+          },
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          },
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "endIfUnaffected"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "animation": {
+              "source": "chris-premades",
+              "identifier": "castTouch"
+            }
+          },
+          "endIfUnaffected": {
+            "condition": "failedSave"
+          }
         }
       },
-      "config": {
-        "damageType": "necrotic",
-        "formula": "1d8"
-      },
-      "activityIdentifiers": {
-        "bestowCurseOther": "VyYgL3Xwp5oe1ylN",
-        "bestowCurseTurn": "sfVeItk4TaQKsCpo",
-        "bestowCurseAttack": "KyUPkDug19CbJOd2",
-        "bestowCurseDamage": "uZc2L3BrbHNUPrp3",
-        "bestowCurseAbility": "dnd5eactivity000"
+      "animationGenericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "chris-premades": {
+              "castTouch": {
+                "style": "strike",
+                "color": "dark_purple"
+              }
+            }
+          }
+        }
       }
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "bestowCurseAbilE",
+      "name": "Bestow Curse: Disadvantage on Ability Checks & Saves",
+      "img": "icons/magic/symbols/triangle-glow-purple.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "flags": {
+        "dae": {
+          "stackable": "noneName"
+        },
+        "cat": {
+          "identifier": "bestowCurseAbility"
+        }
+      },
+      "statuses": [],
+      "description": "",
+      "origin": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!E3iKd6QczqJIRwJg.bestowCurseAbilE"
+    },
+    {
+      "_id": "bestowCurseDmgE1",
+      "name": "Bestow Curse: Extra Damage",
+      "img": "icons/magic/symbols/triangle-glow-purple.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "flags": {
+        "dae": {
+          "stackable": "noneName"
+        },
+        "cat": {
+          "identifier": "bestowCurseDamage"
+        }
+      },
+      "statuses": [],
+      "description": "",
+      "origin": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!E3iKd6QczqJIRwJg.bestowCurseDmgE1"
+    },
+    {
+      "_id": "bestowCurseAttkE",
+      "name": "Bestow Curse: Disadvantage on Attacks",
+      "img": "icons/magic/symbols/triangle-glow-purple.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "flags": {
+        "dae": {
+          "stackable": "noneName"
+        },
+        "cat": {
+          "identifier": "bestowCurseAttack",
+          "macros": {
+            "roll": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "bestow-curse-attack"
+              }
+            ]
+          }
+        }
+      },
+      "statuses": [],
+      "description": "",
+      "origin": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!E3iKd6QczqJIRwJg.bestowCurseAttkE"
+    },
+    {
+      "_id": "bestowCurseTurnE",
+      "name": "Bestow Curse: Dodge on Turn",
+      "img": "icons/magic/symbols/triangle-glow-purple.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.OverTime",
+            "type": "custom",
+            "value": "turn=start,rollType=save,saveAbility=wis,saveDC=$activity.dc,saveMagic=true,saveCount=0+,rollMode=public,label=Bestow Curse: Dodge on Turn",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
+      "flags": {
+        "dae": {
+          "stackable": "noneName"
+        },
+        "cat": {
+          "identifier": "bestowCurseTurn"
+        }
+      },
+      "statuses": [],
+      "description": "",
+      "origin": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!E3iKd6QczqJIRwJg.bestowCurseTurnE"
+    },
+    {
+      "_id": "bestowCurseOthrE",
+      "name": "Bestow Curse: Other",
+      "img": "icons/magic/symbols/triangle-glow-purple.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "flags": {
+        "dae": {
+          "stackable": "noneName"
+        },
+        "cat": {
+          "identifier": "bestowCurseOther"
+        }
+      },
+      "statuses": [],
+      "description": "",
+      "origin": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!E3iKd6QczqJIRwJg.bestowCurseOthrE"
+    },
+    {
+      "_id": "bestowCurseSrcE1",
+      "name": "Bestow Curse: Extra Damage",
+      "img": "icons/magic/symbols/triangle-glow-purple.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds"
+      },
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "flags": {
+        "dae": {
+          "stackable": "noneName"
+        },
+        "cat": {
+          "identifier": "bestowCurseSource",
+          "macros": {
+            "roll": [
+              {
+                "source": "chris-premades",
+                "rules": "all",
+                "identifier": "damageBonusToOneRoll"
+              }
+            ]
+          },
+          "genericConfig": {
+            "chris-premades": {
+              "damageBonusToOneRoll": {
+                "bonus": "1d8",
+                "bonusDamageType": [
+                  "necrotic"
+                ],
+                "targetEffects": [
+                  "bestowCurseDamage"
+                ],
+                "everyRoll": true
+              }
+            }
+          }
+        }
+      },
+      "statuses": [],
+      "description": "",
+      "origin": null,
+      "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!E3iKd6QczqJIRwJg.bestowCurseSrcE1"
+    }
+  ],
   "img": "icons/magic/symbols/triangle-glow-purple.webp",
-  "folder": null,
+  "folder": "dIULQZnOw9ECXyoi",
   "_id": "E3iKd6QczqJIRwJg",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!E3iKd6QczqJIRwJg"
 }

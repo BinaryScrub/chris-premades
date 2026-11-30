@@ -1,0 +1,72 @@
+{
+  "name": "Great Weapon Fighting",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "fighting-style-great-weapon-fighting",
+    "source": {
+      "book": "PHB",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 1,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": "fightingStyle"
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.11",
+        "aliases": [
+          "great-weapon-fighting"
+        ]
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "fighting-style-great-weapon-fighting"
+          }
+        ]
+      },
+      "config": {
+        "modifier": "r1<3"
+      }
+    }
+  },
+  "img": "icons/weapons/axes/axe-battle-skull-black.webp",
+  "folder": "CIKnrWi8pzShUTW9",
+  "_id": "GdBcBcGPes10nJ6v",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!GdBcBcGPes10nJ6v"
+}

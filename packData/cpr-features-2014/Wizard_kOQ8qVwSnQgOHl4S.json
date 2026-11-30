@@ -1,0 +1,16 @@
+{
+  "type": "Item",
+  "folder": "vbEPQf2ITgXEhWsP",
+  "name": "Wizard",
+  "color": null,
+  "sorting": "a",
+  "_id": "kOQ8qVwSnQgOHl4S",
+  "description": "",
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.1"
+  },
+  "_key": "!folders!kOQ8qVwSnQgOHl4S"
+}

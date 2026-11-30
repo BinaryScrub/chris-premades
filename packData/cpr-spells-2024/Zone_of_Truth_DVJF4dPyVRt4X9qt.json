@@ -1,17 +1,18 @@
 {
+  "name": "Zone of Truth",
   "type": "spell",
+  "img": "icons/magic/symbols/ring-circle-smoke-blue.webp",
   "system": {
     "description": {
       "value": "",
       "chat": ""
     },
     "source": {
-      "book": "",
-      "page": "",
-      "license": "",
       "custom": "PHB 2024",
       "revision": 1,
-      "rules": "2024"
+      "rules": "2024",
+      "book": "",
+      "page": ""
     },
     "activation": {
       "type": "action",
@@ -58,10 +59,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
     },
     "activities": {
       "dnd5eactivity000": {
@@ -142,7 +139,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "zoneOfTruth",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -163,12 +160,35 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "identifier": "zoneOfTruth",
+        "name": "",
+        "flags": {
+          "cat": {
+            "placed": {
+              "region": {
+                "activities": [
+                  {
+                    "id": "sM0DggbRHvCyeZG8",
+                    "triggers": [
+                      "enter",
+                      "stay",
+                      "turnStart"
+                    ],
+                    "disposition": "all",
+                    "oncePerTurn": true,
+                    "dependentEffects": true
+                  }
+                ]
+              }
+            }
+          }
+        }
       },
       "sM0DggbRHvCyeZG8": {
         "type": "save",
         "_id": "sM0DggbRHvCyeZG8",
-        "sort": 0,
+        "sort": 100,
         "activation": {
           "type": "special",
           "value": null,
@@ -190,7 +210,12 @@
           "concentration": false,
           "override": true
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "zoneOfTruthEff01",
+            "onSave": false
+          }
+        ],
         "range": {
           "override": true,
           "units": "any",
@@ -221,7 +246,7 @@
           "critical": {
             "allow": false
           },
-          "onSave": "half"
+          "onSave": "none"
         },
         "save": {
           "ability": [
@@ -259,7 +284,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "zoneOfTruthSave",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -284,15 +309,55 @@
         "appliedEffects": [],
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "identifier": "zoneOfTruthSave",
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        }
       }
     },
     "identifier": "zone-of-truth",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
-  "name": "Zone of Truth",
+  "effects": [
+    {
+      "_id": "zoneOfTruthEff01",
+      "name": "Zone of Truth",
+      "img": "icons/magic/symbols/ring-circle-smoke-blue.webp",
+      "type": "base",
+      "origin": null,
+      "transfer": false,
+      "disabled": false,
+      "duration": {
+        "value": 10,
+        "units": "minutes",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "sort": 0,
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "flags": {
+        "cat": {
+          "identifier": "zoneOfTruth"
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!DVJF4dPyVRt4X9qt.zoneOfTruthEff01"
+    }
+  ],
   "flags": {
     "midi-qol": {
       "removeAttackDamageButtons": "default",
@@ -323,41 +388,42 @@
     },
     "dnd5e": {
       "riders": {
-        "activity": [
-          "sM0DggbRHvCyeZG8"
-        ],
+        "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "version": "1.2.28",
-        "identifier": "zoneOfTruth",
-        "rules": "modern"
+        "version": "2.1.9"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "zoneOfTruth"
-          ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "areaAnimation": {
+              "source": "chris-premades",
+              "identifier": "zoneOfTruth"
+            }
+          }
         }
-      },
-      "activityIdentifiers": {
-        "zoneOfTruthSave": "sM0DggbRHvCyeZG8",
-        "zoneOfTruth": "dnd5eactivity000"
-      },
-      "hiddenActivities": [
-        "zoneOfTruthSave"
-      ],
-      "spellActivities": [
-        "zoneOfTruthSave"
-      ]
+      }
     }
   },
-  "effects": [],
-  "img": "icons/magic/symbols/ring-circle-smoke-blue.webp",
-  "folder": null,
+  "folder": "GPvmZmeZsEcVPYFH",
   "_id": "DVJF4dPyVRt4X9qt",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!DVJF4dPyVRt4X9qt"
 }

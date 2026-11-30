@@ -132,10 +132,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "properties": [
       "vocal",
       "somatic",
@@ -148,7 +144,7 @@
     "school": "enc",
     "target": {
       "affects": {
-        "count": "",
+        "count": "@item.level",
         "type": "creature",
         "choice": false,
         "special": ""
@@ -163,59 +159,60 @@
         "units": "ft"
       }
     },
-    "sourceClass": ""
+    "method": "spell",
+    "prepared": 0
   },
   "effects": [
     {
       "name": "Animal Friendship",
-      "changes": [],
       "transfer": false,
       "img": "icons/environment/creatures/frog-spotted-green.webp",
       "_id": "yKnHas7sLimJm3UR",
       "type": "base",
-      "system": {},
+      "system": {
+        "changes": [],
+        "magical": true
+      },
       "disabled": false,
       "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": 24,
+        "units": "hours",
+        "expiry": null,
+        "expired": false
       },
       "description": "",
       "origin": null,
       "tint": "#ffffff",
-      "statuses": [],
+      "statuses": [
+        "charmed"
+      ],
       "flags": {
-        "dae": {
-          "enableCondition": "",
-          "disableCondition": "",
-          "disableIncapacitated": false,
-          "selfTarget": false,
-          "selfTargetAlways": false,
-          "dontApply": false,
-          "stackable": "multi",
-          "showIcon": false,
-          "durationExpression": "",
-          "macroRepeat": "none",
-          "specialDuration": []
+        "midi-qol": {
+          "forceCEOff": true
         },
         "core": {
           "overlay": false
         },
-        "chris-premades": {
-          "noAnimation": false,
-          "conditions": [
-            "charmed"
-          ],
+        "cat": {
+          "identifier": "animalFriendship",
           "specialDuration": [
-            "damagedByAlly"
-          ]
+            "damagedBySourceOrAlly"
+          ],
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "charmPerson",
+              "config": {}
+            }
+          }
         }
       },
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!eb4Dv0U5D8FWf4WB.yKnHas7sLimJm3UR"
     }
   ],
@@ -236,24 +233,39 @@
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "animalFriendship",
-        "version": "1.1.12",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
+        "version": "2.1.9"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "animalFriendship"
-          ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "targetCreatureTypes"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "targetCreatureTypes": {
+            "creatureTypes": [
+              "beast"
+            ],
+            "aliveOnly": true
+          }
         }
       }
     }
   },
   "img": "icons/environment/creatures/frog-spotted-green.webp",
-  "folder": null,
+  "folder": "CVVxOC68UMmmK5zv",
   "_id": "eb4Dv0U5D8FWf4WB",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!eb4Dv0U5D8FWf4WB"
 }

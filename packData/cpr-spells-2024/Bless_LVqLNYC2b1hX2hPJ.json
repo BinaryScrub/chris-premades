@@ -19,7 +19,9 @@
             "max": ""
           }
         },
-        "description": {},
+        "description": {
+          "chatFlavor": ""
+        },
         "duration": {
           "units": "inst",
           "concentration": false,
@@ -46,11 +48,14 @@
         },
         "uses": {
           "spent": 0,
-          "recovery": []
+          "recovery": [],
+          "max": ""
         },
         "roll": {
           "prompt": false,
-          "visible": false
+          "visible": false,
+          "name": "",
+          "formula": ""
         },
         "useConditionText": "",
         "effectConditionText": "",
@@ -74,7 +79,9 @@
           "confirmTargets": "default",
           "automationOnly": false,
           "identifier": ""
-        }
+        },
+        "name": "",
+        "img": ""
       }
     },
     "uses": {
@@ -111,10 +118,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "properties": [
       "vocal",
       "somatic",
@@ -128,7 +131,7 @@
     "school": "enc",
     "target": {
       "affects": {
-        "count": "3",
+        "count": "2 + @item.level",
         "type": "creature",
         "choice": false,
         "special": ""
@@ -143,76 +146,84 @@
         "units": "ft"
       }
     },
-    "sourceClass": ""
+    "method": "spell",
+    "prepared": 0
   },
   "effects": [
     {
       "img": "icons/magic/holy/prayer-hands-glowing-yellow-green.webp",
       "name": "Bless",
       "statuses": [],
-      "changes": [
-        {
-          "key": "system.bonuses.mwak.attack",
-          "value": "+1d4",
-          "mode": 2,
-          "priority": 0
-        },
-        {
-          "key": "system.bonuses.rwak.attack",
-          "value": "+1d4",
-          "mode": 2,
-          "priority": 0
-        },
-        {
-          "key": "system.bonuses.msak.attack",
-          "value": "+1d4",
-          "mode": 2,
-          "priority": 0
-        },
-        {
-          "key": "system.bonuses.rsak.attack",
-          "value": "+1d4",
-          "mode": 2,
-          "priority": 0
-        },
-        {
-          "key": "system.bonuses.abilities.save",
-          "value": "+1d4",
-          "mode": 2,
-          "priority": 20
-        }
-      ],
       "duration": {
-        "seconds": 60,
-        "startTime": null,
-        "rounds": 10,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null,
-        "combat": null
+        "value": 60,
+        "units": "seconds",
+        "expiry": "turnStart",
+        "expired": false
       },
       "tint": "#ffffff",
       "transfer": false,
       "disabled": false,
       "flags": {
         "dae": {
-          "transfer": false,
-          "stackable": "noneName"
-        },
-        "ddbimporter": {
-          "disabled": false
+          "stackable": "noneName",
+          "expiryMode": "delete"
         },
         "midi-qol": {
           "forceCEOff": true
         },
-        "core": {}
+        "core": {
+          "overlay": false
+        },
+        "dnd5e": {
+          "riders": {
+            "statuses": []
+          }
+        },
+        "cat": {
+          "identifier": "bless",
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "bless",
+              "config": {}
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "bless",
+              "config": {}
+            }
+          }
+        }
       },
       "description": "",
       "_id": "EPD3RAoj7cLUZyGR",
       "type": "base",
-      "system": {},
+      "system": {
+        "changes": [
+          {
+            "key": "system.rolls.attack.bonus",
+            "type": "add",
+            "value": "1d4",
+            "phase": "initial",
+            "priority": 20
+          },
+          {
+            "key": "system.rolls.ability.save.bonus",
+            "type": "add",
+            "value": "1d4",
+            "phase": "initial",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
       "origin": null,
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!LVqLNYC2b1hX2hPJ.EPD3RAoj7cLUZyGR"
     }
   ],
@@ -232,24 +243,39 @@
         "activity": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "bless",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern",
-        "version": "1.1.17"
+        "version": "2.1.5"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "bless"
-          ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "areaAnimation": {
+              "source": "chris-premades",
+              "identifier": "bless"
+            }
+          }
         }
       }
     }
   },
   "img": "icons/magic/holy/prayer-hands-glowing-yellow-green.webp",
-  "folder": null,
+  "folder": "CVVxOC68UMmmK5zv",
   "_id": "LVqLNYC2b1hX2hPJ",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!LVqLNYC2b1hX2hPJ"
 }

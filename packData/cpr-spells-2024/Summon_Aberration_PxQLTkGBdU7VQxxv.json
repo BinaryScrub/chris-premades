@@ -53,10 +53,6 @@
       "cost": 400,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "properties": [
       "vocal",
       "somatic",
@@ -66,7 +62,7 @@
     "activities": {
       "dnd5eactivity000": {
         "_id": "dnd5eactivity000",
-        "type": "utility",
+        "type": "summon",
         "activation": {
           "type": "action",
           "value": null,
@@ -91,7 +87,7 @@
         "effects": [],
         "range": {
           "override": false,
-          "units": "self"
+          "units": "ft"
         },
         "target": {
           "prompt": true,
@@ -109,16 +105,10 @@
           "max": "",
           "recovery": []
         },
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
-        },
         "sort": 0,
         "useConditionText": "",
         "effectConditionText": "",
-        "name": "Summon Aberration: Beholderkin",
+        "name": "",
         "useConditionReason": "",
         "macroData": {
           "name": "",
@@ -143,109 +133,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
-          "displayActivityName": false,
-          "rollMode": "default",
-          "chooseEffects": false,
-          "toggleEffect": false,
-          "ignoreFullCover": false,
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
-          "otherActivityAsParentType": true,
-          "removeChatButtons": "default",
-          "magicEffect": false,
-          "magicDamage": false,
-          "noConcentrationCheck": false,
-          "autoCEEffects": "default"
-        },
-        "isOverTimeFlag": false,
-        "overTimeProperties": {
-          "saveRemoves": true,
-          "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
-        },
-        "otherActivityId": "none"
-      },
-      "2xATI9pMQv2oVnE7": {
-        "type": "utility",
-        "activation": {
-          "type": "action",
-          "value": null,
-          "override": false
-        },
-        "consumption": {
-          "targets": [],
-          "scaling": {
-            "allowed": false,
-            "max": ""
-          },
-          "spellSlot": true
-        },
-        "description": {
-          "chatFlavor": ""
-        },
-        "duration": {
-          "units": "inst",
-          "concentration": false,
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "override": false,
-          "units": "self"
-        },
-        "target": {
-          "prompt": true,
-          "template": {
-            "contiguous": false,
-            "units": "ft"
-          },
-          "affects": {
-            "choice": false
-          },
-          "override": false
-        },
-        "uses": {
-          "spent": 0,
-          "max": "",
-          "recovery": []
-        },
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
-        },
-        "sort": 0,
-        "useConditionText": "",
-        "effectConditionText": "",
-        "name": "Summon Aberration: Slaad",
-        "_id": "2xATI9pMQv2oVnE7",
-        "useConditionReason": "",
-        "macroData": {
-          "name": "",
-          "command": ""
-        },
-        "ignoreTraits": {
-          "idi": false,
-          "idr": false,
-          "idv": false,
-          "ida": false,
-          "idm": false
-        },
-        "midiProperties": {
-          "ignoreTraits": [],
-          "triggeredActivityId": "none",
-          "triggeredActivityConditionText": "",
-          "triggeredActivityTargets": "targets",
-          "triggeredActivityRollAs": "self",
-          "forceDialog": false,
-          "confirmTargets": "default",
-          "autoTargetType": "any",
-          "autoTargetAction": "default",
-          "automationOnly": false,
-          "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "summon",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -267,122 +155,75 @@
           "postRemoveConditionText": ""
         },
         "otherActivityId": "none",
-        "img": "",
-        "appliedEffects": []
-      },
-      "Ykxed0BXKRXWlwiA": {
-        "type": "utility",
-        "activation": {
-          "type": "action",
-          "value": null,
-          "override": false
-        },
-        "consumption": {
-          "targets": [],
-          "scaling": {
-            "allowed": false,
-            "max": ""
+        "identifier": "summon",
+        "profiles": [
+          {
+            "count": "1",
+            "cr": "",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "name": "Beholderkin",
+            "types": [],
+            "_id": "aberrantBeholdkn",
+            "uuid": "Compendium.chris-premades.CPRSummons2024.Actor.m4uFebEzanosXwyT"
           },
-          "spellSlot": true
-        },
-        "description": {
-          "chatFlavor": ""
-        },
-        "duration": {
-          "units": "inst",
-          "concentration": false,
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "override": false,
-          "units": "self"
-        },
-        "target": {
-          "prompt": true,
-          "template": {
-            "contiguous": false,
-            "units": "ft"
+          {
+            "count": "1",
+            "cr": "",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "name": "Slaad",
+            "types": [],
+            "_id": "aberrantSlaad000",
+            "uuid": "Compendium.chris-premades.CPRSummons2024.Actor.m4uFebEzanosXwyT"
           },
-          "affects": {
-            "choice": false
-          },
-          "override": false
+          {
+            "count": "1",
+            "cr": "",
+            "level": {
+              "min": null,
+              "max": null
+            },
+            "name": "Mind Flayer",
+            "types": [],
+            "_id": "aberrantMindFlyr",
+            "uuid": "Compendium.chris-premades.CPRSummons2024.Actor.m4uFebEzanosXwyT"
+          }
+        ],
+        "summon": {
+          "mode": "",
+          "prompt": true
         },
-        "uses": {
-          "spent": 0,
-          "max": "",
-          "recovery": []
+        "bonuses": {
+          "ac": "@item.level",
+          "hd": "",
+          "hp": "10 * (@item.level - 4)",
+          "attackDamage": "",
+          "saveDamage": "",
+          "healing": ""
         },
-        "roll": {
-          "formula": "",
-          "name": "",
-          "prompt": false,
-          "visible": false
+        "match": {
+          "ability": "",
+          "attacks": false,
+          "disposition": false,
+          "proficiency": false,
+          "saves": false
         },
-        "sort": 0,
-        "useConditionText": "",
-        "effectConditionText": "",
-        "name": "Summon Aberration: Mind Flayer",
-        "_id": "Ykxed0BXKRXWlwiA",
-        "useConditionReason": "",
-        "macroData": {
-          "name": "",
-          "command": ""
-        },
-        "ignoreTraits": {
-          "idi": false,
-          "idr": false,
-          "idv": false,
-          "ida": false,
-          "idm": false
-        },
-        "midiProperties": {
-          "ignoreTraits": [],
-          "triggeredActivityId": "none",
-          "triggeredActivityConditionText": "",
-          "triggeredActivityTargets": "targets",
-          "triggeredActivityRollAs": "self",
-          "forceDialog": false,
-          "confirmTargets": "default",
-          "autoTargetType": "any",
-          "autoTargetAction": "default",
-          "automationOnly": false,
-          "otherActivityCompatible": true,
-          "identifier": "",
-          "displayActivityName": false,
-          "rollMode": "default",
-          "chooseEffects": false,
-          "toggleEffect": false,
-          "ignoreFullCover": false,
-          "forceAttackDialog": false,
-          "forceDamageDialog": false,
-          "otherActivityAsParentType": true,
-          "removeChatButtons": "default",
-          "magicEffect": false,
-          "magicDamage": false,
-          "noConcentrationCheck": false,
-          "autoCEEffects": "default"
-        },
-        "isOverTimeFlag": false,
-        "overTimeProperties": {
-          "saveRemoves": true,
-          "preRemoveConditionText": "",
-          "postRemoveConditionText": ""
-        },
-        "otherActivityId": "none",
-        "img": "",
-        "appliedEffects": []
+        "creatureSizes": [],
+        "creatureTypes": [],
+        "tempHP": ""
       }
     },
     "identifier": "summon-aberration",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
   "name": "Summon Aberration",
   "flags": {
-    "core": {},
     "midi-qol": {
       "effectActivation": false,
       "onUseMacroName": "",
@@ -423,33 +264,161 @@
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "name": "Summon Aberration",
-        "version": "1.2.32",
-        "identifier": "summonAberration",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "hasAnimation": true,
-        "rules": "modern"
+        "version": "2.1.3"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "summonAberration"
-          ]
+        "move": [
+          {
+            "source": "cat",
+            "rules": "all",
+            "identifier": "summon"
+          }
+        ],
+        "summon": [
+          {
+            "source": "cat",
+            "rules": "all",
+            "identifier": "summon"
+          }
+        ]
+      },
+      "genericConfig": {
+        "cat": {
+          "summon": {
+            "activityId": "dnd5eactivity000",
+            "summons": [
+              {
+                "profile": "aberrantBeholdkn",
+                "initiative": "follows",
+                "animation": {
+                  "source": "chris-premades",
+                  "identifier": "shadowSummon"
+                },
+                "updates": [
+                  {
+                    "path": "system.details.cr",
+                    "value": "@ownerCR",
+                    "mode": "formula"
+                  },
+                  {
+                    "path": "system.attributes.movement.speeds.fly",
+                    "value": "30",
+                    "mode": "formula"
+                  },
+                  {
+                    "path": "system.attributes.movement.hover",
+                    "value": true,
+                    "mode": "literal"
+                  }
+                ],
+                "items": [
+                  {
+                    "uuid": "Compendium.chris-premades.CPRAutomationItems.Item.PpBDRqIqH6fixhMd",
+                    "name": "CHRISPREMADES.Summons.Multiattack",
+                    "scaling": {
+                      "attacks": "floor(@castLevel / 2)"
+                    }
+                  },
+                  {
+                    "uuid": "Compendium.chris-premades.CPRAutomationItems.Item.ko7UCtIF2AD9riB4",
+                    "name": "CHRISPREMADES.Macros.Modern.SummonAberration.EyeRay",
+                    "matchAttack": true,
+                    "scaling": {
+                      "damageBonus": "3 + @castLevel"
+                    }
+                  }
+                ]
+              },
+              {
+                "profile": "aberrantSlaad000",
+                "initiative": "follows",
+                "animation": {
+                  "source": "chris-premades",
+                  "identifier": "shadowSummon"
+                },
+                "updates": [
+                  {
+                    "path": "system.details.cr",
+                    "value": "@ownerCR",
+                    "mode": "formula"
+                  }
+                ],
+                "items": [
+                  {
+                    "uuid": "Compendium.chris-premades.CPRAutomationItems.Item.PpBDRqIqH6fixhMd",
+                    "name": "CHRISPREMADES.Summons.Multiattack",
+                    "scaling": {
+                      "attacks": "floor(@castLevel / 2)"
+                    }
+                  },
+                  {
+                    "uuid": "Compendium.chris-premades.CPRAutomationItems.Item.ip8XUyBjJtvjHaMX",
+                    "name": "CHRISPREMADES.Summons.Features.Claws",
+                    "matchAttack": true,
+                    "scaling": {
+                      "damageBonus": "3 + @castLevel"
+                    }
+                  },
+                  {
+                    "uuid": "Compendium.chris-premades.CPRAutomationItems.Item.gDIXqXS4TPQM8fLg",
+                    "name": "CHRISPREMADES.Macros.Modern.SummonAberration.Regeneration"
+                  }
+                ]
+              },
+              {
+                "profile": "aberrantMindFlyr",
+                "initiative": "follows",
+                "animation": {
+                  "source": "chris-premades",
+                  "identifier": "shadowSummon"
+                },
+                "updates": [
+                  {
+                    "path": "system.details.cr",
+                    "value": "@ownerCR",
+                    "mode": "formula"
+                  }
+                ],
+                "items": [
+                  {
+                    "uuid": "Compendium.chris-premades.CPRAutomationItems.Item.PpBDRqIqH6fixhMd",
+                    "name": "CHRISPREMADES.Summons.Multiattack",
+                    "scaling": {
+                      "attacks": "floor(@castLevel / 2)"
+                    }
+                  },
+                  {
+                    "uuid": "Compendium.chris-premades.CPRAutomationItems.Item.KcxqAE2CqVvKBGaV",
+                    "name": "CHRISPREMADES.Macros.Modern.SummonAberration.PsychicSlam",
+                    "matchAttack": true,
+                    "scaling": {
+                      "damageBonus": "3 + @castLevel"
+                    }
+                  },
+                  {
+                    "uuid": "Compendium.chris-premades.CPRAutomationItems.Item.WHiMmnT8JeU1fmrp",
+                    "name": "CHRISPREMADES.Macros.Modern.SummonAberration.WhisperingAura",
+                    "matchDC": true
+                  }
+                ]
+              }
+            ]
+          }
         }
-      },
-      "activityIdentifiers": {
-        "summonAberrationBeholderkin": "dnd5eactivity000",
-        "summonAberrationSlaad": "2xATI9pMQv2oVnE7",
-        "summonAberrationMindFlayer": "Ykxed0BXKRXWlwiA"
-      },
-      "hiddenActivities": []
+      }
     }
   },
   "effects": [],
   "img": "icons/creatures/unholy/demon-fanged-horned-yellow.webp",
-  "folder": null,
+  "folder": "DcgJ2vpIHp0WNqL4",
   "_id": "PxQLTkGBdU7VQxxv",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!PxQLTkGBdU7VQxxv"
 }

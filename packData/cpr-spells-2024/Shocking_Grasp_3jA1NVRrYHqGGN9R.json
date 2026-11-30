@@ -6,27 +6,27 @@
     {
       "name": "Shocking Grasp",
       "img": "icons/magic/lightning/bolt-strike-blue.webp",
-      "origin": "Compendium.world.cpr-spells-2024.Item.3jA1NVRrYHqGGN9R",
+      "origin": null,
       "_id": "3lpacmqeJEziGdYH",
       "type": "base",
-      "system": {},
-      "changes": [
-        {
-          "key": "flags.gambits-premades.oaSuppression",
-          "mode": 5,
-          "value": "true",
-          "priority": 20
-        }
-      ],
+      "system": {
+        "changes": [
+          {
+            "key": "flags.gambits-premades.oaSuppression",
+            "type": "override",
+            "value": "true",
+            "phase": "initial",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
       "disabled": false,
       "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": 1,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": 1,
+        "units": "rounds",
+        "expiry": "targetStart",
+        "expired": false
       },
       "description": "",
       "tint": "#ffffff",
@@ -34,19 +34,8 @@
       "statuses": [],
       "flags": {
         "dae": {
-          "disableCondition": "",
-          "disableIncapacitated": false,
           "stackable": "multi",
-          "showIcon": false,
-          "durationExpression": "",
-          "macroRepeat": "none",
-          "specialDuration": [
-            "turnStart"
-          ],
-          "enableCondition": "",
-          "selfTarget": false,
-          "selfTargetAlways": false,
-          "dontApply": false
+          "expiryMode": "delete"
         },
         "dnd5e": {
           "riders": {
@@ -55,9 +44,17 @@
         },
         "core": {
           "overlay": false
+        },
+        "cat": {
+          "identifier": "shockingGrasp"
         }
       },
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!3jA1NVRrYHqGGN9R.3lpacmqeJEziGdYH"
     }
   ],
@@ -97,34 +94,25 @@
       "idv": false,
       "ida": false
     },
-    "core": {},
     "dnd5e": {
-      "last": {
-        "dnd5eactivity000": {
-          "damageType": {
-            "0": "lightning"
-          }
-        }
-      },
       "riders": {
         "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "version": "1.2.29",
-        "hasAnimation": true,
-        "identifier": "shockingGrasp",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
+        "version": "2.1.9"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "shockingGrasp"
-          ]
-        }
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "2024",
+            "identifier": "shocking-grasp"
+          }
+        ]
       }
     }
   },
@@ -179,10 +167,6 @@
       "consumed": false,
       "cost": 0,
       "supply": 0
-    },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": true
     },
     "properties": [
       "vocal",
@@ -338,11 +322,15 @@
       }
     },
     "identifier": "shocking-grasp",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 1
   },
-  "folder": null,
+  "folder": "REb9WDPmbn6kA7fP",
   "_id": "3jA1NVRrYHqGGN9R",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!3jA1NVRrYHqGGN9R"
 }

@@ -3,21 +3,20 @@
   "system": {
     "activities": {
       "saveBlindnessDea": {
-        "type": "save",
         "_id": "saveBlindnessDea",
-        "sort": 0,
+        "type": "save",
         "activation": {
           "type": "action",
           "value": null,
           "override": false
         },
         "consumption": {
-          "spellSlot": true,
           "targets": [],
           "scaling": {
             "allowed": false,
             "max": ""
-          }
+          },
+          "spellSlot": true
         },
         "description": {
           "chatFlavor": ""
@@ -27,124 +26,37 @@
           "concentration": false,
           "override": false
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "bdBlindedEffect1",
+            "onSave": false
+          }
+        ],
         "range": {
           "override": false
         },
         "target": {
+          "prompt": true,
           "template": {
             "contiguous": false,
-            "units": "ft",
-            "type": ""
+            "units": "ft"
           },
           "affects": {
-            "choice": false,
-            "count": "",
-            "type": "creature"
+            "choice": false
           },
-          "override": true,
-          "prompt": true
+          "override": false
         },
         "uses": {
           "spent": 0,
-          "recovery": [],
-          "max": ""
+          "max": "",
+          "recovery": []
         },
         "damage": {
-          "parts": [],
           "onSave": "half",
-          "critical": {
-            "allow": false
-          }
-        },
-        "save": {
-          "ability": [
-            "con"
-          ],
-          "dc": {
-            "formula": "",
-            "calculation": "spellcasting"
-          }
-        },
-        "useConditionText": "",
-        "effectConditionText": "",
-        "macroData": {
-          "name": "",
-          "command": ""
-        },
-        "ignoreTraits": {
-          "idi": false,
-          "idr": false,
-          "idv": false,
-          "ida": false
-        },
-        "midiProperties": {
-          "ignoreTraits": [],
-          "triggeredActivityId": "none",
-          "triggeredActivityConditionText": "",
-          "triggeredActivityTargets": "targets",
-          "triggeredActivityRollAs": "self",
-          "forceDialog": false,
-          "confirmTargets": "default",
-          "automationOnly": false,
-          "identifier": ""
-        },
-        "name": "Blind"
-      },
-      "Cc3fl3cCWDURAwuZ": {
-        "type": "save",
-        "_id": "Cc3fl3cCWDURAwuZ",
-        "sort": 0,
-        "activation": {
-          "type": "action",
-          "value": null,
-          "override": false
-        },
-        "consumption": {
-          "scaling": {
-            "allowed": false
-          },
-          "spellSlot": true,
-          "targets": []
-        },
-        "description": {
-          "chatFlavor": ""
-        },
-        "duration": {
-          "units": "inst",
-          "concentration": false,
-          "override": false
-        },
-        "effects": [],
-        "range": {
-          "override": false
-        },
-        "target": {
-          "template": {
-            "contiguous": false,
-            "units": "ft",
-            "type": ""
-          },
-          "affects": {
-            "choice": false,
-            "count": "",
-            "type": "creature",
-            "special": ""
-          },
-          "override": true,
-          "prompt": true
-        },
-        "uses": {
-          "spent": 0,
-          "recovery": [],
-          "max": ""
-        },
-        "damage": {
           "parts": [],
           "critical": {
             "allow": false
-          },
-          "onSave": "half"
+          }
         },
         "save": {
           "ability": [
@@ -155,8 +67,10 @@
             "formula": ""
           }
         },
+        "sort": 0,
         "useConditionText": "",
         "effectConditionText": "",
+        "useConditionReason": "",
         "macroData": {
           "name": "",
           "command": ""
@@ -165,7 +79,8 @@
           "idi": false,
           "idr": false,
           "idv": false,
-          "ida": false
+          "ida": false,
+          "idm": false
         },
         "midiProperties": {
           "ignoreTraits": [],
@@ -175,12 +90,157 @@
           "triggeredActivityRollAs": "self",
           "forceDialog": false,
           "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
           "automationOnly": false,
-          "identifier": ""
+          "otherActivityCompatible": true,
+          "identifier": "blinded",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "forceAttackDialog": false,
+          "forceDamageDialog": false,
+          "otherActivityAsParentType": true,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default"
         },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "identifier": "blinded",
+        "name": "Blinded",
+        "img": ""
+      },
+      "Cc3fl3cCWDURAwuZ": {
+        "_id": "Cc3fl3cCWDURAwuZ",
+        "type": "save",
+        "activation": {
+          "type": "action",
+          "value": null,
+          "override": false
+        },
+        "consumption": {
+          "targets": [],
+          "scaling": {
+            "allowed": false,
+            "max": ""
+          },
+          "spellSlot": true
+        },
+        "description": {
+          "chatFlavor": ""
+        },
+        "duration": {
+          "units": "inst",
+          "concentration": false,
+          "override": false
+        },
+        "effects": [
+          {
+            "_id": "bdDeafenedEffec1",
+            "onSave": false
+          }
+        ],
+        "range": {
+          "override": false
+        },
+        "target": {
+          "prompt": true,
+          "template": {
+            "contiguous": false,
+            "units": "ft"
+          },
+          "affects": {
+            "choice": false
+          },
+          "override": false
+        },
+        "uses": {
+          "spent": 0,
+          "max": "",
+          "recovery": []
+        },
+        "damage": {
+          "onSave": "half",
+          "parts": [],
+          "critical": {
+            "allow": false
+          }
+        },
+        "save": {
+          "ability": [
+            "con"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "sort": 1,
+        "useConditionText": "",
+        "effectConditionText": "",
+        "useConditionReason": "",
+        "macroData": {
+          "name": "",
+          "command": ""
+        },
+        "ignoreTraits": {
+          "idi": false,
+          "idr": false,
+          "idv": false,
+          "ida": false,
+          "idm": false
+        },
+        "midiProperties": {
+          "ignoreTraits": [],
+          "triggeredActivityId": "none",
+          "triggeredActivityConditionText": "",
+          "triggeredActivityTargets": "targets",
+          "triggeredActivityRollAs": "self",
+          "forceDialog": false,
+          "confirmTargets": "default",
+          "autoTargetType": "any",
+          "autoTargetAction": "default",
+          "automationOnly": false,
+          "otherActivityCompatible": true,
+          "identifier": "deafened",
+          "displayActivityName": false,
+          "rollMode": "default",
+          "chooseEffects": false,
+          "forceAttackDialog": false,
+          "forceDamageDialog": false,
+          "otherActivityAsParentType": true,
+          "toggleEffect": false,
+          "ignoreFullCover": false,
+          "removeChatButtons": "default",
+          "magicEffect": false,
+          "magicDamage": false,
+          "noConcentrationCheck": false,
+          "autoCEEffects": "default"
+        },
+        "isOverTimeFlag": false,
+        "overTimeProperties": {
+          "saveRemoves": true,
+          "preRemoveConditionText": "",
+          "postRemoveConditionText": ""
+        },
+        "otherActivityId": "",
+        "otherActivityAsParentType": true,
+        "friendlySave": "default",
+        "identifier": "deafened",
         "name": "Deafened",
-        "img": "",
-        "appliedEffects": []
+        "img": ""
       }
     },
     "uses": {
@@ -217,12 +277,9 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "properties": [
-      "vocal"
+      "vocal",
+      "mgc"
     ],
     "range": {
       "value": "120",
@@ -231,24 +288,20 @@
     "school": "trs",
     "target": {
       "affects": {
-        "count": "1",
+        "count": "@item.level - 1",
         "type": "creature",
         "choice": false,
         "special": ""
       },
       "template": {
-        "count": "",
         "contiguous": false,
-        "type": "",
-        "size": "",
-        "width": "",
-        "height": "",
-        "units": "ft"
+        "units": "ft",
+        "type": ""
       }
     },
-    "sourceClass": ""
+    "method": "spell",
+    "prepared": 0
   },
-  "effects": [],
   "name": "Blindness/Deafness",
   "flags": {
     "midi-qol": {
@@ -266,29 +319,130 @@
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "blindnessDeafness",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern",
-        "version": "1.1.17"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "blindnessDeafness"
-          ]
-        }
-      },
-      "hiddenActivities": [],
-      "activityIdentifiers": {
-        "blinded": "saveBlindnessDea",
-        "deafened": "Cc3fl3cCWDURAwuZ"
+        "version": "2.1.3"
       }
     }
   },
+  "effects": [
+    {
+      "name": "Blindness/Deafness: Blinded",
+      "img": "icons/creatures/eyes/humanoid-single-blind.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "bdBlindedEffect1",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.OverTime",
+            "value": "turn=end,label=Blindness/Deafness: Blinded (End of Turn),allowIncapacitated=true,rollType=save,saveAbility=con,saveDC=$activity.dc,saveCount=1,saveMagic=true,rollMode=public",
+            "priority": 20,
+            "type": "custom",
+            "phase": "initial"
+          }
+        ],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": 1,
+        "units": "minutes",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [
+        "blinded"
+      ],
+      "sort": 0,
+      "flags": {
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "identifier": "blindnessDeafnessBlinded",
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "blindnessDeafness",
+              "config": {}
+            }
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!PivGn3NQOAEkKOw8.bdBlindedEffect1"
+    },
+    {
+      "name": "Blindness/Deafness: Deafened",
+      "img": "icons/creatures/eyes/humanoid-single-blind.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "bdDeafenedEffec1",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "flags.midi-qol.OverTime",
+            "value": "turn=end,label=Blindness/Deafness: Deafened (End of Turn),allowIncapacitated=true,rollType=save,saveAbility=con,saveDC=$activity.dc,saveCount=1,saveMagic=true,rollMode=public",
+            "priority": 20,
+            "type": "custom",
+            "phase": "initial"
+          }
+        ],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": 1,
+        "units": "minutes",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [
+        "deafened"
+      ],
+      "sort": 1,
+      "flags": {
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "identifier": "blindnessDeafnessDeafened",
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "blindnessDeafness",
+              "config": {}
+            }
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!PivGn3NQOAEkKOw8.bdDeafenedEffec1"
+    }
+  ],
   "img": "icons/creatures/eyes/humanoid-single-blind.webp",
-  "folder": null,
+  "folder": "GPvmZmeZsEcVPYFH",
   "_id": "PivGn3NQOAEkKOw8",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!PivGn3NQOAEkKOw8"
 }

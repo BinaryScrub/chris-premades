@@ -1,0 +1,81 @@
+{
+  "name": "Danger Sense",
+  "type": "feat",
+  "effects": [],
+  "system": {
+    "activities": {},
+    "uses": {
+      "spent": 0,
+      "recovery": [],
+      "max": ""
+    },
+    "advancement": {},
+    "description": {
+      "value": "",
+      "chat": ""
+    },
+    "identifier": "danger-sense",
+    "source": {
+      "book": "PHB",
+      "page": "",
+      "license": "",
+      "custom": "",
+      "rules": "2014",
+      "revision": 1
+    },
+    "crewed": false,
+    "enchant": {},
+    "prerequisites": {
+      "items": [],
+      "level": 2,
+      "repeatable": false
+    },
+    "properties": [],
+    "requirements": "",
+    "type": {
+      "value": "class",
+      "subtype": ""
+    }
+  },
+  "flags": {
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.7"
+      },
+      "macros": {
+        "save": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "contextAdvantage"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "contextAdvantage": {
+            "save": [
+              "dex"
+            ],
+            "statuses": [
+              "blinded",
+              "deafened",
+              "incapacitated"
+            ],
+            "label": "CHRISPREMADES.Macros.Legacy.DangerSense"
+          }
+        }
+      }
+    }
+  },
+  "img": "icons/magic/perception/eye-ringed-glow-angry-red.webp",
+  "folder": "oHVJeSGqBDErtjs9",
+  "_id": "ZV5IgMmblBhv5XgA",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
+  "_key": "!items!ZV5IgMmblBhv5XgA"
+}

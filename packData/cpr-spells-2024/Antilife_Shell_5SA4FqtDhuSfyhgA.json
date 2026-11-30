@@ -27,7 +27,11 @@
           "concentration": false,
           "override": false
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "antilifeShellE01"
+          }
+        ],
         "range": {
           "override": false
         },
@@ -46,7 +50,7 @@
             "special": ""
           },
           "override": true,
-          "prompt": true
+          "prompt": false
         },
         "uses": {
           "spent": 0,
@@ -80,9 +84,11 @@
           "forceDialog": false,
           "confirmTargets": "default",
           "automationOnly": false,
-          "identifier": ""
+          "identifier": "antilife-shell"
         },
-        "name": ""
+        "name": "",
+        "flags": {},
+        "identifier": "antilife-shell"
       }
     },
     "uses": {
@@ -148,10 +154,54 @@
         "height": "",
         "units": "ft"
       }
-    },
-    "sourceClass": ""
+    }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "antilifeShellE01",
+      "name": "Antilife Shell",
+      "img": "icons/magic/earth/orb-stone-smoke-teal.webp",
+      "type": "base",
+      "transfer": false,
+      "disabled": false,
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "flags": {
+        "cat": {
+          "identifier": "antilifeShell",
+          "macros": {
+            "move": [
+              {
+                "source": "chris-premades",
+                "rules": "2024",
+                "identifier": "antilife-shell"
+              }
+            ]
+          },
+          "animation": {
+            "create": {
+              "source": "chris-premades",
+              "identifier": "antilifeShell"
+            },
+            "delete": {
+              "source": "chris-premades",
+              "identifier": "antilifeShell"
+            }
+          }
+        }
+      },
+      "statuses": [],
+      "description": "",
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!5SA4FqtDhuSfyhgA.antilifeShellE01"
+    }
+  ],
   "name": "Antilife Shell",
   "flags": {
     "midi-qol": {
@@ -168,25 +218,20 @@
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "antilifeShell",
-        "version": "1.1.10",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "hasAnimation": true,
-        "rules": "modern"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "antilifeShell"
-          ]
-        }
+        "version": "2.1.9"
       }
     }
   },
   "img": "icons/magic/earth/orb-stone-smoke-teal.webp",
-  "folder": null,
+  "folder": "NiZrtuHI7PwyPEJc",
   "_id": "5SA4FqtDhuSfyhgA",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!5SA4FqtDhuSfyhgA"
 }

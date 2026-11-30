@@ -59,10 +59,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": true
-    },
     "activities": {
       "dnd5eactivity000": {
         "_id": "dnd5eactivity000",
@@ -201,11 +197,44 @@
         "otherActivityUuid": "",
         "otherActivityAsParentType": true,
         "attackRollPerTarget": "default",
-        "fumbleThreshold": 1
+        "fumbleThreshold": 1,
+        "flags": {
+          "cat": {
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "pullOnHit"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "pullOnHit": {
+                  "distance": "10",
+                  "choose": true,
+                  "stopAdjacent": true,
+                  "maxSize": "lg"
+                }
+              }
+            },
+            "animationGenericConfig": {
+              "chris-premades": {
+                "pullOnHit": {
+                  "chris-premades": {
+                    "castBeam": {
+                      "color": "green"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "identifier": "thorn-whip",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 1
   },
@@ -240,40 +269,26 @@
       "ida": false
     },
     "dnd5e": {
-      "last": {
-        "dnd5eactivity000": {
-          "damageType": {
-            "0": "piercing"
-          }
-        }
-      },
       "riders": {
         "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "identifier": "thornWhip",
-        "version": "1.2.22",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
-      },
-      "macros": {
-        "midi": {
-          "item": [
-            "thornWhip"
-          ]
-        }
-      },
-      "config": {
-        "checkSize": true
+        "version": "2.0.0"
       }
     }
   },
   "effects": [],
   "img": "icons/magic/nature/root-vine-thorned-coil-green.webp",
-  "folder": null,
+  "folder": "REb9WDPmbn6kA7fP",
   "_id": "HAUzYzrkcbifhM0P",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!HAUzYzrkcbifhM0P"
 }

@@ -6,7 +6,7 @@
       "chat": ""
     },
     "source": {
-      "custom": "PHB 2024",
+      "custom": "",
       "revision": 1,
       "rules": "2024",
       "book": "",
@@ -52,10 +52,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "properties": [
       "vocal",
       "somatic",
@@ -88,8 +84,9 @@
         },
         "effects": [],
         "range": {
-          "override": false,
-          "units": "self"
+          "override": true,
+          "units": "any",
+          "special": ""
         },
         "target": {
           "prompt": true,
@@ -168,7 +165,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "fire-storm",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -191,17 +188,16 @@
         },
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "identifier": "fire-storm"
       }
     },
     "identifier": "fire-storm",
-    "sourceClass": "",
     "method": "spell",
     "prepared": 0
   },
   "name": "Fire Storm",
   "flags": {
-    "core": {},
     "midi-qol": {
       "effectActivation": false,
       "onUseMacroName": "",
@@ -239,41 +235,35 @@
       "ida": false
     },
     "dnd5e": {
-      "last": {
-        "dnd5eactivity000": {
-          "damageType": {
-            "0": "fire"
-          }
-        }
-      },
       "riders": {
         "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "version": "1.2.22",
-        "hasAnimation": true,
-        "identifier": "fireStorm",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
+        "version": "2.1.4"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "fireStorm"
-          ]
-        }
-      },
-      "config": {
-        "playAnimation": true
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "fire-storm"
+          }
+        ]
       }
     }
   },
   "effects": [],
   "img": "icons/magic/fire/projectile-meteor-salvo-heavy-red.webp",
-  "folder": null,
+  "folder": "qsKky18mhqbUJjds",
   "_id": "CmKRaOP0e1L1RPi8",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!CmKRaOP0e1L1RPi8"
 }

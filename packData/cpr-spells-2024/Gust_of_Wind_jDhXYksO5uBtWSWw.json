@@ -63,15 +63,11 @@
       "spent": 0,
       "recovery": []
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": true
-    },
     "ability": "",
     "activities": {
       "dnd5eactivity000": {
         "_id": "dnd5eactivity000",
-        "type": "utility",
+        "type": "save",
         "activation": {
           "type": "action",
           "value": null,
@@ -93,7 +89,11 @@
           "concentration": false,
           "override": false
         },
-        "effects": [],
+        "effects": [
+          {
+            "_id": "gstWndCaster0001"
+          }
+        ],
         "range": {
           "override": false,
           "units": "self"
@@ -149,7 +149,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "gust-of-wind",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -170,7 +170,45 @@
           "preRemoveConditionText": "",
           "postRemoveConditionText": ""
         },
-        "otherActivityId": "none"
+        "otherActivityId": "",
+        "identifier": "gust-of-wind",
+        "flags": {
+          "cat": {
+            "placed": {
+              "region": {
+                "attachToCaster": true,
+                "activities": [
+                  {
+                    "id": "ueIqmLJxfIHB3pg8",
+                    "triggers": [
+                      "turnEnd"
+                    ],
+                    "disposition": "all",
+                    "oncePerTurn": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "damage": {
+          "onSave": "none",
+          "parts": [],
+          "critical": {
+            "allow": false
+          }
+        },
+        "save": {
+          "ability": [
+            "str"
+          ],
+          "dc": {
+            "calculation": "spellcasting",
+            "formula": ""
+          }
+        },
+        "otherActivityAsParentType": true,
+        "friendlySave": "default"
       },
       "8XgeeMBhoV28UgPF": {
         "type": "utility",
@@ -190,7 +228,7 @@
           "targets": []
         },
         "description": {
-          "chatFlavor": "Gust of Wind: Move"
+          "chatFlavor": ""
         },
         "duration": {
           "units": "inst",
@@ -256,7 +294,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "gust-of-wind-move",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -278,7 +316,35 @@
           "postRemoveConditionText": ""
         },
         "appliedEffects": [],
-        "otherActivityId": "none"
+        "otherActivityId": "none",
+        "identifier": "gust-of-wind-move",
+        "flags": {
+          "cat": {
+            "hidden": true,
+            "macros": {
+              "roll": [
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "inheritCastLevel"
+                },
+                {
+                  "source": "chris-premades",
+                  "rules": "all",
+                  "identifier": "moveRegion"
+                }
+              ]
+            },
+            "genericConfig": {
+              "chris-premades": {
+                "moveRegion": {
+                  "sourceActivityId": "dnd5eactivity000",
+                  "maxRange": 0
+                }
+              }
+            }
+          }
+        }
       },
       "ueIqmLJxfIHB3pg8": {
         "type": "save",
@@ -298,7 +364,7 @@
           "targets": []
         },
         "description": {
-          "chatFlavor": "Gust of Wind: Push"
+          "chatFlavor": ""
         },
         "duration": {
           "units": "inst",
@@ -336,7 +402,7 @@
           "critical": {
             "allow": false
           },
-          "onSave": "half"
+          "onSave": "none"
         },
         "save": {
           "ability": [
@@ -375,7 +441,7 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": true,
-          "identifier": "",
+          "identifier": "gust-of-wind-push",
           "displayActivityName": false,
           "rollMode": "default",
           "chooseEffects": false,
@@ -399,13 +465,18 @@
         "appliedEffects": [],
         "otherActivityId": "",
         "otherActivityAsParentType": true,
-        "friendlySave": "default"
+        "friendlySave": "default",
+        "identifier": "gust-of-wind-push",
+        "flags": {
+          "cat": {
+            "hidden": true
+          }
+        }
       }
     },
     "identifier": "gust-of-wind",
-    "sourceClass": "",
     "method": "spell",
-    "prepared": 1
+    "prepared": 0
   },
   "img": "icons/magic/nature/leaf-juggle-humanoid-green.webp",
   "flags": {
@@ -437,77 +508,111 @@
       "itemCondition": "",
       "effectCondition": "",
       "onUseMacroName": "",
-      "-=onUseMacroName": null,
       "removeAttackDamageButtons": "default",
       "reactionCondition": "",
       "otherCondition": ""
     },
-    "dae": {
-      "macro": {
-        "name": "Gust of Wind",
-        "img": "icons/magic/nature/leaf-juggle-humanoid-green.webp",
-        "type": "script",
-        "scope": "global",
-        "command": "",
-        "author": "HXuHYV0yiJO8orNX",
-        "ownership": {
-          "default": 3
-        },
-        "_id": null,
-        "folder": null,
-        "sort": 0,
-        "flags": {},
-        "_stats": {
-          "systemId": null,
-          "systemVersion": null,
-          "coreVersion": null,
-          "createdTime": null,
-          "modifiedTime": null,
-          "lastModifiedBy": null
-        }
-      }
-    },
-    "core": {},
     "dnd5e": {
       "riders": {
-        "activity": [
-          "ueIqmLJxfIHB3pg8",
-          "8XgeeMBhoV28UgPF"
-        ],
+        "activity": [],
         "effect": []
       }
     },
-    "chris-premades": {
-      "info": {
-        "version": "1.2.29",
-        "identifier": "gustOfWind",
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "rules": "modern"
+        "version": "2.1.9"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "gustOfWind"
-          ]
-        }
-      },
-      "activityIdentifiers": {
-        "gustOfWind": "dnd5eactivity000",
-        "gustOfWindMove": "8XgeeMBhoV28UgPF",
-        "gustOfWindPush": "ueIqmLJxfIHB3pg8"
-      },
-      "hiddenActivities": [
-        "gustOfWindPush",
-        "gustOfWindMove"
-      ],
-      "spellActivities": [
-        "gustOfWindMove",
-        "gustOfWindPush"
-      ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "gust-of-wind"
+          }
+        ]
+      }
     }
   },
-  "effects": [],
-  "folder": null,
+  "effects": [
+    {
+      "name": "Gust of Wind",
+      "img": "icons/magic/nature/leaf-juggle-humanoid-green.webp",
+      "origin": null,
+      "transfer": false,
+      "_id": "gstWndCaster0001",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "magical": true
+      },
+      "disabled": false,
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "",
+      "tint": "#ffffff",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "dnd5e": {
+          "riders": {
+            "statuses": []
+          }
+        },
+        "dae": {
+          "enableCondition": "",
+          "disableCondition": "",
+          "stackable": "noneName",
+          "expiryMode": "delete",
+          "durationExpression": "",
+          "macroRepeat": "none",
+          "disableIncapacitated": false,
+          "selfTarget": false,
+          "selfTargetAlways": true,
+          "dontApply": false,
+          "specialDuration": []
+        },
+        "core": {
+          "overlay": false
+        },
+        "cat": {
+          "identifier": "gustOfWind",
+          "unhideActivities": [
+            "gust-of-wind-move"
+          ],
+          "favoriteActivities": true,
+          "vae": {
+            "buttons": [
+              {
+                "type": "use",
+                "name": "Gust of Wind: Move",
+                "itemIdentifier": "gust-of-wind",
+                "activityIdentifier": "gust-of-wind-move"
+              }
+            ]
+          }
+        }
+      },
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
+      "_key": "!items.effects!jDhXYksO5uBtWSWw.gstWndCaster0001"
+    }
+  ],
+  "folder": "GPvmZmeZsEcVPYFH",
   "_id": "jDhXYksO5uBtWSWw",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!jDhXYksO5uBtWSWw"
 }

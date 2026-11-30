@@ -19,13 +19,12 @@
           "targets": []
         },
         "description": {
-          "chatFlavor": "Command: Approach"
+          "chatFlavor": ""
         },
         "duration": {
-          "units": "round",
+          "units": "inst",
           "concentration": false,
-          "override": true,
-          "value": "1"
+          "override": false
         },
         "effects": [
           {
@@ -34,24 +33,18 @@
           }
         ],
         "range": {
-          "override": false,
-          "units": "self",
-          "special": ""
+          "override": false
         },
         "target": {
+          "prompt": true,
           "template": {
             "contiguous": false,
-            "units": "ft",
-            "type": ""
+            "units": "ft"
           },
           "affects": {
-            "choice": false,
-            "type": "creature",
-            "count": "",
-            "special": ""
+            "choice": false
           },
-          "override": true,
-          "prompt": true
+          "override": false
         },
         "uses": {
           "spent": 0,
@@ -98,14 +91,15 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": false,
-          "identifier": ""
+          "identifier": "approach"
         },
-        "name": "Approach"
+        "name": "Approach",
+        "identifier": "approach"
       },
       "qnK53bkjbuxbTAqi": {
         "type": "save",
         "_id": "qnK53bkjbuxbTAqi",
-        "sort": 0,
+        "sort": 100000,
         "activation": {
           "type": "action",
           "value": null,
@@ -119,13 +113,12 @@
           "targets": []
         },
         "description": {
-          "chatFlavor": "Command: Drop"
+          "chatFlavor": ""
         },
         "duration": {
-          "units": "round",
+          "units": "inst",
           "concentration": false,
-          "override": true,
-          "value": "1"
+          "override": false
         },
         "effects": [
           {
@@ -137,19 +130,15 @@
           "override": false
         },
         "target": {
+          "prompt": true,
           "template": {
             "contiguous": false,
-            "units": "ft",
-            "type": ""
+            "units": "ft"
           },
           "affects": {
-            "choice": false,
-            "type": "creature",
-            "count": "",
-            "special": ""
+            "choice": false
           },
-          "override": true,
-          "prompt": true
+          "override": false
         },
         "uses": {
           "spent": 0,
@@ -196,14 +185,15 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": false,
-          "identifier": ""
+          "identifier": "drop"
         },
-        "name": "Drop"
+        "name": "Drop",
+        "identifier": "drop"
       },
       "yYbbsuLD8FivztBy": {
         "type": "save",
         "_id": "yYbbsuLD8FivztBy",
-        "sort": 0,
+        "sort": 200000,
         "activation": {
           "type": "action",
           "value": null,
@@ -217,13 +207,12 @@
           "targets": []
         },
         "description": {
-          "chatFlavor": "Command: Flee"
+          "chatFlavor": ""
         },
         "duration": {
-          "units": "round",
+          "units": "inst",
           "concentration": false,
-          "override": true,
-          "value": "1"
+          "override": false
         },
         "effects": [
           {
@@ -235,19 +224,15 @@
           "override": false
         },
         "target": {
+          "prompt": true,
           "template": {
             "contiguous": false,
-            "units": "ft",
-            "type": ""
+            "units": "ft"
           },
           "affects": {
-            "choice": false,
-            "type": "creature",
-            "count": "1",
-            "special": ""
+            "choice": false
           },
-          "override": true,
-          "prompt": true
+          "override": false
         },
         "uses": {
           "spent": 0,
@@ -294,14 +279,15 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": false,
-          "identifier": ""
+          "identifier": "flee"
         },
-        "name": "Flee"
+        "name": "Flee",
+        "identifier": "flee"
       },
       "iYsD9kVdDvJM77VQ": {
         "type": "save",
         "_id": "iYsD9kVdDvJM77VQ",
-        "sort": 0,
+        "sort": 300000,
         "activation": {
           "type": "action",
           "value": null,
@@ -315,13 +301,12 @@
           "targets": []
         },
         "description": {
-          "chatFlavor": "Command: Grovel"
+          "chatFlavor": ""
         },
         "duration": {
-          "units": "round",
+          "units": "inst",
           "concentration": false,
-          "override": true,
-          "value": "1"
+          "override": false
         },
         "effects": [
           {
@@ -333,19 +318,15 @@
           "override": false
         },
         "target": {
+          "prompt": true,
           "template": {
             "contiguous": false,
-            "units": "ft",
-            "type": ""
+            "units": "ft"
           },
           "affects": {
-            "choice": false,
-            "type": "creature",
-            "count": "",
-            "special": ""
+            "choice": false
           },
-          "override": true,
-          "prompt": true
+          "override": false
         },
         "uses": {
           "spent": 0,
@@ -392,14 +373,15 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": false,
-          "identifier": ""
+          "identifier": "grovel"
         },
-        "name": "Grovel"
+        "name": "Grovel",
+        "identifier": "grovel"
       },
       "VnczBnc1P5ttfyp3": {
         "type": "save",
         "_id": "VnczBnc1P5ttfyp3",
-        "sort": 0,
+        "sort": 400000,
         "activation": {
           "type": "action",
           "value": null,
@@ -413,13 +395,12 @@
           "targets": []
         },
         "description": {
-          "chatFlavor": "Command: Halt"
+          "chatFlavor": ""
         },
         "duration": {
-          "units": "round",
+          "units": "inst",
           "concentration": false,
-          "override": true,
-          "value": "1"
+          "override": false
         },
         "effects": [
           {
@@ -431,19 +412,15 @@
           "override": false
         },
         "target": {
+          "prompt": true,
           "template": {
             "contiguous": false,
-            "units": "ft",
-            "type": ""
+            "units": "ft"
           },
           "affects": {
-            "choice": false,
-            "type": "creature",
-            "count": "",
-            "special": ""
+            "choice": false
           },
-          "override": true,
-          "prompt": true
+          "override": false
         },
         "uses": {
           "spent": 0,
@@ -490,9 +467,10 @@
           "autoTargetAction": "default",
           "automationOnly": false,
           "otherActivityCompatible": false,
-          "identifier": ""
+          "identifier": "halt"
         },
-        "name": "Halt"
+        "name": "Halt",
+        "identifier": "halt"
       }
     },
     "uses": {
@@ -529,10 +507,6 @@
       "cost": 0,
       "supply": 0
     },
-    "preparation": {
-      "mode": "prepared",
-      "prepared": false
-    },
     "properties": [
       "vocal"
     ],
@@ -543,7 +517,7 @@
     "school": "enc",
     "target": {
       "affects": {
-        "count": "1",
+        "count": "@item.level",
         "type": "creature",
         "choice": false,
         "special": ""
@@ -558,342 +532,253 @@
         "units": "ft"
       }
     },
-    "sourceClass": ""
+    "method": "spell",
+    "prepared": 0
   },
   "effects": [
     {
       "name": "Command: Approach",
       "img": "icons/skills/social/wave-halt-stop.webp",
-      "origin": "Item.dHBUxnunqwgQwUrQ",
+      "origin": null,
       "transfer": false,
       "_id": "SOTIXYPUzcm24eB1",
       "type": "base",
-      "system": {},
-      "changes": [],
+      "system": {
+        "changes": [],
+        "magical": true
+      },
       "disabled": false,
       "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": null,
+        "units": "seconds",
+        "expiry": "targetEnd",
+        "expired": false
       },
       "description": "",
       "tint": "#ffffff",
       "statuses": [],
       "flags": {
-        "chris-premades": {
-          "noAnimation": false,
-          "conditions": [],
-          "specialDuration": [],
-          "info": {
-            "identifier": "commandApproach"
-          },
-          "macros": {
-            "combat": [
-              "commandTurnStart"
-            ]
-          },
-          "rules": "modern"
-        },
-        "dae": {
-          "enableCondition": "",
-          "disableCondition": "",
-          "disableIncapacitated": false,
-          "selfTarget": false,
-          "selfTargetAlways": false,
-          "dontApply": false,
-          "stackable": "noneName",
-          "showIcon": false,
-          "durationExpression": "",
-          "macroRepeat": "none",
-          "specialDuration": [
-            "turnEnd"
-          ]
+        "midi-qol": {
+          "forceCEOff": true
         },
         "core": {
           "overlay": false
         },
-        "dnd5e": {
-          "dependents": [
-            {
-              "uuid": "Scene.iGwlIbnzeJk0iHC2.Token.814H5swGSqJITzez.Actor.szyevsXsdQSq5snz.ActiveEffect.bk0rAOAHnsdakgOz"
-            },
-            {
-              "uuid": "Scene.iGwlIbnzeJk0iHC2.Token.814H5swGSqJITzez.Actor.szyevsXsdQSq5snz.ActiveEffect.ZYfVNDh0ZlaUDace"
-            },
-            {
-              "uuid": "Scene.iGwlIbnzeJk0iHC2.Token.YO2vfoSD0nu3iHfy.Actor.szyevsXsdQSq5snz.ActiveEffect.lrvo4hTS1WVljUf1"
-            }
-          ]
+        "cat": {
+          "identifier": "commandApproach",
+          "macros": {
+            "combat": [
+              {
+                "source": "chris-premades",
+                "rules": "2024",
+                "identifier": "command-effect"
+              }
+            ]
+          }
         }
       },
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!mKFv2wJLCSLzY2IG.SOTIXYPUzcm24eB1"
     },
     {
       "name": "Command: Drop",
       "img": "icons/skills/social/wave-halt-stop.webp",
-      "origin": "Item.dHBUxnunqwgQwUrQ",
+      "origin": null,
       "transfer": false,
       "_id": "ut5o4sHbHGh5BHOf",
       "type": "base",
-      "system": {},
-      "changes": [],
+      "system": {
+        "changes": [],
+        "magical": true
+      },
       "disabled": false,
       "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": null,
+        "units": "seconds",
+        "expiry": "targetEnd",
+        "expired": false
       },
       "description": "",
       "tint": "#ffffff",
       "statuses": [],
       "flags": {
-        "dae": {
-          "enableCondition": "",
-          "disableCondition": "",
-          "disableIncapacitated": false,
-          "selfTarget": false,
-          "selfTargetAlways": false,
-          "dontApply": false,
-          "stackable": "noneName",
-          "showIcon": false,
-          "durationExpression": "",
-          "macroRepeat": "none",
-          "specialDuration": [
-            "turnEnd"
-          ]
+        "midi-qol": {
+          "forceCEOff": true
         },
         "core": {
           "overlay": false
         },
-        "chris-premades": {
-          "noAnimation": false,
-          "conditions": [],
-          "specialDuration": [],
-          "info": {
-            "identifier": "commandDrop"
-          },
-          "rules": "modern",
+        "cat": {
+          "identifier": "commandDrop",
           "macros": {
             "combat": [
-              "commandTurnStart"
+              {
+                "source": "chris-premades",
+                "rules": "2024",
+                "identifier": "command-effect"
+              }
             ]
           }
-        },
-        "dnd5e": {
-          "dependents": [
-            {
-              "uuid": "Scene.iGwlIbnzeJk0iHC2.Token.814H5swGSqJITzez.Actor.szyevsXsdQSq5snz.ActiveEffect.xcVvLtIknTXRxGPA"
-            },
-            {
-              "uuid": "Scene.iGwlIbnzeJk0iHC2.Token.YO2vfoSD0nu3iHfy.Actor.szyevsXsdQSq5snz.ActiveEffect.Skjrh5VTXFAsWd0C"
-            }
-          ]
         }
       },
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!mKFv2wJLCSLzY2IG.ut5o4sHbHGh5BHOf"
     },
     {
       "name": "Command: Flee",
       "img": "icons/skills/social/wave-halt-stop.webp",
-      "origin": "Item.dHBUxnunqwgQwUrQ",
+      "origin": null,
       "transfer": false,
       "_id": "dgKDpkVZdETfhvBG",
       "type": "base",
-      "system": {},
-      "changes": [],
+      "system": {
+        "changes": [],
+        "magical": true
+      },
       "disabled": false,
       "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": null,
+        "units": "seconds",
+        "expiry": "targetEnd",
+        "expired": false
       },
       "description": "",
       "tint": "#ffffff",
       "statuses": [],
       "flags": {
-        "dae": {
-          "enableCondition": "",
-          "disableCondition": "",
-          "disableIncapacitated": false,
-          "selfTarget": false,
-          "selfTargetAlways": false,
-          "dontApply": false,
-          "stackable": "noneName",
-          "showIcon": false,
-          "durationExpression": "",
-          "macroRepeat": "none",
-          "specialDuration": [
-            "turnEnd"
-          ]
+        "midi-qol": {
+          "forceCEOff": true
         },
         "core": {
           "overlay": false
         },
-        "chris-premades": {
-          "noAnimation": false,
-          "conditions": [],
-          "specialDuration": [],
-          "info": {
-            "identifier": "commandFlee"
-          },
-          "rules": "modern",
+        "cat": {
+          "identifier": "commandFlee",
           "macros": {
             "combat": [
-              "commandTurnStart"
+              {
+                "source": "chris-premades",
+                "rules": "2024",
+                "identifier": "command-effect"
+              }
             ]
           }
         }
       },
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!mKFv2wJLCSLzY2IG.dgKDpkVZdETfhvBG"
     },
     {
       "name": "Command: Grovel",
       "img": "icons/skills/social/wave-halt-stop.webp",
-      "origin": "Item.dHBUxnunqwgQwUrQ",
+      "origin": null,
       "transfer": false,
       "_id": "4smn6quV2K7jJRkV",
       "type": "base",
-      "system": {},
-      "changes": [],
+      "system": {
+        "changes": [],
+        "magical": true
+      },
       "disabled": false,
       "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": null,
+        "units": "seconds",
+        "expiry": "targetEnd",
+        "expired": false
       },
       "description": "",
       "tint": "#ffffff",
       "statuses": [],
       "flags": {
-        "dae": {
-          "enableCondition": "",
-          "disableCondition": "",
-          "disableIncapacitated": false,
-          "selfTarget": false,
-          "selfTargetAlways": false,
-          "dontApply": false,
-          "stackable": "noneName",
-          "showIcon": false,
-          "durationExpression": "",
-          "macroRepeat": "none",
-          "specialDuration": [
-            "turnEnd"
-          ]
+        "midi-qol": {
+          "forceCEOff": true
         },
         "core": {
           "overlay": false
         },
-        "chris-premades": {
-          "noAnimation": false,
-          "conditions": [],
-          "specialDuration": [],
-          "info": {
-            "identifier": "commandGrovel"
-          },
-          "rules": "modern",
+        "cat": {
+          "identifier": "commandGrovel",
           "macros": {
             "combat": [
-              "commandTurnStart",
-              "commandGrovel"
+              {
+                "source": "chris-premades",
+                "rules": "2024",
+                "identifier": "command-effect"
+              }
             ]
           }
-        },
-        "dnd5e": {
-          "dependents": [
-            {
-              "uuid": "Scene.iGwlIbnzeJk0iHC2.Token.814H5swGSqJITzez.Actor.szyevsXsdQSq5snz.ActiveEffect.ikFD54RXan1DRUso"
-            },
-            {
-              "uuid": "Scene.iGwlIbnzeJk0iHC2.Token.814H5swGSqJITzez.Actor.szyevsXsdQSq5snz.ActiveEffect.FzZpU7WCICxwsPrU"
-            },
-            {
-              "uuid": "Scene.iGwlIbnzeJk0iHC2.Token.814H5swGSqJITzez.Actor.szyevsXsdQSq5snz.ActiveEffect.fn7YbyrswNAJJzOF"
-            },
-            {
-              "uuid": "Scene.iGwlIbnzeJk0iHC2.Token.YO2vfoSD0nu3iHfy.Actor.szyevsXsdQSq5snz.ActiveEffect.UYLyiQrjbCDQhs5C"
-            }
-          ]
         }
       },
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!mKFv2wJLCSLzY2IG.4smn6quV2K7jJRkV"
     },
     {
       "name": "Command: Halt",
       "img": "icons/skills/social/wave-halt-stop.webp",
-      "origin": "Item.dHBUxnunqwgQwUrQ",
+      "origin": null,
       "transfer": false,
       "_id": "1ZpzHVhZAuJdU7ap",
       "type": "base",
-      "system": {},
-      "changes": [],
+      "system": {
+        "changes": [],
+        "magical": true
+      },
       "disabled": false,
       "duration": {
-        "startTime": null,
-        "seconds": null,
-        "combat": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null
+        "value": null,
+        "units": "seconds",
+        "expiry": "targetEnd",
+        "expired": false
       },
       "description": "",
       "tint": "#ffffff",
       "statuses": [],
       "flags": {
-        "dae": {
-          "enableCondition": "",
-          "disableCondition": "",
-          "disableIncapacitated": false,
-          "selfTarget": false,
-          "selfTargetAlways": false,
-          "dontApply": false,
-          "stackable": "noneName",
-          "showIcon": false,
-          "durationExpression": "",
-          "macroRepeat": "none",
-          "specialDuration": [
-            "turnEnd"
-          ]
+        "midi-qol": {
+          "forceCEOff": true
         },
         "core": {
           "overlay": false
         },
-        "chris-premades": {
-          "noAnimation": false,
-          "conditions": [],
-          "specialDuration": [],
-          "info": {
-            "identifier": "commandHalt"
-          },
-          "rules": "modern",
+        "cat": {
+          "identifier": "commandHalt",
           "macros": {
             "combat": [
-              "commandTurnStart"
+              {
+                "source": "chris-premades",
+                "rules": "2024",
+                "identifier": "command-effect"
+              }
             ]
           }
         }
       },
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!mKFv2wJLCSLzY2IG.1ZpzHVhZAuJdU7ap"
     }
   ],
@@ -914,33 +799,51 @@
         "effect": []
       }
     },
-    "chris-premades": {
-      "hiddenActivities": [],
-      "activityIdentifiers": {
-        "approach": "pd3grECrkVOivDuh",
-        "drop": "qnK53bkjbuxbTAqi",
-        "flee": "yYbbsuLD8FivztBy",
-        "grovel": "iYsD9kVdDvJM77VQ",
-        "halt": "VnczBnc1P5ttfyp3"
-      },
-      "info": {
+    "cat": {
+      "automation": {
         "source": "chris-premades",
-        "identifier": "command",
-        "hasAnimation": false,
-        "rules": "modern",
-        "version": "1.1.38"
+        "version": "2.1.9"
       },
       "macros": {
-        "midi": {
-          "item": [
-            "command"
-          ]
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
+      },
+      "animationGenericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "chris-premades": {
+              "castBurst": {
+                "style": "impact",
+                "color": "pink"
+              }
+            }
+          }
+        }
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "animation": {
+              "source": "chris-premades",
+              "identifier": "castBurst"
+            }
+          }
         }
       }
     }
   },
   "img": "icons/skills/social/wave-halt-stop.webp",
-  "folder": null,
+  "folder": "CVVxOC68UMmmK5zv",
   "_id": "mKFv2wJLCSLzY2IG",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!mKFv2wJLCSLzY2IG"
 }

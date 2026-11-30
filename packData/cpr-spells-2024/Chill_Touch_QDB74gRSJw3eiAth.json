@@ -181,67 +181,59 @@
         "height": "",
         "units": "ft"
       }
-    },
-    "sourceClass": ""
+    }
   },
   "effects": [
     {
       "img": "icons/magic/fire/flame-burning-hand-purple.webp",
       "name": "Chill Touch",
       "statuses": [],
-      "changes": [
-        {
-          "key": "system.traits.di.value",
-          "value": "healing",
-          "mode": 2,
-          "priority": 30
-        }
-      ],
       "duration": {
-        "seconds": null,
-        "startTime": null,
-        "rounds": null,
-        "turns": null,
-        "startRound": null,
-        "startTurn": null,
-        "combat": null
+        "value": null,
+        "units": "seconds",
+        "expiry": "sourceEnd",
+        "expired": false
       },
       "tint": "#ffffff",
       "transfer": false,
       "disabled": false,
       "flags": {
         "dae": {
-          "transfer": false,
           "stackable": "noneName",
-          "specialDuration": [
-            "turnEndSource"
-          ],
-          "enableCondition": "",
-          "disableCondition": "",
-          "disableIncapacitated": false,
-          "selfTarget": false,
-          "selfTargetAlways": false,
-          "dontApply": false,
-          "showIcon": false,
-          "durationExpression": "",
-          "macroRepeat": "none"
-        },
-        "ddbimporter": {
-          "disabled": false
+          "expiryMode": "delete"
         },
         "midi-qol": {
           "forceCEOff": true
         },
         "core": {
           "overlay": false
+        },
+        "cat": {
+          "identifier": "chillTouch"
         }
       },
       "description": "",
       "_id": "NKp1kOBasrrPWtTu",
       "type": "base",
-      "system": {},
+      "system": {
+        "changes": [
+          {
+            "key": "system.traits.di.value",
+            "type": "add",
+            "value": "healing",
+            "phase": "final",
+            "priority": 20
+          }
+        ],
+        "magical": true
+      },
       "origin": null,
       "sort": 0,
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "dnd5e",
+        "systemVersion": "6.0.6"
+      },
       "_key": "!items.effects!QDB74gRSJw3eiAth.NKp1kOBasrrPWtTu"
     }
   ],
@@ -261,30 +253,52 @@
         "activity": [],
         "effect": []
       },
-      "last": {
-        "attackChillTouch": {
-          "damageType": {
-            "0": "necrotic"
+      "dependents": []
+    },
+    "cat": {
+      "automation": {
+        "source": "chris-premades",
+        "version": "2.1.9"
+      },
+      "macros": {
+        "roll": [
+          {
+            "source": "chris-premades",
+            "rules": "all",
+            "identifier": "spellAnimation"
+          }
+        ]
+      },
+      "genericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "animation": {
+              "source": "chris-premades",
+              "identifier": "castTouch"
+            }
           }
         }
       },
-      "dependents": [
-        {
-          "uuid": "Scene.iGwlIbnzeJk0iHC2.Token.bUQ7ipuEQf8Wt6bb.Actor.szyevsXsdQSq5snz.ActiveEffect.oLm3PyxEEUO0NHPM"
+      "animationGenericConfig": {
+        "chris-premades": {
+          "spellAnimation": {
+            "chris-premades": {
+              "castTouch": {
+                "style": "strike"
+              }
+            }
+          }
         }
-      ]
-    },
-    "chris-premades": {
-      "info": {
-        "identifier": "chillTouch",
-        "source": "chris-premades",
-        "rules": "modern",
-        "version": "1.1.20"
       }
     }
   },
   "img": "icons/magic/fire/flame-burning-hand-purple.webp",
-  "folder": null,
+  "folder": "REb9WDPmbn6kA7fP",
   "_id": "QDB74gRSJw3eiAth",
+  "_stats": {
+    "coreVersion": "14.369",
+    "systemId": "dnd5e",
+    "systemVersion": "6.0.6"
+  },
   "_key": "!items!QDB74gRSJw3eiAth"
 }

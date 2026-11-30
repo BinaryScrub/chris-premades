@@ -1,0 +1,79 @@
+import {activityUtils, automationUtils, documentUtils, Logging, summonUtils, tokenUtils, workflowUtils} from '../../../../../proxy.mjs';
+async function use({document, workflow}) {
+    if (!workflow.targets.count) return Logging.addMacroWarning('chris-premades', 'hound-of-ill-omen', 'No target selected.');
+    const [summonData] = automationUtils.getConfigValue(document, 'summons') ?? [];
+    const sourceActor = summonData?.sourceActorUuid ? await fromUuid(summonData.sourceActorUuid) : undefined;
+    if (!sourceActor) return Logging.addMacroWarning('chris-premades', 'hound-of-ill-omen', 'Hound summon actor not configured.', {notify: 'warn'});
+    const targetToken = workflow.targets.documents[0];
+    const markerEffect = documentUtils.getEffectByIdentifier(targetToken.actor, 'houndOfIllOmenTarget');
+    await Promise.all(summonUtils.getSummonsBySource(document).map(async summon => await summonUtils.deleteSummon(summon)));
+    const {name, avatarImg, tokenImg, animation, sounds, items, initiative} = summonData;
+    const classIdentifier = automationUtils.getConfigValue(document, 'classIdentifier');
+    const levels = workflow.actor.classes[classIdentifier]?.system.levels ?? 0;
+    const summon = await summonUtils.createSummon(workflow.actor, sourceActor, {
+        name,
+        size: 'med',
+        duration: activityUtils.getDuration(workflow.activity),
+        updates: {system: {details: {type: {value: 'monstrosity'}}, attributes: {hp: {temp: Math.floor(levels / 2)}}}},
+        sourceDocument: document,
+        dismissAtZero: true,
+        parent: markerEffect,
+        avatarImg,
+        tokenImg,
+        animation,
+        sounds,
+        items,
+        initiative
+    });
+    if (!summon) return;
+    await summonUtils.placeSummons([summon], activityUtils.getRange(workflow.activity), {token: workflow.token.document});
+}
+async function disadvantage({document, workflow}) {
+    if (workflow.item.type !== 'spell' || !workflow.targets.count) return;
+    const houndToken = summonUtils.getSummonsBySource(document)[0]?.token;
+    if (!houndToken) return;
+    const distance = automationUtils.getConfigValue(document, 'distance');
+    const marked = workflow.targets.tokens.map(target => target.document).filter(targetToken => {
+        if (!documentUtils.getEffectByIdentifier(targetToken.actor, 'houndOfIllOmenTarget')) return false;
+        return tokenUtils.isWithinDistance(houndToken, targetToken, distance);
+    });
+    if (!marked.length) return;
+    marked.forEach(targetToken => workflowUtils.grantRollModifier(workflow, 'dis', targetToken.id, 'hound-of-ill-omen', _loc('CHRISPREMADES.Macros.Legacy.HoundOfIllOmen.Disadvantage')));
+}
+export const houndOfIllOmen = {
+    name: 'Hound of Ill Omen',
+    version: '2.0.0',
+    rules: '2014',
+    roll: [
+        {pass: 'itemRollFinished', macro: use, priority: 50},
+        {pass: 'actorPreambleComplete', macro: disadvantage, priority: 100}
+    ],
+    config: {
+        summons: {
+            default: [
+                {
+                    sourceActorUuid: 'Compendium.dnd5e.monsters.Actor.EYiQZ3rFL25fEJY5',
+                    name: 'Hound of Ill Omen',
+                    animation: {source: 'chris-premades', identifier: 'shadowSummon'},
+                    initiative: 'standard'
+                }
+            ],
+            max: 1,
+            type: 'selectSummons',
+            label: 'CHRISPREMADES.Config.Summons',
+            category: 'summons'
+        },
+        classIdentifier: {
+            default: 'sorcerer',
+            type: 'text',
+            label: 'CHRISPREMADES.Config.ClassIdentifier',
+            category: 'homebrew'
+        },
+        distance: {
+            default: 5,
+            type: 'number',
+            label: 'CHRISPREMADES.Config.Distance',
+            category: 'homebrew'
+        }
+    }
+};
