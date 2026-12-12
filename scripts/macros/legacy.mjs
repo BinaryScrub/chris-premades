@@ -442,12 +442,21 @@ export {remarkableRecovery as 'remarkable-recovery-regain-hit-points'} from './l
 export {sharpshooter} from './legacy/feats/sharpshooter.mjs';
 
 /*===============================*/
+/*       MONSTER FEATURES        */
+/*===============================*/
+
+/*           Construct           */
+export {shieldGuardianBound as 'bound|shield-guardian'} from './legacy/monsters/construct/shieldGuardian/bound.mjs';
+
+/*             Fiend             */
+export {rakshasaLimitedMagicImmunity as 'limited-magic-immunity'} from './legacy/monsters/fiend/rakshasa/limitedMagicImmunity.mjs';
+
+/*===============================*/
 /*            SPELLS             */
 /*===============================*/
 export {deckOfIllusions2014 as 'deck-of-illusions'} from './all/equipment/deckOfIllusions.mjs';
 export {teleport} from './all/spells/teleport.mjs';
 export {mastersAmulet as 'masters-amulet'} from './legacy/equipment/mastersAmulet.mjs';
-export {shieldGuardianBound as 'bound|shield-guardian'} from './legacy/monsters/construct/shieldGuardian/bound.mjs';
 export {absorbElements as 'absorb-elements'} from './legacy/spells/absorbElements.mjs';
 export {animateObjects as 'animate-objects'} from './legacy/spells/animateObjects.mjs';
 export {antagonize} from './legacy/spells/antagonize.mjs';

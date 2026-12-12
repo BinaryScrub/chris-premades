@@ -3268,6 +3268,16 @@
                 "HolyNimbus": {
                     "Save": "Holy Nimbus"
                 },
+                "LimitedMagicImmunity": {
+                    "Allow": "Let {spell} affect {name}?",
+                    "Prompt": {
+                        "Label": "Ask to Be Affected",
+                        "Hint": "When to ask the creature's owner whether a blocked spell may affect it. Its own spells always do.",
+                        "NonHostile": "Spells from non-hostile casters",
+                        "Always": "Every blocked spell",
+                        "Never": "Never, block them all"
+                    }
+                },
                 "HoundOfIllOmen": {
                     "Disadvantage": "Hound of Ill Omen: Disadvantage"
                 },
