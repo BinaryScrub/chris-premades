@@ -14,6 +14,8 @@
 - 2014 Monk: Class features, Way of Shadow, Way of the Ascendant Dragon and Way of the Cobalt Soul.
 - 2024 Monk: Warrior of the Elements.
 - 2024 Pugilist: Class features and Squared Circle.
+## Automated Monster Features:
+- 2014 Rakshasa: Limited Magic Immunity. Spells of 6th level or lower drop it from their targets unless it chooses to be affected, and it has Advantage on saves against other spells and magical effects.
 ## Generic Macros:
 - New `attackDisadvantage`, `selfDamage`, `uniqueEffect` and `spellSlotRecovery` generics.
 - New `grappleSizeBonus` generic counts its owner as larger for grapple and shove size checks.
